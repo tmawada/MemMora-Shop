@@ -4,11 +4,15 @@ import { firstValueFrom } from 'rxjs';
 import { RegisterDto } from './dto/register.dto';
 import * as bcrypt from 'bcrypt';
 import { LoginDTO } from './dto/login.dto';
+import { JwtService } from '@nestjs/jwt';
 
 @Injectable()
 export class AuthService {
 
-  constructor(@Inject("USERS-SERVICE") private readonly usersClient: ClientProxy ) {}
+  constructor(
+    @Inject("USERS-SERVICE") private readonly usersClient: ClientProxy,
+    private jwtService: JwtService
+  ) {}
 
   async login(loginDTO: LoginDTO) {
 
@@ -31,11 +35,14 @@ export class AuthService {
       });
     }
 
-    const {password, ...userWihtoutPassword} = user;
+    const payload = {sub: user.id, username: user.username, role: user.role}
+
+    // const {password, ...userWihtoutPassword} = user;
+    const token = this.jwtService.sign(payload)
 
     return{
       message: "Login successful",
-      user: userWihtoutPassword
+      token: token
     }
   }
 
@@ -61,6 +68,19 @@ export class AuthService {
         message: error.message || 'Registration failed'
       });
     }
+  }
+
+  async validateToken(payload:{token:string}) {
+    try{
+      console.log('validateToken received (start):', payload.token);
+      const decoded = this.jwtService.verify(payload.token);
+      return {valid: true, userId: decoded.sub, username: decoded.username}
+    }
+    catch(err) {
+      console.warn('JWT verify error:', err?.message || err);
+      return {valid: false, userId: null, username: null}
+    }
+
   }
 
   getHello(body : {message: string}): string {

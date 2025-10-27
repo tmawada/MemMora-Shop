@@ -1,4 +1,4 @@
-import { ConflictException, Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user-dto';
 import { PrismaService } from './prisma/prisma.service';
 import { RpcException } from '@nestjs/microservices';
@@ -30,13 +30,15 @@ export class UsersService {
         email: data.email,
         username: data.username,
         password: data.password,
-        name: data.name
+        name: data.name,
+        role: data.role
       },
       select: {
         id: true,
         email: true,
         username: true,
         name: true,
+        role: true,
         createdAt: true,
       }
     });
@@ -48,8 +50,10 @@ export class UsersService {
     })
   }
 
-  getUsers(): string {
-    return 'List of users';
+  async getUser(userId: number) {
+    return await this.prisma.user.findUnique({
+      where: {id: userId}
+    })
   }
 
   updateUser(id: string, userData: any): string {

@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { AuthController } from './auth.controller';
 import { ClientsModule, Transport } from '@nestjs/microservices';
+import { JwtModule } from '@nestjs/jwt';
 
 @Module({
   imports:[
@@ -14,7 +15,13 @@ import { ClientsModule, Transport } from '@nestjs/microservices';
           port: 3002,
         }
       },
-    ])
+    ]),
+    JwtModule.register({
+      secret: 'ryzen78845hs',
+      signOptions:{
+        expiresIn: '3h'
+      }
+    }),
   ],
   controllers: [AuthController],
   providers: [AuthService],

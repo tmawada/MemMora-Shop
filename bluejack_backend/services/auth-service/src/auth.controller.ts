@@ -22,4 +22,10 @@ export class AuthController {
   async login(data: LoginDTO) {
     return await this.authService.login(data);
   }
+
+  @MessagePattern('validate-token')
+  async validateToken(@Payload() payload:{token:string}){
+    return await this.authService.validateToken(payload);
+  }
+
 }

@@ -22,4 +22,9 @@ export class UsersController {
     return await this.userService.findByUsername(username);
   }
 
+  @MessagePattern("get-user")
+  async getUser(@Payload() userId: number) {
+    return this.userService.getUser(userId)
+  }
+
 }
