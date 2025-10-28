@@ -1,55 +1,86 @@
 import { toaster } from "@/components/ui/toaster";
 import type { LoginDTO } from "@/interfaces/auth/auth";
 import { login } from "@/service/authServices";
-import { Button, Flex, Heading, Input, Text } from "@chakra-ui/react";
+import { Button, Flex, Heading, Input, Span, Text } from "@chakra-ui/react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 
-
-export default function RegisterPage () {
+export default function LoginPage () {
 
     const [username, setUsername] = useState("");
+    const [name, setName] = useState("");
     const [password, setPassword] = useState("");
+    const [confPassword, setConfPassword] = useState("");
+    const [email, setEmail] = useState("");
+    const [errorMessage, setErrorMessage] = useState("");
     const nav = useNavigate();
 
-    const redirectToHome = () => {
-        nav("/home-page")
-    };
-
-    const handleLogin = async (e) => {
+    const handleRegister = async (e) => {
         e.preventDefault();
 
-        // console.log("Username: ", username);
-        // console.log("Pass: ", password);
+        const isValid = await validateForm();
 
-        const data: LoginDTO = {
-            username: username,
-            password: password
-        }
+        if (!isValid) return;
 
-        try{
-            await login(data);
+        // const data: LoginDTO = {
+        //     username: username,
+        //     password: password
+        // }
 
-            toaster.create({
-                title: `Login Successful`,
-                type: "success",
-                duration: 3
-            })
+        // try{
+        //     await login(data);
 
-            setTimeout(()=>{
-                redirectToHome();
-            }, 500)
+        //     toaster.create({
+        //         title: `Login Successful`,
+        //         type: "success",
+        //         duration: 3
+        //     })
 
-        }
-        catch(err){
-            toaster.create({
-                title: `${err}`,
-                type: "error"
-            })
-        }
-        
-        // setIsAuthenticated(true);
+        //     setTimeout(()=>{
+        //         navigateLoginPage();
+        //     }, 500)
+
+        // }
+        // catch(err){
+        //     toaster.create({
+        //         title: `${err}`,
+        //         type: "error"
+        //     })
+        // }
     };
+
+    const validateForm = async () => {
+        if( name.trim() === ""){
+            setErrorMessage("Name can't be empty");
+            return false;
+        }
+        if(username.trim() === ""){
+            setErrorMessage("Username can't be empty");
+            return false;
+        }
+        if(email.trim() === ""){
+            setErrorMessage("Email can't be empty");
+            return false;
+        }
+        if(password.trim() === ""){
+            setErrorMessage("Password can't be empty");
+            return false;
+        }
+        if(confPassword.trim() === ""){
+            setErrorMessage("Confirm Password can't be empty");
+            return false;
+        }
+        if(confPassword.trim() !== password.trim()){
+            setErrorMessage("Confirm password must be same with password");
+            return false;
+        }
+        setErrorMessage("")
+        return true;
+    }
+
+    const navigateLoginPage = () => {
+        nav("/login")
+    }
 
     return(
         <Flex
@@ -68,9 +99,10 @@ export default function RegisterPage () {
                 Bluejack
             </Heading>
 
-            <form onSubmit={handleLogin} >
+            <form onSubmit={handleRegister} >
                 <Flex 
                     w={"fit-content"}
+                    minW={"md"}
                     h={"fit-content"}
                     border={"0.5px solid"}
                     borderColor={"blackAlpha.400"}
@@ -79,20 +111,36 @@ export default function RegisterPage () {
                     justifyContent={"center"}
                     alignItems={"center"}
                     px={10}
-                    py={10}
-                    gap={5}
+                    py={5}
+                    gap={3}
                 >
                     <Flex
                         justifyContent={"center"}
                         alignItems={"center"}
                         w={"full"}
                     >
-                        <Heading >Login to Bluejack Shop</Heading>
+                        <Heading >Register to Bluejack</Heading>
                     </Flex>
 
                     <Flex
                         flexDir={"column"}
-                        w={"250px"}
+                        w={"full"}
+                    >
+                        <Text fontSize={"sm"}> Name </Text>
+                        <Input
+                            placeholder="Enter your name"
+                            w={"full"}
+                            border={"0.5px solid"}
+                            borderColor={"blue.100"}
+                            borderRadius={6}
+                            onChange={(e) => {setName(e.target.value)}}
+                        >
+                        </Input>
+                    </Flex>
+
+                    <Flex
+                        flexDir={"column"}
+                        w={"full"}
                     >
                         <Text fontSize={"sm"}> Username </Text>
                         <Input
@@ -101,7 +149,6 @@ export default function RegisterPage () {
                             border={"0.5px solid"}
                             borderColor={"blue.100"}
                             borderRadius={6}
-                            // value={(e) => {setUsername(e)}}
                             onChange={(e) => {setUsername(e.target.value)}}
                         >
                         </Input>
@@ -109,7 +156,24 @@ export default function RegisterPage () {
 
                     <Flex
                         flexDir={"column"}
-                        w={"250px"}
+                        w={"full"}
+                    >
+                        <Text fontSize={"sm"}> Email </Text>
+                        <Input
+                            placeholder="Enter your email"
+                            w={"full"}
+                            border={"0.5px solid"}
+                            borderColor={"blue.100"}
+                            borderRadius={6}
+                            type="email"
+                            onChange={(e) => {setEmail(e.target.value)}}
+                        >
+                        </Input>
+                    </Flex>
+
+                    <Flex
+                        flexDir={"column"}
+                        w={"full"}
                     >
                         <Text fontSize={"sm"}> Password</Text>
                         <Input
@@ -124,6 +188,23 @@ export default function RegisterPage () {
                         </Input>
                     </Flex>
 
+                    <Flex
+                        flexDir={"column"}
+                        w={"full"}
+                    >
+                        <Text fontSize={"sm"}> Confirm Password</Text>
+                        <Input
+                            placeholder="Enter your confirm password"
+                            type={"password"}
+                            w={"full"}
+                            border={"0.5px solid"}
+                            borderColor={"blue.100"}
+                            borderRadius={6}
+                            onChange={(e) => {setConfPassword(e.target.value)}}
+                        >
+                        </Input>
+                    </Flex>
+
                     <Button
                         bg={"blue.100"}
                         w={"full"}
@@ -131,8 +212,25 @@ export default function RegisterPage () {
                         _hover={{bg: "blue.200"}}
                         type="submit"
                     >
-                        Login
+                        Register
                     </Button>
+
+                    <Text fontSize={"sm"} color={"red"} m={0} p={0}>
+                        {errorMessage}
+                    </Text>
+
+                    <Text fontSize={"sm"}>
+                        {"Already have an account ? "}
+
+                        <Span 
+                            color={"blue.100"} 
+                            cursor={"pointer"}
+                            _hover={{color:"blue.300"}}
+                            onClick={navigateLoginPage}
+                        >
+                             Click here
+                        </Span>
+                    </Text>
 
                 </Flex>
             </form>

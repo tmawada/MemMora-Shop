@@ -1,13 +1,13 @@
 import { getUserFromToken } from "@/utils/authUtils";
-import { navigate } from "@/utils/utils";
 import { Flex, Box, Input, Button, Text, IconButton, Separator } from "@chakra-ui/react";
 import { useEffect, useState } from "react";
 import { LuLogOut, LuShoppingCart } from "react-icons/lu";
+import { useNavigate } from "react-router";
 
 export const Navbar = () => {
 
     const [username, setUsername] = useState("");
-    const nav = navigate();
+    const nav = useNavigate();
 
     const handleLogout = () => {
         localStorage.removeItem("jwt");

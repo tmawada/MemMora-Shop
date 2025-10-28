@@ -5,6 +5,7 @@ import LoginPage from "./Auth/LoginPage";
 import { AuthGuard, PublicRoute, RootRedirect } from "@/context/authenticationContext";
 import { UserPage } from "./User/UserPage";
 import { CartPage } from "./Cart/CartPage";
+import RegisterPage from "./Auth/RegisterPage";
 
 export const routes = createBrowserRouter([
     {
@@ -12,6 +13,14 @@ export const routes = createBrowserRouter([
         element: (
             <PublicRoute>
                 <LoginPage />
+            </PublicRoute>
+        )
+    },
+    {
+        path: "/register",
+        element: (
+            <PublicRoute>
+                <RegisterPage />
             </PublicRoute>
         )
     },

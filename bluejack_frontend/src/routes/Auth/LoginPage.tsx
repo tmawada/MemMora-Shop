@@ -43,8 +43,11 @@ export default function LoginPage () {
                 type: "error"
             })
         }
-        
     };
+
+    const navigateRegisterPage = () => {
+        nav("/register")
+    }
 
     return(
         <Flex
@@ -129,7 +132,18 @@ export default function LoginPage () {
                         Login
                     </Button>
 
-                    <Text fontSize={"sm"}>Don't have an account ? <Span>Click here</Span></Text>
+                    <Text fontSize={"sm"}>
+                        {"Don't have an account ? "}
+
+                        <Span 
+                            color={"blue.100"} 
+                            cursor={"pointer"}
+                            _hover={{color:"blue.300"}}
+                            onClick={navigateRegisterPage}
+                        >
+                             Click here
+                        </Span>
+                    </Text>
 
                 </Flex>
             </form>
