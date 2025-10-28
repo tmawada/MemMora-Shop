@@ -1,0 +1,20 @@
+// import { Navbar } from "@/components/layout/Navbar";
+import { Navbar } from "@/components/Navbar";
+import { Box, Flex } from "@chakra-ui/react";
+import { Outlet } from "react-router";
+
+export const DefaultLayout = () => {
+    return (
+
+        <Flex 
+            direction="column" 
+            minHeight="100vh"
+            color={"blackAlpha.700"}
+        >
+            <Navbar />
+            <Box flex={1} paddingX={48}>
+                <Outlet />
+            </Box>
+        </Flex>
+    );
+}
