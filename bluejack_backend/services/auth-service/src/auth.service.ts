@@ -21,8 +21,8 @@ export class AuthService {
 
     if (!user){
       throw new RpcException({
+        message: "Invalid credentials",
         statusCode: 401,
-        message: "Invalid credentials"
       });
     }
 

@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { CreateUserDto } from './dto/create-user-dto';
+import { RegisterDTO } from './dto/create-user-dto';
 import { PrismaService } from './prisma/prisma.service';
 import { RpcException } from '@nestjs/microservices';
 
@@ -8,12 +8,12 @@ export class UsersService {
 
   constructor(private prisma: PrismaService) {}
   
-  async createUser(data: CreateUserDto)  {
+  async register(data: RegisterDTO)  {
     const existingUser = await this.prisma.user.findFirst({
       where: {
         OR: [
           {email: data.email},
-          {username: data.username}
+          {username: data.username.toLowerCase()}
         ]
       }
     });
@@ -31,7 +31,7 @@ export class UsersService {
         username: data.username,
         password: data.password,
         name: data.name,
-        role: data.role
+        role: "user"
       },
       select: {
         id: true,
@@ -47,6 +47,12 @@ export class UsersService {
   async findByUsername(username: string){
     return await this.prisma.user.findUnique({
       where: {username}
+    })
+  }
+
+  async findByEmail(email: string){
+    return await this.prisma.user.findUnique({
+      where: {email}
     })
   }
 

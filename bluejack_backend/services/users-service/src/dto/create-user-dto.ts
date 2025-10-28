@@ -1,7 +1,6 @@
-export class CreateUserDto {
+export class RegisterDTO {
   email: string;
   username: string;
   password: string;
   name?: string;
-  role: string;
 }

@@ -1,7 +1,7 @@
 import { Controller, Get } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { MessagePattern, Payload } from '@nestjs/microservices';
-import { CreateUserDto } from './dto/create-user-dto';
+import { RegisterDTO } from './dto/create-user-dto';
 
 @Controller()
 export class UsersController {
@@ -13,8 +13,8 @@ export class UsersController {
   }
 
   @MessagePattern("create-user")
-  async createUser(@Payload() data: CreateUserDto){{
-    return await this.userService.createUser(data);
+  async createUser(@Payload() data: RegisterDTO){{
+    return await this.userService.register(data);
   }}
 
   @MessagePattern("find-by-username")
