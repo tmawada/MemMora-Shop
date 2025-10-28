@@ -1,6 +1,5 @@
-import type { LoginDTO } from "@/interfaces/auth/auth";
+import type { LoginDTO, RegisterDTO } from "@/interfaces/auth/auth";
 import axios from "axios"
-
 
 export const login = async (loginDTO: LoginDTO) => {
 
@@ -20,6 +19,29 @@ export const login = async (loginDTO: LoginDTO) => {
         }
         if (err.status === 500){
             throw new Error("Login failed. Please try again.");
+        }
+    }
+
+}
+
+export const register = async (registerDTO: RegisterDTO) => {
+
+    const url = "http://localhost:3000/api/auth/register";
+
+    try{
+        const res = await axios.post(url, registerDTO)
+
+        return res.data
+    }
+    catch(err){
+
+        console.log(err.response.data.message)
+
+        if (err.status === 409){
+            throw new Error(err.response.data.message);
+        }
+        if (err.status === 500){
+            throw new Error("Register failed. Please try again.");
         }
     }
 

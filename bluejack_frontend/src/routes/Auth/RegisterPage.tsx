@@ -1,6 +1,6 @@
 import { toaster } from "@/components/ui/toaster";
-import type { LoginDTO } from "@/interfaces/auth/auth";
-import { login } from "@/service/authServices";
+import type { LoginDTO, RegisterDTO } from "@/interfaces/auth/auth";
+import { login, register } from "@/service/authServices";
 import { Button, Flex, Heading, Input, Span, Text } from "@chakra-ui/react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
@@ -22,31 +22,35 @@ export default function LoginPage () {
 
         if (!isValid) return;
 
-        // const data: LoginDTO = {
-        //     username: username,
-        //     password: password
-        // }
+        const data: RegisterDTO = {
+            name: name,
+            username: username,
+            email: email,
+            password: password,
+        }
 
-        // try{
-        //     await login(data);
+        try{
+            await register(data);
 
-        //     toaster.create({
-        //         title: `Login Successful`,
-        //         type: "success",
-        //         duration: 3
-        //     })
+            toaster.create({
+                title: `Register Successful`,
+                type: "success",
+            })
 
-        //     setTimeout(()=>{
-        //         navigateLoginPage();
-        //     }, 500)
+            setTimeout(()=>{
+                navigateLoginPage();
+            }, 1000)
 
-        // }
-        // catch(err){
-        //     toaster.create({
-        //         title: `${err}`,
-        //         type: "error"
-        //     })
-        // }
+        }
+        catch(err){
+            const mes = String(err);
+            setErrorMessage(mes);
+
+            // toaster.create({
+            //     title: `${mes}`,
+            //     type: "error"
+            // })
+        }
     };
 
     const validateForm = async () => {

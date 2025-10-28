@@ -29,7 +29,6 @@ export default function LoginPage () {
             toaster.create({
                 title: `Login Successful`,
                 type: "success",
-                duration: 3
             })
 
             setTimeout(()=>{
