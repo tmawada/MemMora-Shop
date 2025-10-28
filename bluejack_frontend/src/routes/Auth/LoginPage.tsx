@@ -1,4 +1,5 @@
 import { toaster } from "@/components/ui/toaster";
+import { useAuth } from "@/context/AuthContext";
 import type { LoginDTO } from "@/interfaces/auth/auth";
 import { login } from "@/service/authServices";
 import { Button, Flex, Heading, Input, Span, Text } from "@chakra-ui/react";
@@ -10,6 +11,8 @@ export default function LoginPage () {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const nav = useNavigate();
+
+    const { setAuth } = useAuth();
 
     const redirectToHome = () => {
         nav("/home-page")
@@ -24,9 +27,11 @@ export default function LoginPage () {
         }
 
         try{
-            await login(data);
+            const res = await login(data);
+            
+            setAuth(res.username, res.role);
 
-            toaster.create({
+            toaster.create({    
                 title: `Login Successful`,
                 type: "success",
             })

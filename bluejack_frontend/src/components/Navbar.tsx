@@ -1,4 +1,4 @@
-import { getUserFromToken } from "@/utils/authUtils";
+import { useAuth } from "@/context/AuthContext";
 import { Flex, Box, Input, Button, Text, IconButton, Separator } from "@chakra-ui/react";
 import { useEffect, useState } from "react";
 import { LuLogOut, LuShoppingCart } from "react-icons/lu";
@@ -6,14 +6,11 @@ import { useNavigate } from "react-router";
 
 export const Navbar = () => {
 
-    const [username, setUsername] = useState("");
-    const nav = useNavigate();
+    const [currUser, setCurrUser] = useState("");
 
-    const handleLogout = () => {
-        localStorage.removeItem("jwt");
-        setUsername("");
-        window.location.reload(); // or use navigate to login
-    };
+    const {username, role, logout} = useAuth();
+
+    const nav = useNavigate();
 
     const navigateHomePage = () => {
         nav("/home-page")
@@ -27,15 +24,14 @@ export const Navbar = () => {
         nav("/cart")
     }
 
-    useEffect(()=>{
-        setUsername(getUserFromToken())
-    },[])
-
     return (
         <Flex
             w="full"
             h="100px"
-            bg="blue.100"
+            bg={
+                role == "user" ?
+                "blue.100" : "blue.500"
+            }
             alignItems="center"
             justifyContent={"space-between"}
             px={8}
@@ -96,7 +92,7 @@ export const Navbar = () => {
 
                 <IconButton 
                     aria-label="logout"
-                    onClick={handleLogout} 
+                    onClick={logout} 
                     variant={"ghost"} 
                     color={"white"}
                     _hover={{color:"blue.100", bg:"white"}}
@@ -106,10 +102,18 @@ export const Navbar = () => {
             </>
             ) : (
             <>
-                <Button variant="ghost" color="blue.700" fontWeight="semibold" >
+                <Button 
+                    variant="ghost" 
+                    color="white" 
+                    fontWeight="semibold" 
+                >
                     Login
                 </Button>
-                <Button variant="solid" colorScheme="blue" fontWeight="semibold" >
+                <Button 
+                    variant="solid" 
+                    colorScheme="blue" 
+                    fontWeight="semibold" 
+                >
                     Register
                 </Button>
             </>
