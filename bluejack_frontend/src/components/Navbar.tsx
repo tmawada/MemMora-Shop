@@ -27,7 +27,7 @@ export const Navbar = () => {
     return (
         <Flex
             w="full"
-            h="100px"
+            h="80px"
             bg={
                 role == "user" ?
                 "blue.100" : "blue.500"
@@ -48,7 +48,7 @@ export const Navbar = () => {
                     cursor={"pointer"}
                     onClick={navigateHomePage}
                 >
-                    Bluejack
+                    bRUejack
                 </Text>
 
                 {/* Search Bar */}
