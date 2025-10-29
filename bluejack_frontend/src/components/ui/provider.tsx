@@ -11,17 +11,16 @@ const customConfig = defineConfig({
     tokens: {
       colors: {
         blue: {
-          50: { value: "#DAF6FF" },
-          100: { value: "#00A9E2" }, 
-          200: { value: "#0096c7" },
-          300: { value: "#0077a6" },
-          400: { value: "#005985" },
-          500: { value: "#003a64" },
-          600: { value: "#002843" },
-          700: { value: "#001622" },
-          800: { value: "#000a11" },
-          900: { value: "#000408" },
-          950: { value: "#000204" },
+          50: {value: "#e3f2fd"},
+          100: {value: "#bbdefb"},
+          200: {value: "#90caf9"},
+          300: {value: "#64b5f6"},
+          400: {value: "#42a5f5"},
+          500: {value: "#2196f3"},
+          600: {value: "#1e88e5"},
+          700: {value: "#1976d2"},
+          800: {value: "#1565c0"},
+          900: {value: "#0d47a1"},
         },
         red: {
           50: { value: "#FFE3E3" },

@@ -54,25 +54,18 @@ export default function LoginPage () {
     }
 
     return(
+        
         <Flex
             w={"full"}
             h={"100vh"}
-            justifyContent={"center"}
-            alignItems={"center"}
+            alignItems="center"
+            justifyContent="center"
             flexDir={"column"}
         >
-            <Heading
-                color={"blue.100"}
-                fontSize={"4xl"}
-                marginBottom={5}
-                fontStyle={"italic"}
-            > 
-                Bluejack
-            </Heading>
 
             <form onSubmit={handleLogin} >
                 <Flex 
-                    w={"fit-content"}
+                    w={"450px"}
                     h={"fit-content"}
                     border={"0.5px solid"}
                     borderColor={"blackAlpha.400"}
@@ -82,28 +75,30 @@ export default function LoginPage () {
                     alignItems={"center"}
                     px={10}
                     py={10}
-                    gap={5}
+                    gap={3}
                 >
                     <Flex
-                        justifyContent={"center"}
-                        alignItems={"center"}
+                        justifyContent={"flex-start"}
+                        alignItems={"flex-start"}
                         w={"full"}
+                        flexDir={"column"}
+                        mb={"5"}
                     >
-                        <Heading >Login to Bluejack Shop</Heading>
+                        <Heading >Welcome to Bluejack Shop</Heading>
+                        <Text fontSize={"sm"} color={"gray.400"}>Sign in to your account to continue shopping</Text>
                     </Flex>
 
                     <Flex
                         flexDir={"column"}
-                        w={"250px"}
+                        w={"full"}
                     >
                         <Text fontSize={"sm"}> Username </Text>
                         <Input
                             placeholder="Enter your username"
                             w={"full"}
                             border={"0.5px solid"}
-                            borderColor={"blue.100"}
                             borderRadius={6}
-                            // value={(e) => {setUsername(e)}}
+                            _focus={{borderColor:"blue.400", borderWidth:2}}
                             onChange={(e) => {setUsername(e.target.value)}}
                         >
                         </Input>
@@ -111,7 +106,7 @@ export default function LoginPage () {
 
                     <Flex
                         flexDir={"column"}
-                        w={"250px"}
+                        w={"full"}
                     >
                         <Text fontSize={"sm"}> Password</Text>
                         <Input
@@ -119,15 +114,15 @@ export default function LoginPage () {
                             type={"password"}
                             w={"full"}
                             border={"0.5px solid"}
-                            borderColor={"blue.100"}
                             borderRadius={6}
+                            _focus={{borderColor:"blue.400", borderWidth:2}}
                             onChange={(e) => {setPassword(e.target.value)}}
                         >
                         </Input>
                     </Flex>
 
                     <Button
-                        bg={"blue.100"}
+                        bg={"blue.600"}
                         w={"full"}
                         fontWeight={"bold"}
                         _hover={{bg: "blue.200"}}
@@ -136,11 +131,11 @@ export default function LoginPage () {
                         Login
                     </Button>
 
-                    <Text fontSize={"sm"}>
+                    <Text mt={5} fontSize={"sm"}>
                         {"Don't have an account ? "}
 
                         <Span 
-                            color={"blue.100"} 
+                            color={"blue.400"} 
                             cursor={"pointer"}
                             _hover={{color:"blue.300"}}
                             onClick={navigateRegisterPage}
@@ -151,8 +146,6 @@ export default function LoginPage () {
 
                 </Flex>
             </form>
-
-            <Text marginTop={5} fontSize={"sm"} >@Bluejack 2025</Text>
 
         </Flex>
     )

@@ -26,16 +26,18 @@ export const Navbar = () => {
 
     return (
         <Flex
+            position={"sticky"}
+            top={0}
             w="full"
             h="80px"
-            bg={
-                role == "user" ?
-                "blue.100" : "blue.500"
-            }
+            bg={"white"}
+            zIndex={100}
             alignItems="center"
             justifyContent={"space-between"}
             px={8}
-            >
+            borderBottom={"2px solid"}
+            borderColor={"blue.100"}
+        >
             <Flex
                 flex={1}
             >
@@ -43,12 +45,12 @@ export const Navbar = () => {
                 <Text 
                     fontSize="2xl" 
                     fontWeight="bold" 
-                    color="white"
+                    color="blue.400"
                     fontStyle={"italic"}
                     cursor={"pointer"}
                     onClick={navigateHomePage}
                 >
-                    bRUejack
+                    Bluejack
                 </Text>
 
                 {/* Search Bar */}
@@ -64,8 +66,8 @@ export const Navbar = () => {
                 <IconButton 
                     aria-label="cart" 
                     variant={"ghost"} 
-                    color={"white"} 
-                    _hover={{color:"blue.100", bg:"white"}}
+                    // color={"white"} 
+                    _hover={{color:"blue.400", bg:"white"}}
                     onClick={navigateCartPage}
                 >
                     <LuShoppingCart/>
@@ -79,9 +81,9 @@ export const Navbar = () => {
             {username ? (
             <>
                 <Text 
-                    color="white" 
+                    // color="white" 
                     fontWeight="semibold"
-                    _hover={{color:"gray.300"}}
+                    _hover={{color:"blue.400"}}
                     cursor={"pointer"}
                     onClick={navigateUserPage}
                 >
@@ -94,8 +96,8 @@ export const Navbar = () => {
                     aria-label="logout"
                     onClick={logout} 
                     variant={"ghost"} 
-                    color={"white"}
-                    _hover={{color:"blue.100", bg:"white"}}
+                    // color={"white"}
+                    _hover={{color:"blue.400", bg:"white"}}
                 >
                     <LuLogOut/>
                 </IconButton>

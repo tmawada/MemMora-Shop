@@ -94,19 +94,10 @@ export default function LoginPage () {
             alignItems={"center"}
             flexDir={"column"}
         >
-            <Heading
-                color={"blue.100"}
-                fontSize={"4xl"}
-                marginBottom={5}
-                fontStyle={"italic"}
-            > 
-                Bluejack
-            </Heading>
 
             <form onSubmit={handleRegister} >
                 <Flex 
-                    w={"fit-content"}
-                    minW={"md"}
+                    w={"450px"}
                     h={"fit-content"}
                     border={"0.5px solid"}
                     borderColor={"blackAlpha.400"}
@@ -119,11 +110,14 @@ export default function LoginPage () {
                     gap={3}
                 >
                     <Flex
-                        justifyContent={"center"}
-                        alignItems={"center"}
+                        justifyContent={"flex-start"}
+                        alignItems={"flex-start"}
                         w={"full"}
+                        flexDir={"column"}
+                        mb={"5"}
                     >
                         <Heading >Register to Bluejack</Heading>
+                        <Text fontSize={"sm"} color={"gray.400"}>Join us to start shopping for computer components</Text>
                     </Flex>
 
                     <Flex
@@ -135,8 +129,8 @@ export default function LoginPage () {
                             placeholder="Enter your name"
                             w={"full"}
                             border={"0.5px solid"}
-                            borderColor={"blue.100"}
                             borderRadius={6}
+                            _focus={{borderColor:"blue.100", borderWidth:2}}
                             onChange={(e) => {setName(e.target.value)}}
                         >
                         </Input>
@@ -151,8 +145,8 @@ export default function LoginPage () {
                             placeholder="Enter your username"
                             w={"full"}
                             border={"0.5px solid"}
-                            borderColor={"blue.100"}
                             borderRadius={6}
+                            _focus={{borderColor:"blue.100", borderWidth:2}}
                             onChange={(e) => {setUsername(e.target.value)}}
                         >
                         </Input>
@@ -167,8 +161,8 @@ export default function LoginPage () {
                             placeholder="Enter your email"
                             w={"full"}
                             border={"0.5px solid"}
-                            borderColor={"blue.100"}
                             borderRadius={6}
+                            _focus={{borderColor:"blue.100", borderWidth:2}}
                             type="email"
                             onChange={(e) => {setEmail(e.target.value)}}
                         >
@@ -185,8 +179,8 @@ export default function LoginPage () {
                             type={"password"}
                             w={"full"}
                             border={"0.5px solid"}
-                            borderColor={"blue.100"}
                             borderRadius={6}
+                            _focus={{borderColor:"blue.100", borderWidth:2}}
                             onChange={(e) => {setPassword(e.target.value)}}
                         >
                         </Input>
@@ -202,8 +196,8 @@ export default function LoginPage () {
                             type={"password"}
                             w={"full"}
                             border={"0.5px solid"}
-                            borderColor={"blue.100"}
                             borderRadius={6}
+                            _focus={{borderColor:"blue.100", borderWidth:2}}
                             onChange={(e) => {setConfPassword(e.target.value)}}
                         >
                         </Input>
@@ -223,7 +217,7 @@ export default function LoginPage () {
                         {errorMessage}
                     </Text>
 
-                    <Text fontSize={"sm"}>
+                    <Text mt={5} fontSize={"sm"}>
                         {"Already have an account ? "}
 
                         <Span 
@@ -238,8 +232,6 @@ export default function LoginPage () {
 
                 </Flex>
             </form>
-
-            <Text marginTop={5} fontSize={"sm"} >@Bluejack 2025</Text>
 
         </Flex>
     )

@@ -7,12 +7,13 @@ export const DefaultLayout = () => {
     return (
 
         <Flex 
+            w={"full"}
             direction="column" 
             minHeight="100vh"
             color={"blackAlpha.700"}
         >
             <Navbar />
-            <Box flex={1} paddingX={48}>
+            <Box flex={1}>
                 <Outlet />
             </Box>
         </Flex>
