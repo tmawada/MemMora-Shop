@@ -9,19 +9,29 @@ export class UsersService {
   constructor(private prisma: PrismaService) {}
   
   async register(data: RegisterDTO)  {
-    const existingUser = await this.prisma.user.findFirst({
+    const existingEmail = await this.prisma.user.findFirst({
       where: {
-        OR: [
-          {email: data.email},
-          {username: data.username.toLowerCase()}
-        ]
+        email: data.email,
       }
     });
 
-    if (existingUser) {
+    if (existingEmail) {
       throw new RpcException({
         statusCode: 409,
-        message: 'Email or username already exists'
+        message: 'Email already exists'
+      });
+    }
+
+    const existingUsername= await this.prisma.user.findFirst({
+      where: {
+        username: data.username.toLowerCase()
+      }
+    });
+
+    if (existingUsername) {
+      throw new RpcException({
+        statusCode: 409,
+        message: 'Username already exists'
       });
     }
     
