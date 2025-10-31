@@ -1,7 +1,7 @@
 import { useAuth } from "@/context/AuthContext";
-import { Flex, Box, Input, Button, Text, IconButton, Separator } from "@chakra-ui/react";
+import { Flex, Box, Input, Button, Text, IconButton, Separator, Icon } from "@chakra-ui/react";
 import { useEffect, useState } from "react";
-import { LuLogOut, LuShoppingCart } from "react-icons/lu";
+import { LuLogOut, LuShoppingCart, LuUserRound } from "react-icons/lu";
 import { useNavigate } from "react-router";
 
 export const Navbar = () => {
@@ -80,15 +80,29 @@ export const Navbar = () => {
             <Flex gap={4} align="center">
             {username ? (
             <>
-                <Text 
-                    // color="white" 
-                    fontWeight="semibold"
-                    _hover={{color:"blue.400"}}
+                <Flex
+                    gapX={"1rem"}
+                    role="group"
                     cursor={"pointer"}
+                    _hover={{color:"blue.400", borderColor: "blue.400"}}
                     onClick={navigateUserPage}
                 >
-                    {username}
-                </Text>
+                    <Flex
+                        rounded={"full"}
+                        border={"1px solid black"}
+                        _groupHover={{color:"blue.400", borderColor: "blue.400"}}
+                    >
+                        <LuUserRound size={"1.5rem"}/>
+                    </Flex>
+                    <Text 
+                        // color="white" 
+                        fontWeight="semibold"
+                        _groupHover={{color:"blue.400"}}
+                        cursor={"pointer"}
+                    >
+                        {username}
+                    </Text>
+                </Flex>
 
                 <Separator orientation="vertical" height="6"/>
 

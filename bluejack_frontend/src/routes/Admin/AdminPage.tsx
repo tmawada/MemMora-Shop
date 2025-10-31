@@ -139,7 +139,7 @@ export const AdminPage = ({onSuccess}:{onSuccess?: () => void}) => {
       try{
         const res = await AddProduct(formData);
 
-          if (res instanceof Error || res.status !== (200) ) {
+          if (res instanceof Error || res.status !== (201) ) {
             toaster.create({
                 title: "Error",
                 type: "error",

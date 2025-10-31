@@ -1,5 +1,3 @@
-"use client"
-
 import { useEffect, useState } from "react"
 import {
   Box,
@@ -7,14 +5,11 @@ import {
   Heading,
   Grid,
   Image,
-  Card,
-  CardBody,
   Button,
   HStack,
   VStack,
   Text,
   Input,
-  Badge,
   IconButton,
   Flex,
   Span,
@@ -24,44 +19,8 @@ import { LuArrowLeft, LuHeart } from "react-icons/lu"
 import type { ProductResponse } from "@/interfaces/product/product"
 import { GetProductDetail } from "@/service/productService"
 import { formatIDR } from "@/utils/utils"
-
-const PRODUCTS: Record<string, any> = {
-  "1": {
-    id: 1,
-    name: "Intel Core i9-13900K",
-    category: "CPU",
-    price: 589.99,
-    image: "/intel-core-i9.png",
-    rating: 4.8,
-    reviews: 245,
-    description:
-      "High-performance desktop processor with 24 cores and 32 threads. Perfect for gaming, streaming, and content creation.",
-    specs: {
-      "Cores/Threads": "24/32",
-      "Base Clock": "3.0 GHz",
-      "Boost Clock": "5.8 GHz",
-      TDP: "253W",
-      Socket: "LGA1700",
-    },
-  },
-  "2": {
-    id: 2,
-    name: "NVIDIA RTX 4090",
-    category: "GPU",
-    price: 1599.99,
-    image: "/nvidia-rtx-4090-graphics-card.jpg",
-    rating: 4.9,
-    reviews: 189,
-    description: "Flagship graphics card with 16,384 CUDA cores. Designed for 4K gaming and professional workloads.",
-    specs: {
-      Memory: "24GB GDDR6X",
-      "Memory Interface": "384-bit",
-      "Boost Clock": "2.52 GHz",
-      "Power Consumption": "450W",
-      Connectivity: "PCIe 4.0",
-    },
-  },
-}
+import { useAuth } from "@/context/AuthContext"
+import { toaster } from "@/components/ui/toaster"
 
 export default function ProductDetailPage() {
   
@@ -84,6 +43,33 @@ export default function ProductDetailPage() {
 
         fetchProductDetail();
     }, [])
+
+    const {userId} = useAuth();
+
+    const addToCart = async () => {
+
+        const body = {
+            userId: userId,
+            productId: product?.id,
+            quantity: quantity
+        }
+
+        try{
+            const res = await createCart(body)
+            console.log("Res create cart: ", res)
+
+            toaster.create({
+                title: "Product added to cart",
+                type: "success"
+            })
+
+            return res;
+        }
+        catch(e){
+            return new Error(e)
+        }
+
+    }
 
     return (
         <Box minH="100vh" bg="white">
@@ -176,7 +162,7 @@ export default function ProductDetailPage() {
                         bg="blue.400"
                         fontWeight={"bold"}
                         size="lg"
-                        onClick={handleAddToCart}
+                        onClick={addToCart}
                     >
                         Add to Cart
                     </Button>
