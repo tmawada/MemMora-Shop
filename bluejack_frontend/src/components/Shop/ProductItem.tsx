@@ -4,6 +4,9 @@ import { LuHeart, LuShoppingCart } from "react-icons/lu";
 import { FaStar } from "react-icons/fa";
 import { formatIDR } from "@/utils/utils";
 import { useNavigate } from "react-router";
+import { createCart } from "@/service/cartService";
+import { useAuth } from "@/context/AuthContext";
+import { toaster } from "../ui/toaster";
 
 export const ProductItem = ({
   id,
@@ -18,8 +21,35 @@ export const ProductItem = ({
 
     const nav = useNavigate();
 
+    const {userId} = useAuth();
+
     const navigateProductDetail = () => {
         nav(`/product/${id}`)
+    }
+
+    const addToCart = async () => {
+
+        const body = {
+            userId: userId,
+            productId: id,
+            quantity: 1
+        }
+
+        try{
+            const res = await createCart(body)
+            console.log("Res create cart: ", res)
+
+            toaster.create({
+                title: "Product added to cart",
+                type: "success"
+            })
+
+            return res;
+        }
+        catch(e){
+            return new Error(e)
+        }
+
     }
     
   return (
@@ -114,6 +144,7 @@ export const ProductItem = ({
                 variant="solid"
                 size="md"
                 as="a"
+                onClick={addToCart}
             >
                 <LuShoppingCart />
             </IconButton>

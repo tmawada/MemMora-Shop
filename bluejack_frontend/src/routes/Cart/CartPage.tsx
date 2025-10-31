@@ -99,7 +99,10 @@ export default function CartPage() {
             </VStack>
 
             {/* Order Summary */}
-            <Box>
+            <Flex
+              flexDir={"column"}
+              h={"fit-content"}
+            >
               <Flex 
                 flexDir={"column"} 
                 position={{ base: "static", lg: "sticky" }} 
@@ -108,12 +111,12 @@ export default function CartPage() {
                 <Flex
                   flexDir={"column"}
                   border={"1px solid"}
-                  px={2}
-                  py={1}
+                  px={5}
+                  py={4}
                   borderColor={"gray.300"}
                   borderRadius={6}
                 >
-                  <Heading size="md" mb={4}>
+                  <Heading size="xl" mb={4}>
                     Order Summary
                   </Heading>
                   <VStack mb={6}>
@@ -128,7 +131,7 @@ export default function CartPage() {
                       <Text>{formatIDR(tax)}</Text>
                     </Flex>
 
-                    <Separator variant={"solid"} orientation={"horizontal"} size={"md"} colorPalette={"black"} />
+                    <Separator variant={"solid"} orientation={"horizontal"} size={"md"} h={2} colorPalette={"black"} />
 
                     <Flex justify="space-between" w="full" fontWeight="bold" fontSize="lg">
                       <Text>Total</Text>
@@ -137,7 +140,11 @@ export default function CartPage() {
                   </VStack>
 
                   {/* Section buat CO */}
-                  <VStack>
+                  <Flex
+                    flexDir={"column"}
+                    gap={3}
+                    py={2}
+                  >
                     <Button 
                       w="full" 
                       bg="blue.400" 
@@ -154,11 +161,11 @@ export default function CartPage() {
                     >
                       Continue Shopping
                     </Button>
-                  </VStack>
+                  </Flex>
 
                 </Flex>
               </Flex>
-            </Box>
+            </Flex>
           </Grid>
         )}
       </Container>

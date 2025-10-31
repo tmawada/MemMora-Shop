@@ -137,18 +137,32 @@ export const AdminPage = ({onSuccess}:{onSuccess?: () => void}) => {
       console.log("FormData: ", formData)
 
       try{
-          await AddProduct(formData);
+        const res = await AddProduct(formData);
+
+          if (res instanceof Error || res.status !== (200) ) {
+            toaster.create({
+                title: "Error",
+                type: "error",
+                description: "Failed to add product"
+            });
+              return;
+          }
 
           toaster.create({
               title: "Product added successful",
               type: "success"
-          })
+          });
 
           reset();
           onSuccess?.()
       }
       catch(e){
-          console.log(e)
+        toaster.create({
+            title: "Error",
+            type: "error",
+            description: "Failed to add product"
+        });
+        console.log(e)
       }
   }
 

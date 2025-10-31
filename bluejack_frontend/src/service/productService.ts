@@ -7,6 +7,7 @@ export const AddProduct = async (formData: FormData) => {
 
     try{
         const res = await axios.post(url, formData);
+
         console.log("Res: ", res)
         return res;
     }

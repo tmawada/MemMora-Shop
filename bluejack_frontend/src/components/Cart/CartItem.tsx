@@ -1,8 +1,5 @@
-import type { ProductProps } from "@/interfaces/product/product";
-import { GetProductDetail } from "@/service/productService";
 import { formatIDR } from "@/utils/utils";
 import { Button, Flex, IconButton, Image, Input, Text, Box } from "@chakra-ui/react";
-import { useEffect, useState } from "react";
 import { LuTrash2 } from "react-icons/lu";
 
 export interface CartItemProps {
