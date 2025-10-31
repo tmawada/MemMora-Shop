@@ -1,7 +1,7 @@
-import { Body, Controller, Get, Inject, Param, Post, Req, UploadedFile, UseGuards, UseInterceptors } from "@nestjs/common";
+import { Body, Controller, Get, Inject, Param, Post, Query, Req, UploadedFile, UseGuards, UseInterceptors } from "@nestjs/common";
 import { ClientProxy } from "@nestjs/microservices";
 import { FileInterceptor } from "@nestjs/platform-express";
-import { firstValueFrom } from "rxjs";
+import { first, firstValueFrom } from "rxjs";
 import { AuthGuard } from "src/guards/auth/auth.guard";
 import { diskStorage } from "multer";
 import { extname } from "path";
@@ -28,14 +28,23 @@ export class ProductController{
     }))
     async createProduct(
         @UploadedFile() file: any,
-        @Body() body: { name: string; price: number; description: string }
+        @Body() body: { 
+            name: string; 
+            price: number; 
+            description: string; 
+            category: string; 
+            specifications:Record<string, string>
+        }
     ) {
-        // Compose DTO with image path
         const itemDto = {
             name: body.name,
             price: Number(body.price),
             description: body.description,
-            imgUrl: file.path,
+            imgUrl: file.path.replace(/\\/g, '/'),
+            category: body.category,
+            specifications: typeof body.specifications === 'string'
+                ? JSON.parse(body.specifications)
+                : body.specifications
         };
 
         console.log("Data item di Gateway: ", itemDto)
@@ -46,6 +55,65 @@ export class ProductController{
         catch (err) {
             console.error("Error sending to microservice:", err);
             throw err;
+        }
+    }
+
+    @Get("item")
+    async getProducts() {
+        try{
+            return await firstValueFrom(this.productClient.send("get-products",{}))
+        }
+        catch(e){
+            console.log("Err Get Products: ", e);
+        }
+    }
+
+    @Post("detail")
+    async getProductDetail(@Body() body :{id: string}) {
+        console.log("ID di Gateway: ", body.id)
+        try{
+            return await firstValueFrom(this.productClient.send("product", body.id))
+        }
+        catch(e){
+            console.log("Err Get Products: ", e);
+        }
+    }
+
+    @Post("cart")
+    async createCart(
+        @Body() body: {
+            userId: string; 
+            productId: string; 
+            quantity: string; 
+        }
+    ) {
+
+        console.log("userId: ",body.userId)
+
+        const cart = {
+            userId: body.userId,
+            productId: body.productId,
+            quantity: Number(body.quantity),
+        };
+
+        console.log("Cart: ", cart)
+
+        try{
+            return await firstValueFrom(this.productClient.send("create-cart", cart))
+        }
+        catch(e){
+            console.log("Err Get Products: ", e);
+        }
+    }
+
+    @Post("/user/cart-items")
+    async getUserCart(@Body() body:{userId: string}) {
+
+        try{
+            return await firstValueFrom(this.productClient.send("get-user-cart", body.userId))
+        }   
+        catch(e){
+            console.log("Err Get Cart: ", e)
         }
     }
 

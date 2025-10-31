@@ -23,7 +23,7 @@ export class UsersController {
   }
 
   @MessagePattern("get-user")
-  async getUser(@Payload() userId: number) {
+  async getUser(@Payload() userId: string) {
     return this.userService.getUser(userId)
   }
 

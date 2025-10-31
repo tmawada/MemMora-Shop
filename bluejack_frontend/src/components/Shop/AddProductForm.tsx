@@ -11,6 +11,7 @@ export const AddProductForm = ({onSuccess}:{onSuccess?: () => void}) =>{
     const [description, setDescription] = useState("");
     const [price, setPrice] = useState(0);
     const [image, setImage] = useState<File>(null);
+    const [errMessage, setErrMessage] = useState("");
     const [uploadResetKey, setUploadResetKey] = useState<number>(0);
 
     const reset = () => {
@@ -21,8 +22,31 @@ export const AddProductForm = ({onSuccess}:{onSuccess?: () => void}) =>{
         setUploadResetKey(prev => prev + 1);
     }
 
+    const validateForm = () => {
+        if(name === ""){
+            setErrMessage("Product name can't be empty")
+            return false
+        }
+        if(description === ""){
+            setErrMessage("Product description can't be empty")
+            return false
+        }
+        if(price === 0 || price === null){
+            setErrMessage("Product price can't be empty")
+            return false
+        }
+        if (image === null){
+            setErrMessage("Product image must be selected")
+            return false
+        }
+        setErrMessage("")
+        return true
+    }
+
     const submitProduct = async (e) => {
         e.preventDefault()
+
+        if (!validateForm()) return;
 
         const formData = new FormData()
         formData.append("name", name)
@@ -83,8 +107,9 @@ export const AddProductForm = ({onSuccess}:{onSuccess?: () => void}) =>{
                                 placeholder="Input product name"
                                 w={"full"}
                                 border={"0.5px solid"}
-                                borderColor={"blue.100"}
+                                borderColor={"blue.400"}
                                 borderRadius={6}
+                                _focus={{borderColor:"blue.400", borderWidth:2}}
                                 onChange={(e) => {setName(e.target.value)}}
                             >
                             </Input>
@@ -105,11 +130,12 @@ export const AddProductForm = ({onSuccess}:{onSuccess?: () => void}) =>{
                             <Text fontSize={"sm"}> Product Description </Text>
                             <Textarea
                                 border={"1px solid"}
-                                borderColor={"blue.100"}
+                                borderColor={"blue.400"}
                                 backgroundColor={"transparent"}
                                 className="py-4"
                                 placeholder="Input description" 
                                 rows={3}
+                                _focus={{borderColor:"blue.400", borderWidth:2}}
                                 onChange={(e) => {setDescription(e.target.value)}}
                             />
                         </Flex>
@@ -131,9 +157,10 @@ export const AddProductForm = ({onSuccess}:{onSuccess?: () => void}) =>{
                                 placeholder="Input product price name"
                                 w={"full"}
                                 border={"0.5px solid"}
-                                borderColor={"blue.100"}
+                                borderColor={"blue.400"}
                                 borderRadius={6}
                                 type={"number"}
+                                _focus={{borderColor:"blue.400", borderWidth:2}}
                                 onChange={(e) => {setPrice(Number(e.target.value))}}
                             >
                             </Input>
@@ -160,14 +187,27 @@ export const AddProductForm = ({onSuccess}:{onSuccess?: () => void}) =>{
                         </Flex>
                     </Flex>
 
+                    <Text 
+                        mt={5}
+                        w={"full"}
+                        textAlign={"center"}
+                        color={"red"} 
+                        fontSize={"sm"} 
+                        fontWeight={"semibold"}
+                    >
+                        {errMessage}
+                    </Text>
+
                     <Button
                         type="submit"
                         marginTop={5}
-                        bg={"blue.100"}
+                        bg={"blue.400"}
                         fontWeight={"bold"}
+                        _hover={{bg: "blue.200"}}
                     >
                         Add Product
                     </Button>
+
                 </Flex>
 
             </form>

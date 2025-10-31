@@ -32,7 +32,11 @@ let ProductController = class ProductController {
             name: body.name,
             price: Number(body.price),
             description: body.description,
-            imgUrl: file.path,
+            imgUrl: file.path.replace(/\\/g, '/'),
+            category: body.category,
+            specifications: typeof body.specifications === 'string'
+                ? JSON.parse(body.specifications)
+                : body.specifications
         };
         console.log("Data item di Gateway: ", itemDto);
         try {
@@ -41,6 +45,46 @@ let ProductController = class ProductController {
         catch (err) {
             console.error("Error sending to microservice:", err);
             throw err;
+        }
+    }
+    async getProducts() {
+        try {
+            return await (0, rxjs_1.firstValueFrom)(this.productClient.send("get-products", {}));
+        }
+        catch (e) {
+            console.log("Err Get Products: ", e);
+        }
+    }
+    async getProductDetail(body) {
+        console.log("ID di Gateway: ", body.id);
+        try {
+            return await (0, rxjs_1.firstValueFrom)(this.productClient.send("product", body.id));
+        }
+        catch (e) {
+            console.log("Err Get Products: ", e);
+        }
+    }
+    async createCart(body) {
+        console.log("userId: ", body.userId);
+        const cart = {
+            userId: body.userId,
+            productId: body.productId,
+            quantity: Number(body.quantity),
+        };
+        console.log("Cart: ", cart);
+        try {
+            return await (0, rxjs_1.firstValueFrom)(this.productClient.send("create-cart", cart));
+        }
+        catch (e) {
+            console.log("Err Get Products: ", e);
+        }
+    }
+    async getUserCart(body) {
+        try {
+            return await (0, rxjs_1.firstValueFrom)(this.productClient.send("get-user-cart", body.userId));
+        }
+        catch (e) {
+            console.log("Err Get Cart: ", e);
         }
     }
 };
@@ -68,6 +112,33 @@ __decorate([
     __metadata("design:paramtypes", [Object, Object]),
     __metadata("design:returntype", Promise)
 ], ProductController.prototype, "createProduct", null);
+__decorate([
+    (0, common_1.Get)("item"),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", Promise)
+], ProductController.prototype, "getProducts", null);
+__decorate([
+    (0, common_1.Post)("detail"),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], ProductController.prototype, "getProductDetail", null);
+__decorate([
+    (0, common_1.Post)("cart"),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], ProductController.prototype, "createCart", null);
+__decorate([
+    (0, common_1.Post)("/user/cart-items"),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], ProductController.prototype, "getUserCart", null);
 exports.ProductController = ProductController = __decorate([
     (0, common_1.Controller)('api/product'),
     __param(0, (0, common_1.Inject)("PRODUCT-SERVICE")),

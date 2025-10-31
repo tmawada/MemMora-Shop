@@ -12,6 +12,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.ProductService = void 0;
 const common_1 = require("@nestjs/common");
 const prisma_service_1 = require("./prisma/prisma.service");
+const microservices_1 = require("@nestjs/microservices");
 let ProductService = class ProductService {
     prisma;
     constructor(prisma) {
@@ -20,23 +21,111 @@ let ProductService = class ProductService {
     getHello(test) {
         return `${test.message}, Hello from Product Service !`;
     }
-    async createItem(data) {
+    async createProduct(data) {
         console.log("Data di product service: ", data);
-        return await this.prisma.item.create({
+        return await this.prisma.product.create({
             data: {
-                price: data.price,
                 name: data.name,
+                price: data.price,
+                category: data.category,
                 description: data.description,
                 imgUrl: data.imgUrl,
+                specifications: data.specifications,
             },
+            select: {
+                id: true,
+                name: true,
+                category: true,
+                price: true,
+                description: true,
+                imgUrl: true,
+                specifications: true,
+            }
+        });
+    }
+    async getAllProducts() {
+        return await this.prisma.product.findMany({
             select: {
                 id: true,
                 name: true,
                 price: true,
                 description: true,
                 imgUrl: true,
+                category: true,
+                specifications: true,
             }
         });
+    }
+    async getProductDetails(id) {
+        try {
+            return await this.prisma.product.findUnique({
+                where: { id }
+            });
+        }
+        catch (e) {
+            throw new microservices_1.RpcException({
+                statusCode: 500,
+                message: e
+            });
+        }
+    }
+    async createCart(cart) {
+        console.log("Cart di product service: ", cart);
+        return await this.prisma.cart.create({
+            data: {
+                userId: cart.userId,
+                productId: cart.productId,
+                quantity: cart.quantity
+            },
+            select: {
+                id: true,
+                userId: true,
+                productId: true,
+                quantity: true
+            }
+        });
+    }
+    async getUserCart(userId) {
+        try {
+            const cartList = await this.prisma.cart.findMany({
+                where: { userId },
+                select: {
+                    id: true,
+                    productId: true,
+                    quantity: true,
+                }
+            });
+            const userCart = [];
+            for (const cart of cartList) {
+                const product = await this.prisma.product.findUnique({
+                    where: { id: cart.productId },
+                    select: {
+                        id: true,
+                        name: true,
+                        imgUrl: true,
+                        price: true
+                    }
+                });
+                if (product) {
+                    const resData = {
+                        cartId: cart.id,
+                        productId: product?.id,
+                        name: product?.name,
+                        imgUrl: product?.imgUrl,
+                        price: product?.price,
+                        quantity: cart.quantity
+                    };
+                    userCart.push(resData);
+                }
+            }
+            return userCart;
+        }
+        catch (e) {
+            throw new microservices_1.RpcException({
+                statusCode: 500,
+                message: e
+            });
+        }
     }
 };
 exports.ProductService = ProductService;

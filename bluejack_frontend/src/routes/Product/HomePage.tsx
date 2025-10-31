@@ -79,6 +79,7 @@ export const HomePage = () => {
                 flexDir={"column"}      
                 px={10}
                 py={8}      
+                // w={"full"}
             >
                 <Text 
                     w={"full"}
@@ -88,13 +89,19 @@ export const HomePage = () => {
                 >
                     Featured Products
                 </Text>
+                { products.length == 0 ?
+                <Text w={"full"} h={"300px"} textAlign={"center"}>
+                    There's no product right now
+                </Text>
+                :
                 <Grid
                     templateColumns="repeat(3, 1fr)" gap="6"
-                    >
+                >
                     {products.map((product) => (
                         <ProductItem key={product.id} {...product} />
                     ))}
                 </Grid>
+                }
             </Flex>
             
             

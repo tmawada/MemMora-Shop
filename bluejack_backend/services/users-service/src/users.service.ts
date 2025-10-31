@@ -66,7 +66,7 @@ export class UsersService {
     })
   }
 
-  async getUser(userId: number) {
+  async getUser(userId: string) {
     return await this.prisma.user.findUnique({
       where: {id: userId}
     })

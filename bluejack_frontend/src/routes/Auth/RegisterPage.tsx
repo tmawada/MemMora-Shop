@@ -45,11 +45,6 @@ export default function LoginPage () {
         catch(err){
             const mes = String(err);
             setErrorMessage(mes);
-
-            // toaster.create({
-            //     title: `${mes}`,
-            //     type: "error"
-            // })
         }
     };
 
@@ -130,7 +125,7 @@ export default function LoginPage () {
                             w={"full"}
                             border={"0.5px solid"}
                             borderRadius={6}
-                            _focus={{borderColor:"blue.100", borderWidth:2}}
+                            _focus={{borderColor:"blue.400", borderWidth:2}}
                             onChange={(e) => {setName(e.target.value)}}
                         >
                         </Input>
@@ -146,7 +141,7 @@ export default function LoginPage () {
                             w={"full"}
                             border={"0.5px solid"}
                             borderRadius={6}
-                            _focus={{borderColor:"blue.100", borderWidth:2}}
+                            _focus={{borderColor:"blue.400", borderWidth:2}}
                             onChange={(e) => {setUsername(e.target.value)}}
                         >
                         </Input>
@@ -162,7 +157,7 @@ export default function LoginPage () {
                             w={"full"}
                             border={"0.5px solid"}
                             borderRadius={6}
-                            _focus={{borderColor:"blue.100", borderWidth:2}}
+                            _focus={{borderColor:"blue.400", borderWidth:2}}
                             type="email"
                             onChange={(e) => {setEmail(e.target.value)}}
                         >
@@ -180,7 +175,7 @@ export default function LoginPage () {
                             w={"full"}
                             border={"0.5px solid"}
                             borderRadius={6}
-                            _focus={{borderColor:"blue.100", borderWidth:2}}
+                            _focus={{borderColor:"blue.400", borderWidth:2}}
                             onChange={(e) => {setPassword(e.target.value)}}
                         >
                         </Input>
@@ -197,14 +192,14 @@ export default function LoginPage () {
                             w={"full"}
                             border={"0.5px solid"}
                             borderRadius={6}
-                            _focus={{borderColor:"blue.100", borderWidth:2}}
+                            _focus={{borderColor:"blue.400", borderWidth:2}}
                             onChange={(e) => {setConfPassword(e.target.value)}}
                         >
                         </Input>
                     </Flex>
 
                     <Button
-                        bg={"blue.100"}
+                        bg={"blue.400"}
                         w={"full"}
                         fontWeight={"bold"}
                         _hover={{bg: "blue.200"}}
@@ -221,7 +216,7 @@ export default function LoginPage () {
                         {"Already have an account ? "}
 
                         <Span 
-                            color={"blue.100"} 
+                            color={"blue.400"} 
                             cursor={"pointer"}
                             _hover={{color:"blue.300"}}
                             onClick={navigateLoginPage}

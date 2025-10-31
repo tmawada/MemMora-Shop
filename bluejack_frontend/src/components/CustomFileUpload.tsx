@@ -116,10 +116,7 @@ export const CustomFileUpload = ({
                     file={file}
                   >
                     <Flex flexDir={"column"} w={"full"} alignItems={"center"} justifyContent={"center"}>
-                      {/* <FileUpload.ItemPreview type="image/*" width={"full"} >
-                        <FileUpload.ItemPreviewImage />
-                      </FileUpload.ItemPreview> */}
-                      <Box flex="0 0 auto" w={"full"}  overflow="hidden" borderRadius="md">
+                      <Box flex="0 0 auto" w={"40%"}  overflow="hidden" borderRadius="md">
                        <FileUpload.ItemPreview type="image/*" width="full" >
                           <FileUpload.ItemPreviewImage style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                         </FileUpload.ItemPreview>

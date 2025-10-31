@@ -1,16 +1,55 @@
 import { ItemDTO } from './dto/ItemDto';
 import { PrismaService } from './prisma/prisma.service';
+import { CartDTO } from './dto/CartDto';
+type CartProduct = {
+    cartId: string;
+    productId: string;
+    name: string;
+    imgUrl: string;
+    price: number;
+    quantity: number;
+};
 export declare class ProductService {
     private prisma;
     constructor(prisma: PrismaService);
     getHello(test: {
         message: string;
     }): string;
-    createItem(data: ItemDTO): Promise<{
+    createProduct(data: ItemDTO): Promise<{
         id: string;
         name: string;
         price: number;
         description: string;
         imgUrl: string;
+        category: string;
+        specifications: import("@prisma/client/runtime/library").JsonValue;
     }>;
+    getAllProducts(): Promise<{
+        id: string;
+        name: string;
+        price: number;
+        description: string;
+        imgUrl: string;
+        category: string;
+        specifications: import("@prisma/client/runtime/library").JsonValue;
+    }[]>;
+    getProductDetails(id: string): Promise<{
+        id: string;
+        name: string;
+        price: number;
+        description: string;
+        imgUrl: string;
+        category: string;
+        specifications: import("@prisma/client/runtime/library").JsonValue;
+        createdAt: Date;
+        updatedAt: Date;
+    } | null>;
+    createCart(cart: CartDTO): Promise<{
+        id: string;
+        userId: string;
+        productId: string;
+        quantity: number;
+    }>;
+    getUserCart(userId: string): Promise<CartProduct[]>;
 }
+export {};

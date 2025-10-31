@@ -1,10 +1,11 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
-import { getUserFromToken, getRoleFromToken } from "@/utils/authUtils";
+import { getUserFromToken, getRoleFromToken, getUserIdFromToken } from "@/utils/authUtils";
 
 interface AuthContextType {
+  userId: string;
   username: string;
   role: string;
-  setAuth: (username: string, role: string) => void;
+  setAuth: (userId: string, username: string, role: string) => void;
   logout: () => void;
 }
 
@@ -13,27 +14,31 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [username, setUsername] = useState("");
   const [role, setRole] = useState("");
+  const [userId, setUserId] = useState("");
 
   useEffect(() => {
     const token = localStorage.getItem("jwt");
     setUsername(getUserFromToken(token));
     setRole(getRoleFromToken(token));
+    setUserId(getUserIdFromToken(token));
   }, []);
 
-  const setAuth = (username: string, role: string) => {
+  const setAuth = (id: string,username: string, role: string) => {
     setUsername(username);
     setRole(role);
+    setUserId(id);
   };
 
   const logout = () => {
     localStorage.removeItem("jwt");
     setUsername("");
+    setUserId("");
     setRole("");
     window.location.reload();
   };
 
   return (
-    <AuthContext.Provider value={{ username, role, setAuth, logout }}>
+    <AuthContext.Provider value={{ userId, username, role, setAuth, logout }}>
       {children}
     </AuthContext.Provider>
   );

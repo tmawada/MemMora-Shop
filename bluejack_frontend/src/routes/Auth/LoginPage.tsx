@@ -29,7 +29,7 @@ export default function LoginPage () {
         try{
             const res = await login(data);
             
-            setAuth(res.username, res.role);
+            setAuth(res.sub, res.username, res.role);
 
             toaster.create({    
                 title: `Login Successful`,

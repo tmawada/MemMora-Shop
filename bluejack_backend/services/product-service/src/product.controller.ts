@@ -2,6 +2,7 @@ import { Body, Controller, Get, UseInterceptors } from '@nestjs/common';
 import { ProductService } from './product.service';
 import { MessagePattern, Payload } from '@nestjs/microservices';
 import type { ItemDTO } from './dto/ItemDto';
+import type { CartDTO } from './dto/CartDto';
 
 @Controller()
 export class ProductController {
@@ -13,11 +14,31 @@ export class ProductController {
   }
 
   @MessagePattern("create-product")
-  async createItem(itemDTO: ItemDTO) {
+  async createProduct(itemDTO: ItemDTO) {
 
     console.log("Item DTO di Product Controller: ", itemDTO)
 
-    return this.productService.createItem(itemDTO);
+    return this.productService.createProduct(itemDTO);
+  }
+
+  @MessagePattern("get-products")
+  getAllProducts () {
+    return this.productService.getAllProducts();
+  }
+
+  @MessagePattern("product")
+  getProductDetail(id: string) {
+    return this.productService.getProductDetails(id)
+  }
+
+  @MessagePattern("create-cart")
+  createCart(cart: CartDTO) {
+    return this.productService.createCart(cart)
+  }
+
+  @MessagePattern("get-user-cart")
+  getUserCart(userId: string){
+    return this.productService.getUserCart(userId);
   }
 
 }

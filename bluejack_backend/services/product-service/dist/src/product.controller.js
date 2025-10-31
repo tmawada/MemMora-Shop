@@ -21,9 +21,21 @@ let ProductController = class ProductController {
     async getHello(test) {
         return this.productService.getHello(test);
     }
-    async createItem(itemDTO) {
+    async createProduct(itemDTO) {
         console.log("Item DTO di Product Controller: ", itemDTO);
-        return this.productService.createItem(itemDTO);
+        return this.productService.createProduct(itemDTO);
+    }
+    getAllProducts() {
+        return this.productService.getAllProducts();
+    }
+    getProductDetail(id) {
+        return this.productService.getProductDetails(id);
+    }
+    createCart(cart) {
+        return this.productService.createCart(cart);
+    }
+    getUserCart(userId) {
+        return this.productService.getUserCart(userId);
     }
 };
 exports.ProductController = ProductController;
@@ -38,7 +50,31 @@ __decorate([
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", Promise)
-], ProductController.prototype, "createItem", null);
+], ProductController.prototype, "createProduct", null);
+__decorate([
+    (0, microservices_1.MessagePattern)("get-products"),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", void 0)
+], ProductController.prototype, "getAllProducts", null);
+__decorate([
+    (0, microservices_1.MessagePattern)("product"),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], ProductController.prototype, "getProductDetail", null);
+__decorate([
+    (0, microservices_1.MessagePattern)("create-cart"),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", void 0)
+], ProductController.prototype, "createCart", null);
+__decorate([
+    (0, microservices_1.MessagePattern)("get-user-cart"),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], ProductController.prototype, "getUserCart", null);
 exports.ProductController = ProductController = __decorate([
     (0, common_1.Controller)(),
     __metadata("design:paramtypes", [product_service_1.ProductService])

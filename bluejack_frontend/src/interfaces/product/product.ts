@@ -8,15 +8,28 @@ export interface AddItemsProps {
 export interface ProductProps{
     id: string;
     name: string;
+    category: string;
     price: number;
     description: string;
     image: File;
+    specifications: Record<string, string> 
 }
 
 export interface CartItemProps {
-  id: number
+  cartId: string
+  productId: string
   name: string
   price: number
+  imgUrl: string
   quantity: number
-  image: string
+}
+
+export interface ProductResponse{
+    id: string;
+    name: string;
+    category: string;
+    price: number;
+    description: string;
+    imgUrl: string;
+    specifications: Record<string, string> 
 }

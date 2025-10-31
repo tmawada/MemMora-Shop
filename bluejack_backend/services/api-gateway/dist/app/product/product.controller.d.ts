@@ -7,5 +7,19 @@ export declare class ProductController {
         name: string;
         price: number;
         description: string;
+        category: string;
+        specifications: Record<string, string>;
+    }): Promise<any>;
+    getProducts(): Promise<any>;
+    getProductDetail(body: {
+        id: string;
+    }): Promise<any>;
+    createCart(body: {
+        userId: string;
+        productId: string;
+        quantity: string;
+    }): Promise<any>;
+    getUserCart(body: {
+        userId: string;
     }): Promise<any>;
 }

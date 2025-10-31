@@ -1,11 +1,14 @@
 import { createBrowserRouter } from "react-router";
 import { DefaultLayout } from "./DefaultLayout";
-import { HomePage } from "./Shop/HomePage";
+import { HomePage } from "./Product/HomePage";
 import LoginPage from "./Auth/LoginPage";
-import { AuthGuard, PublicRoute, RootRedirect } from "@/context/authenticationContext";
+import { AuthGuard, PublicRoute, RoleGuard, RootRedirect } from "@/context/authenticationContext";
 import { UserPage } from "./User/UserPage";
 import CartPage, {  } from "./Cart/CartPage";
 import RegisterPage from "./Auth/RegisterPage";
+import { AdminCartPage } from "./Cart/AdminCartPage";
+import {AdminPage } from "./Admin/AdminPage";
+import ProductDetailPage from "./Product/ProductDetailPage";
 
 export const routes = createBrowserRouter([
     {
@@ -57,6 +60,30 @@ export const routes = createBrowserRouter([
                 element: (
                     <AuthGuard>
                         <CartPage />
+                    </AuthGuard>
+                )
+            },
+            {
+                path: "admin-cart",
+                element: (
+                    <RoleGuard allowedRoles={"admin"}>
+                        <AdminCartPage />
+                    </RoleGuard>
+                )
+            },
+            {
+                path: "admin-dashboard",
+                element: (
+                    <RoleGuard allowedRoles={"admin"}>
+                        <AdminPage></AdminPage>
+                    </RoleGuard>
+                )
+            },
+            {
+                path: `product/:id`,
+                element: (
+                    <AuthGuard>
+                        <ProductDetailPage />
                     </AuthGuard>
                 )
             }

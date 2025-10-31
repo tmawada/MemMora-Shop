@@ -2,6 +2,8 @@ import type { ProductProps } from "@/interfaces/product/product";
 import { Box, Button, Flex, HStack, IconButton, Image, Text, Badge } from "@chakra-ui/react";
 import { LuHeart, LuShoppingCart } from "react-icons/lu";
 import { FaStar } from "react-icons/fa";
+import { formatIDR } from "@/utils/utils";
+import { useNavigate } from "react-router";
 
 export const ProductItem = ({
   id,
@@ -9,10 +11,17 @@ export const ProductItem = ({
   description,
   imgUrl,
   price,
-  category = "Product",
+  category,
   rating = 4.8,
   sold = 245,
 }: ProductProps & { category?: string; rating?: number; sold?: number }) => {
+
+    const nav = useNavigate();
+
+    const navigateProductDetail = () => {
+        nav(`/product/${id}`)
+    }
+    
   return (
     <Box
       w="340px"
@@ -31,7 +40,12 @@ export const ProductItem = ({
       flexDirection="column"
       justifyContent="space-between"
     >
-      <Box position="relative" h="200px" py={2}>
+        <Box 
+            position="relative"  
+            h="200px" 
+            py={2}
+            onClick={navigateProductDetail}
+        >
         <Image
             src={`http://localhost:3000/${imgUrl}`}
             alt={name}
@@ -42,27 +56,39 @@ export const ProductItem = ({
             borderColor={"gray.200"}
         />
 
-        <IconButton
+        {/* <IconButton
             aria-label="Add to wishlist"
             position="absolute"
             top={3}
             right={3}
             bg="whiteAlpha.800"
-            _hover={{ bg: "blue.100", color: "blue.500" }}
+            _hover={{ bg: "red.200" }}
             size="md"
             borderRadius="full"
             border={"1px solid gray"}
         >
             <LuHeart color="gray" size={20} />
-        </IconButton>
+        </IconButton> */}
       </Box>
 
       <Box p={6} flex="1">
-            <Text fontSize="sm" color="gray.500" mb={1} letterSpacing="wide">
+            <Text 
+                fontSize="sm" 
+                color="gray.500" 
+                mb={1} letterSpacing="wide"
+                fontWeight={"semibold"}
+            >
                 {category}
             </Text>
 
-            <Text fontWeight="semibold" fontSize="md" color="gray.800" mb={2} noOfLines={2}>
+            <Text 
+                fontWeight="semibold" 
+                fontSize="md" 
+                color="gray.800"
+                mb={2}
+                transition={"ease-in-out .2s"}
+                _hover={{color:"blue.400"}}
+            >
                 {name}
             </Text>
 
@@ -78,9 +104,9 @@ export const ProductItem = ({
             </HStack>
       </Box>
 
-      <Flex px={6} pb={6} justifyContent="space-between">
-            <Text fontWeight="semibold" fontSize="2xl" color="blue.400" mb={4}>
-                Rp {price}
+      <Flex px={6} pb={6} justifyContent="space-between" alignItems={"center"}>
+            <Text fontWeight={"semibold"} fontSize="xl" color="blue.400" mb={4}>
+                {formatIDR(price)}
             </Text>
 
             <IconButton
