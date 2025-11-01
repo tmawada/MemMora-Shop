@@ -4,14 +4,8 @@ export const createCart = async (body: {productId: string, userId: string, quant
 
     const url = "http://localhost:3000/api/product/cart";
 
-    // try{
-        const res = await axios.post(url, body);
-        // console.log("Res create cart service: ", res)
-        return res;
-    // }
-    // catch(e){
-    //     return new Error(e)
-    // }
+    const res = await axios.post(url, body);
+    return res;
 
 } 
 
@@ -28,3 +22,26 @@ export const getUserCart = async (userId: string) => {
         return new Error(e);
     }
 }
+
+export const updateCartQuantity = async (data: {cartId:string, quantity:number}) =>{
+
+    const url = "http://localhost:3000/api/product/user/cart-items";
+
+    console.log("Data update di service: ", data)
+
+    try{
+        const res = await axios.patch(url, {
+            cartId: data.cartId,
+            quantity: data.quantity
+        })
+
+        console.log("Update Q res: ", res)
+    }   
+    catch(e){
+        return new Error(e);
+    }
+
+
+
+}
+

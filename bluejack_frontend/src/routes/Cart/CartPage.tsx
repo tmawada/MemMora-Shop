@@ -15,7 +15,7 @@ import { LuArrowLeft } from "react-icons/lu"
 import { CartItem } from "@/components/Cart/CartItem"
 import type { CartItemProps } from "@/interfaces/product/product"
 import { formatIDR } from "@/utils/utils"
-import { getUserCart } from "@/service/cartService"
+import { getUserCart, updateCartQuantity } from "@/service/cartService"
 import { useAuth } from "@/context/AuthContext"
 
 export default function CartPage() {
@@ -23,7 +23,24 @@ export default function CartPage() {
 
   const { userId } = useAuth()
 
-  const handleQuantityChange = (id: string, newQuantity: number) => {
+  const handleQuantityChange = async (id: string, newQuantity: number) => {
+
+    const cartItem = cartItems.find(item => item.productId === id)
+  
+    if (cartItem) {
+      try {
+        // Update quantity in backend
+        await updateCartQuantity({
+          cartId: cartItem.cartId, // Make sure/your CartItemProps has an 'id' field for the cart entry
+          quantity: newQuantity
+        })
+        console.log("Quantity updated successfully")
+      } catch (e) {
+        console.error("Failed to update quantity:", e)
+        // Optionally revert the UI change if backend update fails
+      }
+    }
+
     setCartItems(items =>
       items.map(item =>
         item.productId === id ? { ...item, quantity: newQuantity } : item
