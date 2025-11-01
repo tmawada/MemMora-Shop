@@ -2,6 +2,7 @@ import React from "react";
 import { Navigate } from "react-router";
 import type { ReactNode } from "react";
 import UnauthorizedPage from "@/routes/Auth/UnauthorizedPage";
+import { useAuth } from "./AuthContext";
 
 /**
  * Minimal JWT checks:
@@ -23,7 +24,7 @@ function isJwtValid(token: string | null) {
     if (payload.exp && typeof payload.exp === "number") {
       return payload.exp * 1000 > Date.now();
     }
-    return true; // no exp field -> assume valid for now
+    return true; 
   } 
   catch {
     return false;
@@ -48,9 +49,16 @@ export function PublicRoute({ children }: { children: ReactNode }) {
 }
 
 export function RootRedirect() {
+  const { role } = useAuth();
   const token = localStorage.getItem("jwt");
+
   if (token) {
-    return <Navigate to="/home-page" replace />;
+    if( role === "user"){
+      return <Navigate to="/home-page" replace />;
+    }
+    else if (role === "admin") {
+      return <Navigate to="/admin/dashboard" replace />;
+    }
   }
   return <Navigate to="/login" replace />;
 }

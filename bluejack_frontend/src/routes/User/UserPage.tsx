@@ -24,7 +24,7 @@ export const UserPage = () => {
     const fetchUserCheckout = async () => {
 
       if(!userId) return;
-      
+
       try {
         const res = await getUserCheckouts(userId);
         setUserCheckout(res);
@@ -91,13 +91,11 @@ export const UserPage = () => {
                   {username || "User"}
                 </Heading>
                 <Text color="gray.600" fontSize="sm">
-                  {email || "ga ada"}
+                  {email || "Ga ada email"}
                 </Text>
               </VStack>
 
-              <Separator my={2} />
-
-              <VStack w="full" gap={3}>
+              <VStack w="full" gap={2}>
                 <Button 
                   w="full" 
                   bg="blue.400" 
@@ -128,8 +126,33 @@ export const UserPage = () => {
             
             {
               userCheckout.length === 0 ? 
-              <Flex>
-                <Text>Ga ada barang</Text>
+              <Flex
+                flexDir={"column"} 
+                textAlign="center" 
+                py={12}
+                bg="white"
+                border="1px solid"
+                borderColor="gray.200"
+                borderRadius="lg"
+                p={6}
+                transition="all 0.2s"
+                _hover={{ 
+                    borderColor: "blue.300",
+                    boxShadow: "md"
+                }}
+              >
+                <Text 
+                  fontSize="xl" 
+                  color="gray.600" 
+                  mb={4}
+                >
+                  There's no order yet
+                </Text>
+                <a href="/home-page">
+                  <Button bg={"blue.400"} fontWeight={"bold"}>
+                    Start Shopping
+                  </Button>
+                </a>
               </Flex>
               :
               <Flex

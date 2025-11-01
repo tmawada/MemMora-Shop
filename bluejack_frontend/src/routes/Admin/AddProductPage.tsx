@@ -31,7 +31,7 @@ interface Spec {
   value: string
 }
 
-export const AdminPage = ({onSuccess}:{onSuccess?: () => void}) => {
+export const AddProductPage = ({onSuccess}:{onSuccess?: () => void}) => {
 
   const list_category = [
     {value: "" , label: "Select a category"},

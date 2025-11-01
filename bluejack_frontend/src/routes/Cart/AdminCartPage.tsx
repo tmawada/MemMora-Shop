@@ -9,7 +9,6 @@ export const AdminCartPage = () => {
 
     const handleAddItemSuccess = async () => {
         addDialog.close();
-        // await refetch();
     };
 
     return(

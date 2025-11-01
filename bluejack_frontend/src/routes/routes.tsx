@@ -6,9 +6,11 @@ import { AuthGuard, PublicRoute, RoleGuard, RootRedirect } from "@/context/authe
 import { UserPage } from "./User/UserPage";
 import CartPage, {  } from "./Cart/CartPage";
 import RegisterPage from "./Auth/RegisterPage";
-import { AdminCartPage } from "./Cart/AdminCartPage";
-import {AdminPage } from "./Admin/AdminPage";
+import { AddProductPage } from "./Admin/AddProductPage";
 import ProductDetailPage from "./Product/ProductDetailPage";
+import { AdminDashboard } from "./Admin/AdminDashboard";
+import { OrderDetailPage } from "./Admin/OrderDetailPage";
+import { AllOrdersPage } from "./Admin/AllOrdersPage";
 
 export const routes = createBrowserRouter([
     {
@@ -64,27 +66,43 @@ export const routes = createBrowserRouter([
                 )
             },
             {
-                path: "admin-cart",
-                element: (
-                    <RoleGuard allowedRoles={"admin"}>
-                        <AdminCartPage />
-                    </RoleGuard>
-                )
-            },
-            {
-                path: "admin-dashboard",
-                element: (
-                    <RoleGuard allowedRoles={"admin"}>
-                        <AdminPage></AdminPage>
-                    </RoleGuard>
-                )
-            },
-            {
                 path: `product/:id`,
                 element: (
                     <AuthGuard>
                         <ProductDetailPage />
                     </AuthGuard>
+                )
+            },
+            {
+                path: "admin/add-product",
+                element: (
+                    <RoleGuard allowedRoles={"admin"}>
+                        <AddProductPage/>
+                    </RoleGuard>
+                )
+            },
+            {
+                path: "admin/dashboard",
+                element: (
+                    <RoleGuard allowedRoles={"admin"}>
+                        <AdminDashboard/>
+                    </RoleGuard>
+                )
+            },
+            {
+                path: `admin/orders/:orderId`,
+                element: (
+                    <RoleGuard allowedRoles={"admin"}>
+                        <OrderDetailPage/>
+                    </RoleGuard>
+                )
+            },
+            {
+                path: `admin/orders-list/`,
+                element: (
+                    <RoleGuard allowedRoles={"admin"}>
+                        <AllOrdersPage/>
+                    </RoleGuard>
                 )
             }
         ],

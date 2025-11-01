@@ -1,8 +1,9 @@
 import type { CheckoutItemProps, CheckoutProps } from "@/interfaces/product/product";
 import { getCheckoutDetail } from "@/service/checkoutService";
-import { formatIDR } from "@/utils/utils"
+import { formatDate, formatIDR, toSentenceCase } from "@/utils/utils"
 import { Badge, Box, Flex, Separator, Text, VStack } from "@chakra-ui/react"
 import { useEffect, useState } from "react";
+import { CheckoutItemComponent } from "./CheckoutItemComponent";
 
 interface CheckoutItemComponentProps {
   checkoutId: string;
@@ -29,16 +30,15 @@ export const CheckoutItem = ({ checkoutId }: CheckoutItemComponentProps) => {
                 }, 0);
                 
                 setTotalPrice(total);
-                console.log("Total price:", total)
-
+                // console.log("Total price:", total)
             }
         }
 
         fetchCheckoutItem();
-
     }, [checkoutId])
 
     const getStatusColor = (status: string) => {
+        if(!status) return;
         switch (status.toLowerCase()) {
             case "delivered":
             return "green";
@@ -46,6 +46,8 @@ export const CheckoutItem = ({ checkoutId }: CheckoutItemComponentProps) => {
             return "blue";
             case "cancelled":
             return "red";
+            case "pending":
+            return "orange";
             default:
             return "gray";
         }
@@ -72,24 +74,22 @@ export const CheckoutItem = ({ checkoutId }: CheckoutItemComponentProps) => {
                 <Flex justify="space-between" mb={4}>
                     <VStack align="start" gap={1}>
                     <Text fontWeight="bold" fontSize="lg">
-                        {checkoutDetails?.id}
+                        {`Order #${checkoutDetails?.id}`}
                     </Text>
                     <Text fontSize="sm" color="gray.600">
-                        { new Date(checkoutDetails?.createdAt).toLocaleDateString("en-US", {
-                            year: "numeric",
-                            month: "numeric",
-                            day: "numeric"
-                        }) }
+                        {formatDate(checkoutDetails?.createdAt)}
                     </Text>
                     </VStack>
                     <Badge 
-                        colorScheme={getStatusColor("status")}
+                        bg={getStatusColor(checkoutDetails?.status)}
                         fontSize="sm"
                         px={3}
                         py={1}
                         borderRadius="full"
+                        fontWeight={"bold"}
+                        color={"white"}
                     >
-                        {checkoutDetails?.status}
+                        {toSentenceCase(checkoutDetails?.status)}
                     </Badge>
                 </Flex>
 
@@ -97,9 +97,7 @@ export const CheckoutItem = ({ checkoutId }: CheckoutItemComponentProps) => {
 
                 <VStack align="start" gap={2} mb={4}>
                     {checkoutItems?.map((item, index) => (
-                    <Text key={index} color="gray.700">
-                        • {item.name}
-                    </Text>
+                    <CheckoutItemComponent {...item}/>
                     ))}
                 </VStack>
 

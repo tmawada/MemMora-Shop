@@ -1,7 +1,7 @@
 import { useAuth } from "@/context/AuthContext";
 import { Flex, Box, Input, Button, Text, IconButton, Separator, Icon } from "@chakra-ui/react";
-import { useEffect, useState } from "react";
-import { LuLogOut, LuShoppingCart, LuUserRound } from "react-icons/lu";
+import { useState } from "react";
+import { LuLayoutDashboard, LuLogOut, LuShoppingCart, LuUserRound } from "react-icons/lu";
 import { useNavigate } from "react-router";
 
 export const Navbar = () => {
@@ -24,6 +24,10 @@ export const Navbar = () => {
         nav("/cart")
     }
 
+    const navigateAdminDashboard = () => {
+        nav("/admin/dashboard")
+    }
+
     return (
         <Flex
             position={"sticky"}
@@ -41,7 +45,6 @@ export const Navbar = () => {
             <Flex
                 flex={1}
             >
-                {/* Logo */}
                 <Text 
                     fontSize="2xl" 
                     fontWeight="bold" 
@@ -50,10 +53,9 @@ export const Navbar = () => {
                     cursor={"pointer"}
                     onClick={navigateHomePage}
                 >
-                    Bluejack
+                    meMMora
                 </Text>
 
-                {/* Search Bar */}
                 <Box mx={8} flex={1} maxW="500px">
                     <Input
                     placeholder="Search products"
@@ -66,7 +68,6 @@ export const Navbar = () => {
                 <IconButton 
                     aria-label="cart" 
                     variant={"ghost"} 
-                    // color={"white"} 
                     _hover={{color:"blue.400", bg:"white"}}
                     onClick={navigateCartPage}
                 >
@@ -75,11 +76,21 @@ export const Navbar = () => {
 
             </Flex>
 
-            {/* Right Side Links/Buttons */}
-            
             <Flex gap={4} align="center">
             {username ? (
             <>
+                <Flex
+                    rounded={"full"}
+                    color={"blue.400"}
+                    _hover={{color:"blue.800", borderColor: "blue.400"}}
+                    cursor={"pointer"}
+                    onClick={navigateAdminDashboard}
+                    mr={3}
+                >
+                    <LuLayoutDashboard size={"1.5rem"}/>
+                </Flex>
+
+
                 <Flex
                     gapX={"1rem"}
                     role="group"
@@ -95,7 +106,6 @@ export const Navbar = () => {
                         <LuUserRound size={"1.5rem"}/>
                     </Flex>
                     <Text 
-                        // color="white" 
                         fontWeight="semibold"
                         _groupHover={{color:"blue.400"}}
                         cursor={"pointer"}

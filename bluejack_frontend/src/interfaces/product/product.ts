@@ -48,3 +48,15 @@ export interface CheckoutProps {
   status: string;
   items: CheckoutItemProps[];
 }
+
+export interface Order {
+  id: string
+  userId: string
+  totalPrice: number
+  status: string
+  createdAt: string
+}
+
+export interface OrderWithUsername extends Order {
+    username: string;
+}

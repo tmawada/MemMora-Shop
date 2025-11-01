@@ -1,3 +1,4 @@
+import axiosInstance from "@/utils/axiosInstance";
 import axios from "axios"
 
 
@@ -35,5 +36,29 @@ export const GetProductDetail = async (id: string) => {
     }
     catch(e){
         return new Error(e);
+    }
+}
+
+export const GetTotalProduct = async () => {
+    try{
+        const res = await axiosInstance.get("/api/product/item/count", {});
+        console.log(res.data)
+        return res.data
+    }
+    catch(e){
+        console.log(e)
+        throw e
+    }
+}
+
+export const GetTotalRevenue = async () => {
+    try{
+        const res = await axiosInstance.get("/api/product/revenue", {});
+        console.log(res.data.totalRevenue)
+        return res.data.totalRevenue
+    }
+    catch(e){
+        console.log(e)
+        throw e
     }
 }

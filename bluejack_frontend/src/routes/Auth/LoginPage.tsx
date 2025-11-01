@@ -14,10 +14,6 @@ export default function LoginPage () {
 
     const { setAuth } = useAuth();
 
-    const redirectToHome = () => {
-        nav("/home-page")
-    };
-
     const handleLogin = async (e) => {
         e.preventDefault();
 
@@ -36,8 +32,12 @@ export default function LoginPage () {
                 type: "success",
             })
 
-            setTimeout(()=>{
-                redirectToHome();
+            setTimeout(() => {
+                if (res.role === "admin") {
+                    nav("/admin/dashboard")
+                } else {
+                    nav("/home-page")
+                }
             }, 500)
 
         }
