@@ -118,6 +118,8 @@ export const ProductItem = ({
                 mb={2}
                 transition={"ease-in-out .2s"}
                 _hover={{color:"blue.400"}}
+                onClick={navigateProductDetail}
+                cursor={"pointer"}
             >
                 {name}
             </Text>

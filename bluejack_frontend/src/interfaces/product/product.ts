@@ -33,3 +33,18 @@ export interface ProductResponse{
     imgUrl: string;
     specifications: Record<string, string> 
 }
+
+export interface CheckoutItemProps{
+    productId: string;
+    quantity: number;
+    name: string;
+    imgUrl: string;
+    price: number;
+}
+
+export interface CheckoutProps {
+  id: string;
+  createdAt: string;
+  status: string;
+  items: CheckoutItemProps[];
+}

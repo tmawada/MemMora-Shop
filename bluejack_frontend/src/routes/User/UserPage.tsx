@@ -2,158 +2,150 @@ import {
   Box,
   Container,
   Heading,
-  Grid,
   Button,
   VStack,
   HStack,
   Text,
-  Input,
-  Badge,
   Flex,
+  Separator,
 } from "@chakra-ui/react"
 import { useAuth } from "@/context/AuthContext"
-import { LuArrowLeft } from "react-icons/lu"
+import { LuArrowLeft, LuUserRound } from "react-icons/lu"
+import { useEffect, useState } from "react"
+import { getUserCheckouts } from "@/service/checkoutService"
+import { CheckoutItem } from "@/components/Checkout/CheckoutItem"
 
-export const UserPage = ()=> {
+export const UserPage = () => {
+  const {userId, username, email, logout} = useAuth();
 
-  const { username, logout } = useAuth()
+  const [userCheckout, setUserCheckout] = useState<{id: string}[]>([]);
 
-  if (!username) {
-    return (
-      <Box minH="100vh" bg="white" display="flex" alignItems="center" justifyContent="center">
-        <Flex 
-            flexDir={"column"}
-            maxW="md"
-        >
-          <Flex textAlign="center">
-            <Text fontSize="lg" color="gray.600" mb={4}>
-              Please log in to view your profile
-            </Text>
-            <a href="/login">
-              <Button colorScheme="blue">Go to Login</Button>
-            </a>
-          </Flex>
-        </Flex>
-      </Box>
-    )
-  }
+  useEffect(() => {
+    const fetchUserCheckout = async () => {
 
-  const handleLogout = () => {
-    logout()
-    router.push("/")
-  }
+      if(!userId) return;
+      
+      try {
+        const res = await getUserCheckouts(userId);
+        setUserCheckout(res);
+      } catch (e) {
+        console.error("Failed to fetch checkouts:", e);
+      }
+    }
+
+    fetchUserCheckout();
+  }, [userId]);
 
   return (
-    <Box minH="100vh" bg="white">
-      {/* <Navigation user={user} onLogout={logout} /> */}
-
-      <Container maxW="4xl" py={8}>
-        <a href="/">
-          <HStack color="primary.400" _hover={{ textDecoration: "underline" }} mb={8}>
+    <Box minH="100vh" bg="gray.50">
+      <Container maxW="6xl" py={8}>
+        <a href="/home-page">
+          <HStack 
+            color="blue.400" 
+            _hover={{ textDecoration: "underline" }} 
+            mb={8}
+          >
             <LuArrowLeft size={16} />
-            <Text>Back to Home</Text>
+            <Text fontSize="sm">Back to Home</Text>
           </HStack>
         </a>
 
-        <Grid templateColumns={{ base: "1fr", md: "1fr 2fr" }} gap={8}>
-          {/* Sidebar */}
-          <Flex>
-            <Flex textAlign="center">
-              {/* <Ava name={username} size="2xl" bg="primary.400" color="white" mb={4} /> */}
-              <Heading size="md" mb={1}>
-                {username}
-              </Heading>
-              <Text color="gray.600" mb={6}>
-                {/* {user.email} */}
-              </Text>
-              {/* <Button w="full" variant="outline" leftIcon={<LogOut size={16} />} onClick={handleLogout}> */}
-                {/* Logout
-              </Button> */}
-            </Flex>
+        <Heading size="2xl" mb={8} color="black">
+          My Account
+        </Heading>
+
+        <Flex 
+          gap={8}
+          flexDir={{ base: "column", lg: "row" }}
+          w="full"
+        >
+          {/* Profile Sidebar */}
+          <Flex
+            flexDir="column"
+            w={{ base: "full", lg: "350px" }}
+            h="fit-content"
+            bg="white"
+            borderRadius="lg"
+            p={6}
+            border="1px solid"
+            borderColor="gray.200"
+            position={{ base: "static", lg: "sticky" }}
+            top={24}
+          >
+            <VStack gap={4}>
+              <Flex
+                align="center"
+                justify="center"
+                border="2px solid"
+                borderColor="blue.400"
+                borderRadius="full"
+                w="80px"
+                h="80px"
+                bg="blue.50"
+              >
+                <LuUserRound size="2.5rem" color="#3b82f6" />
+              </Flex>
+              
+              <VStack gap={1}>
+                <Heading size="lg">
+                  {username || "User"}
+                </Heading>
+                <Text color="gray.600" fontSize="sm">
+                  {email || "ga ada"}
+                </Text>
+              </VStack>
+
+              <Separator my={2} />
+
+              <VStack w="full" gap={3}>
+                <Button 
+                  w="full" 
+                  bg="blue.400" 
+                  color="white"
+                  fontWeight="bold"
+                  _hover={{ bg: "blue.500" }}
+                >
+                  Edit Profile
+                </Button>
+                <Button 
+                  w="full" 
+                  variant="outline"
+                  colorScheme="red"
+                  fontWeight="bold"
+                  onClick={logout}
+                >
+                  Logout
+                </Button>
+              </VStack>
+            </VStack>
           </Flex>
 
-          {/* Main Content */}
-          <VStack align="stretch">
-            {/* Profile Information */}
-            <Flex>
+          {/* Order History */}
+          <Flex flexDir="column" flex={1}>
+            <Heading size="lg" mb={6}>
+              Order History
+            </Heading>
+            
+            {
+              userCheckout.length === 0 ? 
               <Flex>
-                <Heading size="lg" mb={6}>
-                  Profile Information
-                </Heading>
-                <VStack>
-                  <Flex>
-                    <Text>Full Name</Text>
-                    <Input value={username} bg="gray.100" disabled/>
-                  </Flex>
-                  <Flex>
-                    <Text>Email</Text>
-                    <Input value={username} bg="gray.100" disabled />
-                  </Flex>
-                  <Button colorScheme="blue" w="full">
-                    Edit Profile
-                  </Button>
-                </VStack>
+                <Text>Ga ada barang</Text>
               </Flex>
-            </Flex>
-
-            {/* Order History */}
-            <Flex>
-              <Flex>
-                <Heading size="lg" mb={6}>
-                  Order History
-                </Heading>
-                <VStack >
-                  <Box w="full" border="1px solid" borderColor="gray.200" rounded="lg" p={4}>
-                    <HStack justify="space-between" mb={2}>
-                      <VStack align="start">
-                        <Text fontWeight="semibold">Order #12345</Text>
-                        <Text fontSize="sm" color="gray.600">
-                          October 25, 2024
-                        </Text>
-                      </VStack>
-                      <Badge colorScheme="green">Delivered</Badge>
-                    </HStack>
-                    <Text mb={2}>Intel Core i9-13900K</Text>
-                    <Text fontWeight="bold" color="primary.400">
-                      $589.99
-                    </Text>
-                  </Box>
-
-                  <Box w="full" border="1px solid" borderColor="gray.200" rounded="lg" p={4}>
-                    <HStack justify="space-between" mb={2}>
-                      <VStack align="start">
-                        <Text fontWeight="semibold">Order #12344</Text>
-                        <Text fontSize="sm" color="gray.600">
-                          October 20, 2024
-                        </Text>
-                      </VStack>
-                      <Badge colorScheme="blue">Processing</Badge>
-                    </HStack>
-                    <Text mb={2}>NVIDIA RTX 4090</Text>
-                    <Text fontWeight="bold" color="primary.400">
-                      $1,599.99
-                    </Text>
-                  </Box>
-                </VStack>
+              :
+              <Flex
+                w={"full"}
+                flexDir={"column"}
+              >
+                {
+                  userCheckout.map((checkout) => (
+                    <CheckoutItem key={checkout.id} checkoutId={checkout.id}/>
+                  ))
+                }
               </Flex>
-            </Flex>
 
-            {/* Wishlist */}
-            <Flex>
-              <Flex>
-                <Heading size="lg" mb={6}>
-                  Wishlist
-                </Heading>
-                <VStack py={8} textAlign="center">
-                  <Text color="gray.600">Your wishlist is empty</Text>
-                  <a href="/">
-                    <Button variant="outline">Browse Products</Button>
-                  </a>
-                </VStack>
-              </Flex>
-            </Flex>
-          </VStack>
-        </Grid>
+            }
+          </Flex>
+        </Flex>
       </Container>
     </Box>
   )

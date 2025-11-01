@@ -12,7 +12,6 @@ export const createCart = async (body: {productId: string, userId: string, quant
 export const getUserCart = async (userId: string) => {
     const url = "http://localhost:3000/api/product/user/cart-items"
 
-    console.log("UserId di service:", userId)
     try{
         const res = await axios.post(url, { userId })
         console.log(res.data)
@@ -57,5 +56,5 @@ export const removeProductFromCart = async (cartId: string) => {
     catch(e){
         return new Error(e);
     }
-
 }
+

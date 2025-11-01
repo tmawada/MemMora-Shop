@@ -1,11 +1,12 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
-import { getUserFromToken, getRoleFromToken, getUserIdFromToken } from "@/utils/authUtils";
+import { getUserFromToken, getRoleFromToken, getUserIdFromToken, getUserEmailFromToken } from "@/utils/authUtils";
 
 interface AuthContextType {
   userId: string;
   username: string;
   role: string;
-  setAuth: (userId: string, username: string, role: string) => void;
+  email: string;
+  setAuth: (userId: string, username: string, role: string, email: string) => void;
   logout: () => void;
 }
 
@@ -13,6 +14,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
   const [role, setRole] = useState("");
   const [userId, setUserId] = useState("");
 
@@ -21,12 +23,14 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     setUsername(getUserFromToken(token));
     setRole(getRoleFromToken(token));
     setUserId(getUserIdFromToken(token));
+    setEmail(getUserEmailFromToken(token));
   }, []);
 
-  const setAuth = (id: string,username: string, role: string) => {
+  const setAuth = (id: string, username: string, role: string, email: string) => {
     setUsername(username);
     setRole(role);
     setUserId(id);
+    setEmail(email)
   };
 
   const logout = () => {
@@ -34,11 +38,12 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     setUsername("");
     setUserId("");
     setRole("");
+    setEmail("");
     window.location.reload();
   };
 
   return (
-    <AuthContext.Provider value={{ userId, username, role, setAuth, logout }}>
+    <AuthContext.Provider value={{ userId, username, role, email,setAuth, logout }}>
       {children}
     </AuthContext.Provider>
   );
