@@ -24,7 +24,22 @@ export class UsersController {
 
   @MessagePattern("get-user")
   async getUser(@Payload() userId: string) {
-    return this.userService.getUser(userId)
+    return await this.userService.getUser(userId)
+  }
+
+  @MessagePattern("get-user-by-id")
+  async getUserById(userId: string) {
+    return await this.userService.getUserById(userId)
+  }
+
+  @MessagePattern("get-user-username")
+  async getUserUsername(userId: string) {
+    return await this.userService.getUserUsername(userId)
+  }
+
+  @MessagePattern("get-count-user")
+  async getTotalUser() {
+    return await this.userService.getTotalUser();
   }
 
 }

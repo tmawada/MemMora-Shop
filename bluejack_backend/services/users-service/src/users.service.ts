@@ -72,13 +72,39 @@ export class UsersService {
     })
   }
 
-  updateUser(id: string, userData: any): string {
-    return `User with ID: ${id} updated`;
+  async getUserById(userId: string) {
+    return await this.prisma.user.findUnique({
+      where: {id: userId}
+    })
   }
 
-  deleteUser(id: string): string {
-    return `User with ID: ${id} deleted`;
+  async getUserUsername(userId: string) {
+    return await this.prisma.user.findUnique({
+      where: {id: userId},
+      select: {
+        username: true
+      }
+    })
   }
+
+  async getTotalUser() {
+    try{
+      return await this.prisma.user.count();
+    }
+    catch(e){
+      console.error(e);
+      throw e
+    }
+      
+  }
+
+  // updateUser(id: string, userData: any): string {
+  //   return `User with ID: ${id} updated`;
+  // }
+
+  // deleteUser(id: string): string {
+  //   return `User with ID: ${id} deleted`;
+  // }
 
   getHello(body: {message: string})  {
     return `${body.message}, Hello from Users Service`;

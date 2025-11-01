@@ -26,6 +26,11 @@ export class ProductController {
     return this.productService.getAllProducts();
   }
 
+  @MessagePattern("get-total-product")
+  getTotalProduct(){
+    return this.productService.getTotalProduct();
+  }
+
   @MessagePattern("product")
   getProductDetail(id: string) {
     return this.productService.getProductDetails(id)
@@ -64,6 +69,31 @@ export class ProductController {
   @MessagePattern("get-checkout-detail")
   getCheckoutDetail(userId: string){
     return this.productService.getCheckoutDetail(userId);
+  }
+
+  @MessagePattern("get-total-revenue")
+  getTotalRevenue(){
+    return this.productService.getTotalRevenue();
+  }
+
+  @MessagePattern("get-all-order")
+  getAllOrders(){
+    return this.productService.getAllOrders();
+  }
+
+  @MessagePattern("get-pending-order")
+  getAllPendingOrders(){
+    return this.productService.getAllPendingOrders();
+  }
+
+  @MessagePattern("count-pending-order")
+  countPendingOrders(){
+    return this.productService.countPendingOrders();
+  }
+
+  @MessagePattern("update-order-status")
+  updateOrderStatus(data: {orderId: string, status: string}){
+    return this.productService.updateOrderStatus(data);
   }
 
 }

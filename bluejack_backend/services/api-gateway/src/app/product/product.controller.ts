@@ -69,6 +69,11 @@ export class ProductController{
         }
     }
 
+    @Get("item/count")
+    async getTotalProduct() {
+        return await firstValueFrom(this.productClient.send("get-total-product", {}))
+    }
+
     @Post("detail")
     async getProductDetail(@Body() body :{id: string}) {
         console.log("ID di Gateway: ", body.id)
@@ -175,17 +180,70 @@ export class ProductController{
     @Get("/checkout/details")
     async getCheckoutDetail(@Query("checkoutId") checkoutId: string ) {
 
-        console.log("Received checkoutId:", checkoutId); // Add this
-        console.log("Type:", typeof checkoutId); // Add this
-        console.log("Query params:", checkoutId); // Add this
-
-        console.log("Checkout di gatewya: ", checkoutId)
-
         try {
             return await firstValueFrom(this.productClient.send("get-checkout-detail", checkoutId));
         } 
         catch (e) {
             console.error("Error fetching checkout detail:", e);
+            throw e;
+        }
+    }
+
+    @Get("/revenue")
+    async getTotalRevenue() {
+
+        try {
+            return await firstValueFrom(this.productClient.send("get-total-revenue", {}));
+        } 
+        catch (e) {
+            console.error("Error fetching revenue:", e);
+            throw e;
+        }
+    }
+
+    @Get("/all-order")
+    async getAllOrders() {
+        try {
+            return await firstValueFrom(this.productClient.send("get-all-order", {}));
+        } 
+        catch (e) {
+            console.error("Error fetching all order:", e);
+            throw e;
+        }
+    }
+
+    @Get("/pending-order")
+    async getAllPendingOrders() {
+
+        try {
+            return await firstValueFrom(this.productClient.send("get-pending-order", {}));
+        } 
+        catch (e) {
+            console.error("Error fetching pending order :", e);
+            throw e;
+        }
+    }
+
+    @Get("/pending-order/count")
+    async countPendingOrders() {
+
+        try {
+            return await firstValueFrom(this.productClient.send("count-pending-order", {}));
+        } 
+        catch (e) {
+            console.error("Error fetching count pending order detail:", e);
+            throw e;
+        }
+    }
+
+    @Patch("/order")
+    async updateOrderStatus(@Body() body: {orderId: string, status: string}) {
+
+        try {
+            return await firstValueFrom(this.productClient.send("update-order-status", body));
+        } 
+        catch (e) {
+            console.error("Error fetching count pending order detail:", e);
             throw e;
         }
     }

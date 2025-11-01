@@ -25,6 +25,33 @@ let UsersController = class UsersController {
     async getHello() {
         return await (0, rxjs_1.firstValueFrom)(this.usersClient.send("users-hello", { message: "From Api gateway" }));
     }
+    async getTotalUser() {
+        try {
+            return await (0, rxjs_1.firstValueFrom)(this.usersClient.send("get-count-user", {}));
+        }
+        catch (e) {
+            console.error("API Gateway error:", e);
+            throw e;
+        }
+    }
+    async getUserById(userId) {
+        try {
+            return await (0, rxjs_1.firstValueFrom)(this.usersClient.send("get-user-by-id", userId));
+        }
+        catch (e) {
+            console.error("API Gateway error:", e);
+            throw e;
+        }
+    }
+    async getUserUsername(userId) {
+        try {
+            return await (0, rxjs_1.firstValueFrom)(this.usersClient.send("get-user-username", userId));
+        }
+        catch (e) {
+            console.error("API Gateway error:", e);
+            throw e;
+        }
+    }
     async getUser(req) {
         const userId = req.user.userId;
         const user$ = this.usersClient.send("get-user", userId);
@@ -33,21 +60,41 @@ let UsersController = class UsersController {
 };
 exports.UsersController = UsersController;
 __decorate([
-    (0, common_1.Get)('test'),
+    (0, common_1.Get)("test"),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", []),
     __metadata("design:returntype", Promise)
 ], UsersController.prototype, "getHello", null);
 __decorate([
+    (0, common_1.Get)("count"),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", Promise)
+], UsersController.prototype, "getTotalUser", null);
+__decorate([
+    (0, common_1.Get)("user/id"),
+    __param(0, (0, common_1.Query)("userId")),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", Promise)
+], UsersController.prototype, "getUserById", null);
+__decorate([
+    (0, common_1.Get)("user/username"),
+    __param(0, (0, common_1.Query)("userId")),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", Promise)
+], UsersController.prototype, "getUserUsername", null);
+__decorate([
     (0, common_1.UseGuards)(auth_guard_1.AuthGuard),
-    (0, common_1.Get)('get-users'),
+    (0, common_1.Get)("get-user"),
     __param(0, (0, common_1.Req)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", Promise)
 ], UsersController.prototype, "getUser", null);
 exports.UsersController = UsersController = __decorate([
-    (0, common_1.Controller)('api/users'),
+    (0, common_1.Controller)("api/users"),
     __param(0, (0, common_1.Inject)("USERS-SERVICE")),
     __metadata("design:paramtypes", [microservices_1.ClientProxy])
 ], UsersController);

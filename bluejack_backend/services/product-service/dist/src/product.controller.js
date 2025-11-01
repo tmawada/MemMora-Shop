@@ -28,6 +28,9 @@ let ProductController = class ProductController {
     getAllProducts() {
         return this.productService.getAllProducts();
     }
+    getTotalProduct() {
+        return this.productService.getTotalProduct();
+    }
     getProductDetail(id) {
         return this.productService.getProductDetails(id);
     }
@@ -52,6 +55,21 @@ let ProductController = class ProductController {
     getCheckoutDetail(userId) {
         return this.productService.getCheckoutDetail(userId);
     }
+    getTotalRevenue() {
+        return this.productService.getTotalRevenue();
+    }
+    getAllOrders() {
+        return this.productService.getAllOrders();
+    }
+    getAllPendingOrders() {
+        return this.productService.getAllPendingOrders();
+    }
+    countPendingOrders() {
+        return this.productService.countPendingOrders();
+    }
+    updateOrderStatus(data) {
+        return this.productService.updateOrderStatus(data);
+    }
 };
 exports.ProductController = ProductController;
 __decorate([
@@ -72,6 +90,12 @@ __decorate([
     __metadata("design:paramtypes", []),
     __metadata("design:returntype", void 0)
 ], ProductController.prototype, "getAllProducts", null);
+__decorate([
+    (0, microservices_1.MessagePattern)("get-total-product"),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", void 0)
+], ProductController.prototype, "getTotalProduct", null);
 __decorate([
     (0, microservices_1.MessagePattern)("product"),
     __metadata("design:type", Function),
@@ -120,6 +144,36 @@ __decorate([
     __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", void 0)
 ], ProductController.prototype, "getCheckoutDetail", null);
+__decorate([
+    (0, microservices_1.MessagePattern)("get-total-revenue"),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", void 0)
+], ProductController.prototype, "getTotalRevenue", null);
+__decorate([
+    (0, microservices_1.MessagePattern)("get-all-order"),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", void 0)
+], ProductController.prototype, "getAllOrders", null);
+__decorate([
+    (0, microservices_1.MessagePattern)("get-pending-order"),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", void 0)
+], ProductController.prototype, "getAllPendingOrders", null);
+__decorate([
+    (0, microservices_1.MessagePattern)("count-pending-order"),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", void 0)
+], ProductController.prototype, "countPendingOrders", null);
+__decorate([
+    (0, microservices_1.MessagePattern)("update-order-status"),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", void 0)
+], ProductController.prototype, "updateOrderStatus", null);
 exports.ProductController = ProductController = __decorate([
     (0, common_1.Controller)(),
     __metadata("design:paramtypes", [product_service_1.ProductService])

@@ -3,5 +3,8 @@ export declare class UsersController {
     private readonly usersClient;
     constructor(usersClient: ClientProxy);
     getHello(): Promise<any>;
+    getTotalUser(): Promise<any>;
+    getUserById(userId: string): Promise<any>;
+    getUserUsername(userId: string): Promise<any>;
     getUser(req: any): Promise<any>;
 }

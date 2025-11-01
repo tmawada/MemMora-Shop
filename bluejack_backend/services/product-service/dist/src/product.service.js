@@ -56,6 +56,9 @@ let ProductService = class ProductService {
             }
         });
     }
+    async getTotalProduct() {
+        return await this.prisma.product.count();
+    }
     async getProductDetails(id) {
         try {
             return await this.prisma.product.findUnique({
@@ -251,6 +254,132 @@ let ProductService = class ProductService {
                 ...checkout,
                 items: detailedItems
             };
+        }
+        catch (e) {
+            throw new microservices_1.RpcException({
+                statusCode: 500,
+                message: e
+            });
+        }
+    }
+    async getTotalRevenue() {
+        try {
+            const completedCheckouts = await this.prisma.checkout.findMany({
+                where: { status: 'delivered' },
+                select: {
+                    items: {
+                        select: {
+                            productId: true,
+                            quantity: true
+                        }
+                    }
+                }
+            });
+            let totalRevenue = 0;
+            for (const checkout of completedCheckouts) {
+                for (const item of checkout.items) {
+                    const product = await this.prisma.product.findUnique({
+                        where: { id: item.productId },
+                        select: { price: true }
+                    });
+                    if (product) {
+                        totalRevenue += product.price * item.quantity;
+                    }
+                }
+            }
+            return { totalRevenue };
+        }
+        catch (e) {
+            throw new microservices_1.RpcException({
+                statusCode: 500,
+                message: e
+            });
+        }
+    }
+    async getAllOrders() {
+        try {
+            const orders = await this.prisma.checkout.findMany({
+                select: {
+                    id: true,
+                    userId: true,
+                    createdAt: true,
+                    items: {
+                        select: {
+                            productId: true,
+                            quantity: true
+                        }
+                    },
+                    status: true
+                }
+            });
+            const ordersWithTotalPrice = await Promise.all(orders.map(async (order) => {
+                let totalPrice = 0;
+                for (const item of order.items) {
+                    const product = await this.prisma.product.findUnique({
+                        where: { id: item.productId },
+                        select: { price: true }
+                    });
+                    if (product) {
+                        totalPrice += product.price * item.quantity;
+                    }
+                }
+                return {
+                    ...order,
+                    totalPrice
+                };
+            }));
+            return ordersWithTotalPrice;
+        }
+        catch (e) {
+            throw new microservices_1.RpcException({
+                statusCode: 500,
+                message: e
+            });
+        }
+    }
+    async getAllPendingOrders() {
+        try {
+            return await this.prisma.checkout.findMany({
+                where: { status: 'pending' },
+                select: {
+                    id: true,
+                    userId: true,
+                    createdAt: true,
+                    items: true,
+                    status: true
+                }
+            });
+        }
+        catch (e) {
+            throw new microservices_1.RpcException({
+                statusCode: 500,
+                message: e
+            });
+        }
+    }
+    async countPendingOrders() {
+        try {
+            return await this.prisma.checkout.count({
+                where: { status: 'pending' }
+            });
+        }
+        catch (e) {
+            throw new microservices_1.RpcException({
+                statusCode: 500,
+                message: e
+            });
+        }
+    }
+    async updateOrderStatus(data) {
+        try {
+            return await this.prisma.checkout.update({
+                where: {
+                    id: data.orderId
+                },
+                data: {
+                    status: data.status
+                }
+            });
         }
         catch (e) {
             throw new microservices_1.RpcException({

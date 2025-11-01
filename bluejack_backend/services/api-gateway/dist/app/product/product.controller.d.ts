@@ -11,6 +11,7 @@ export declare class ProductController {
         specifications: Record<string, string>;
     }): Promise<any>;
     getProducts(): Promise<any>;
+    getTotalProduct(): Promise<any>;
     getProductDetail(body: {
         id: string;
     }): Promise<any>;
@@ -34,4 +35,12 @@ export declare class ProductController {
     }): Promise<any>;
     getUserCheckouts(userId: string): Promise<any>;
     getCheckoutDetail(checkoutId: string): Promise<any>;
+    getTotalRevenue(): Promise<any>;
+    getAllOrders(): Promise<any>;
+    getAllPendingOrders(): Promise<any>;
+    countPendingOrders(): Promise<any>;
+    updateOrderStatus(body: {
+        orderId: string;
+        status: string;
+    }): Promise<any>;
 }

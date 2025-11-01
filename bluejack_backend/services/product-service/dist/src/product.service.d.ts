@@ -33,6 +33,7 @@ export declare class ProductService {
         category: string;
         specifications: import("@prisma/client/runtime/library").JsonValue;
     }[]>;
+    getTotalProduct(): Promise<number>;
     getProductDetails(id: string): Promise<{
         id: string;
         name: string;
@@ -81,6 +82,42 @@ export declare class ProductService {
             imgUrl: string | undefined;
             price: number | undefined;
         }[];
+        id: string;
+        createdAt: Date;
+        userId: string;
+        status: string;
+    }>;
+    getTotalRevenue(): Promise<{
+        totalRevenue: number;
+    }>;
+    getAllOrders(): Promise<{
+        totalPrice: number;
+        id: string;
+        createdAt: Date;
+        userId: string;
+        status: string;
+        items: {
+            productId: string;
+            quantity: number;
+        }[];
+    }[]>;
+    getAllPendingOrders(): Promise<{
+        id: string;
+        createdAt: Date;
+        userId: string;
+        status: string;
+        items: {
+            id: string;
+            productId: string;
+            quantity: number;
+            checkoutId: string;
+        }[];
+    }[]>;
+    countPendingOrders(): Promise<number>;
+    updateOrderStatus(data: {
+        orderId: string;
+        status: string;
+    }): Promise<{
         id: string;
         createdAt: Date;
         userId: string;

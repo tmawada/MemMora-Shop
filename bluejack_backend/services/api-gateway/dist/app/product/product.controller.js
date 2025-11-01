@@ -56,6 +56,9 @@ let ProductController = class ProductController {
             throw e;
         }
     }
+    async getTotalProduct() {
+        return await (0, rxjs_1.firstValueFrom)(this.productClient.send("get-total-product", {}));
+    }
     async getProductDetail(body) {
         console.log("ID di Gateway: ", body.id);
         try {
@@ -126,15 +129,56 @@ let ProductController = class ProductController {
         }
     }
     async getCheckoutDetail(checkoutId) {
-        console.log("Received checkoutId:", checkoutId);
-        console.log("Type:", typeof checkoutId);
-        console.log("Query params:", checkoutId);
-        console.log("Checkout di gatewya: ", checkoutId);
         try {
             return await (0, rxjs_1.firstValueFrom)(this.productClient.send("get-checkout-detail", checkoutId));
         }
         catch (e) {
             console.error("Error fetching checkout detail:", e);
+            throw e;
+        }
+    }
+    async getTotalRevenue() {
+        try {
+            return await (0, rxjs_1.firstValueFrom)(this.productClient.send("get-total-revenue", {}));
+        }
+        catch (e) {
+            console.error("Error fetching revenue:", e);
+            throw e;
+        }
+    }
+    async getAllOrders() {
+        try {
+            return await (0, rxjs_1.firstValueFrom)(this.productClient.send("get-all-order", {}));
+        }
+        catch (e) {
+            console.error("Error fetching all order:", e);
+            throw e;
+        }
+    }
+    async getAllPendingOrders() {
+        try {
+            return await (0, rxjs_1.firstValueFrom)(this.productClient.send("get-pending-order", {}));
+        }
+        catch (e) {
+            console.error("Error fetching pending order :", e);
+            throw e;
+        }
+    }
+    async countPendingOrders() {
+        try {
+            return await (0, rxjs_1.firstValueFrom)(this.productClient.send("count-pending-order", {}));
+        }
+        catch (e) {
+            console.error("Error fetching count pending order detail:", e);
+            throw e;
+        }
+    }
+    async updateOrderStatus(body) {
+        try {
+            return await (0, rxjs_1.firstValueFrom)(this.productClient.send("update-order-status", body));
+        }
+        catch (e) {
+            console.error("Error fetching count pending order detail:", e);
             throw e;
         }
     }
@@ -169,6 +213,12 @@ __decorate([
     __metadata("design:paramtypes", []),
     __metadata("design:returntype", Promise)
 ], ProductController.prototype, "getProducts", null);
+__decorate([
+    (0, common_1.Get)("item/count"),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", Promise)
+], ProductController.prototype, "getTotalProduct", null);
 __decorate([
     (0, common_1.Post)("detail"),
     __param(0, (0, common_1.Body)()),
@@ -225,6 +275,37 @@ __decorate([
     __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", Promise)
 ], ProductController.prototype, "getCheckoutDetail", null);
+__decorate([
+    (0, common_1.Get)("/revenue"),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", Promise)
+], ProductController.prototype, "getTotalRevenue", null);
+__decorate([
+    (0, common_1.Get)("/all-order"),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", Promise)
+], ProductController.prototype, "getAllOrders", null);
+__decorate([
+    (0, common_1.Get)("/pending-order"),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", Promise)
+], ProductController.prototype, "getAllPendingOrders", null);
+__decorate([
+    (0, common_1.Get)("/pending-order/count"),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", Promise)
+], ProductController.prototype, "countPendingOrders", null);
+__decorate([
+    (0, common_1.Patch)("/order"),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], ProductController.prototype, "updateOrderStatus", null);
 exports.ProductController = ProductController = __decorate([
     (0, common_1.Controller)("api/product"),
     __param(0, (0, common_1.Inject)("PRODUCT-SERVICE")),

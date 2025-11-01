@@ -34,7 +34,16 @@ let UsersController = class UsersController {
         return await this.userService.findByUsername(username);
     }
     async getUser(userId) {
-        return this.userService.getUser(userId);
+        return await this.userService.getUser(userId);
+    }
+    async getUserById(userId) {
+        return await this.userService.getUserById(userId);
+    }
+    async getUserUsername(userId) {
+        return await this.userService.getUserUsername(userId);
+    }
+    async getTotalUser() {
+        return await this.userService.getTotalUser();
     }
 };
 exports.UsersController = UsersController;
@@ -65,6 +74,24 @@ __decorate([
     __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", Promise)
 ], UsersController.prototype, "getUser", null);
+__decorate([
+    (0, microservices_1.MessagePattern)("get-user-by-id"),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", Promise)
+], UsersController.prototype, "getUserById", null);
+__decorate([
+    (0, microservices_1.MessagePattern)("get-user-username"),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", Promise)
+], UsersController.prototype, "getUserUsername", null);
+__decorate([
+    (0, microservices_1.MessagePattern)("get-count-user"),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", Promise)
+], UsersController.prototype, "getTotalUser", null);
 exports.UsersController = UsersController = __decorate([
     (0, common_1.Controller)(),
     __metadata("design:paramtypes", [users_service_1.UsersService])

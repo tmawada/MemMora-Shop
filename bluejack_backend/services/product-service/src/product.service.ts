@@ -61,6 +61,10 @@ export class ProductService {
     })
   }
 
+  async getTotalProduct () {
+    return await this.prisma.product.count();
+  }
+
   async getProductDetails (id: string){
     try{
       return await this.prisma.product.findUnique({
@@ -190,7 +194,7 @@ export class ProductService {
   }
 
   async checkoutCart(userId: string) {
-    // 1. Get all cart items for the user
+    
     const cartItems = await this.prisma.cart.findMany({
       where: { userId: userId }
     });
@@ -199,7 +203,6 @@ export class ProductService {
       throw new RpcException('Cart is empty');
     }
 
-    // 2. Create a new checkout
     const checkout = await this.prisma.checkout.create({
       data: {
         userId: userId,
@@ -207,7 +210,6 @@ export class ProductService {
       }
     });
 
-    // 3. Create checkout items
     const checkoutItemsData = cartItems.map(item => ({
       checkoutId: checkout.id,
       productId: item.productId,
@@ -218,7 +220,6 @@ export class ProductService {
       data: checkoutItemsData
     });
 
-    // 4. Clear the user's cart
     await this.prisma.cart.deleteMany({
       where: { userId: userId }
     });
@@ -246,7 +247,7 @@ export class ProductService {
 
   async getCheckoutDetail(checkoutId: string) {
     try {
-      // Get checkout and its items
+      
       const checkout = await this.prisma.checkout.findUnique({
         where: { id: checkoutId },
         select: {
@@ -267,7 +268,6 @@ export class ProductService {
         throw new RpcException('Checkout not found');
       }
 
-      // Fetch product details for each item
       const detailedItems = await Promise.all(
         checkout.items.map(async item => {
           const product = await this.prisma.product.findUnique({
@@ -293,6 +293,140 @@ export class ProductService {
         ...checkout,
         items: detailedItems
       };
+    } catch (e) {
+      throw new RpcException({
+        statusCode: 500,
+        message: e
+      });
+    }
+  }
+
+  async getTotalRevenue() {
+    
+    try {
+      const completedCheckouts = await this.prisma.checkout.findMany({
+        where: { status: 'delivered' },
+        select: {
+          items: {
+            select: {
+              productId: true,
+              quantity: true
+            }
+          }
+        }
+      });
+
+      let totalRevenue = 0;
+
+      for (const checkout of completedCheckouts) {
+        for (const item of checkout.items) {
+          const product = await this.prisma.product.findUnique({
+            where: { id: item.productId },
+            select: { price: true }
+          });
+          if (product) {
+            totalRevenue += product.price * item.quantity;
+          }
+        }
+      }
+
+      return { totalRevenue };
+    } catch (e) {
+      throw new RpcException({
+        statusCode: 500,
+        message: e
+      });
+    }
+  }
+
+  async getAllOrders() {
+    try {
+      const orders = await this.prisma.checkout.findMany({
+        select: {
+            id: true,
+            userId: true,
+            createdAt: true,
+            items: {
+              select: {
+                productId: true,
+                quantity: true
+              }
+            },
+            status: true
+          }
+        });
+
+        const ordersWithTotalPrice = await Promise.all(orders.map(async order => {
+          let totalPrice = 0;
+          for (const item of order.items) {
+            const product = await this.prisma.product.findUnique({
+              where: { id: item.productId },
+              select: { price: true }
+            });
+            if (product) {
+              totalPrice += product.price * item.quantity;
+            }
+          }
+          return {
+            ...order,
+            totalPrice
+          };
+        })
+      );
+
+      return ordersWithTotalPrice;
+    } 
+    catch (e) {
+      throw new RpcException({
+        statusCode: 500,
+        message: e
+      });
+    }
+  }
+
+  async getAllPendingOrders() {
+    try {
+      return await this.prisma.checkout.findMany({
+        where: { status: 'pending' },
+        select: {
+          id: true,
+          userId: true,
+          createdAt: true,
+          items: true,
+          status: true
+        }
+      });
+    } catch (e) {
+      throw new RpcException({
+        statusCode: 500,
+        message: e
+      });
+    }
+  }
+
+  async countPendingOrders() {
+    try {
+      return await this.prisma.checkout.count({
+        where: { status: 'pending' }
+      });
+    } catch (e) {
+      throw new RpcException({
+        statusCode: 500,
+        message: e
+      });
+    }
+  }
+
+  async updateOrderStatus(data: {orderId: string, status: string}) {
+    try {
+      return await this.prisma.checkout.update({
+        where: {
+          id : data.orderId
+        },
+        data: {
+          status: data.status
+        }
+      });
     } catch (e) {
       throw new RpcException({
         statusCode: 500,
