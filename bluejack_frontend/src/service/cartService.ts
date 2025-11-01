@@ -27,21 +27,35 @@ export const updateCartQuantity = async (data: {cartId:string, quantity:number})
 
     const url = "http://localhost:3000/api/product/user/cart-items";
 
-    console.log("Data update di service: ", data)
-
     try{
         const res = await axios.patch(url, {
             cartId: data.cartId,
             quantity: data.quantity
         })
 
-        console.log("Update Q res: ", res)
+        return res;
+    }   
+    catch(e){
+        return new Error(e);
+    }
+}
+
+
+export const removeProductFromCart = async (cartId: string) => {
+
+    const url = "http://localhost:3000/api/product/user/cart-items";
+
+    try{
+        const res = await axios.delete(url, {
+            data: {
+                cartId: cartId
+            }
+        })
+
+        return res;
     }   
     catch(e){
         return new Error(e);
     }
 
-
-
 }
-

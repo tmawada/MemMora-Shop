@@ -1,7 +1,7 @@
 import { ProductItem } from "@/components/Shop/ProductItem"
 import type { ProductProps } from "@/interfaces/product/product"
 import { GetAllProducts } from "@/service/productService"
-import { Box, Card, CardBody, Container, Flex, Grid, Heading, Text, VStack } from "@chakra-ui/react"
+import { Box, Container, Flex, Grid, Heading, Text, VStack } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
 
 export const HomePage = () => {
