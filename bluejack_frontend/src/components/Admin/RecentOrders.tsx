@@ -1,24 +1,9 @@
-import { Flex, Heading, Button, Text, Badge } from "@chakra-ui/react"
-import { formatDate, formatIDR, toSentenceCase } from "@/utils/utils"
+import { Flex, Heading, Button, Text } from "@chakra-ui/react"
 import { useNavigate } from "react-router"
 import { useEffect, useState } from "react"
 import { GetAllOrder } from "@/service/orderService"
 import type { OrderWithUsername } from "@/interfaces/product/product"
-
-const getStatusColor = (status: string) => {
-  switch (status.toLowerCase()) {
-    case "delivered":
-      return "green"
-    case "processing":
-      return "blue"
-    case "pending":
-      return "orange"
-    case "cancelled":
-      return "red"
-    default:
-      return "gray"
-  }
-}
+import { OrderItem } from "../Checkout/OrderItem"
 
 export const RecentOrders = () => {
 
@@ -43,10 +28,6 @@ export const RecentOrders = () => {
 
   }, [])
 
-  const redirectToOrderDetail = (orderId: string) =>{
-    nav(`/admin/orders/${orderId}`)
-  }
-
   return (
     <Flex
       flexDir="column"
@@ -62,7 +43,7 @@ export const RecentOrders = () => {
           variant="outline"
           colorScheme="blue"
           size="sm"
-          onClick={() => nav("/admin/orders")}
+          onClick={() => nav("/admin/orders-list")}
         >
           View All
         </Button>
@@ -76,51 +57,8 @@ export const RecentOrders = () => {
             </Text>
           </Flex>
         ) : (
-          orderList?.slice(0,3).map((order) => (
-            <Flex
-              key={order.id}
-              p={4}
-              borderRadius="md"
-              border="1px solid"
-              borderColor="gray.200"
-              justify="space-between"
-              align="center"
-              transition="all 0.2s"
-              _hover={{
-                borderColor: "blue.300",
-                boxShadow: "sm"
-              }}
-              cursor={"pointer"}
-              onClick={() => { redirectToOrderDetail(order.id) }}
-            >
-              <Flex flexDir="column" gap={1}>
-                <Text fontWeight="bold" fontSize="md">
-                  {order.id}
-                </Text>
-                <Text fontSize="sm" color="gray.600">
-                  {order.username}
-                </Text>
-              </Flex>
-
-              <Flex align="center" gap={6}>
-                <Text fontWeight="semibold" color="blue.500">
-                  {formatIDR(order.totalPrice)}
-                </Text>
-                <Badge
-                  bg={getStatusColor(order.status)}
-                  color={"white"}
-                  fontWeight={"semibold"}
-                  px={3}
-                  py={1}
-                  borderRadius="full"
-                >
-                  {toSentenceCase(order.status)}
-                </Badge>
-                <Text fontSize="sm" color="gray.600" minW="100px">
-                  {formatDate(order.createdAt)}
-                </Text>
-              </Flex>
-            </Flex>
+          orderList?.slice(0, 3).map((order) => (
+            <OrderItem key={order.id} order={order} />
           ))
         )}
       </Flex>

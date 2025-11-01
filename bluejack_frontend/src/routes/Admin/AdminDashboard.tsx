@@ -33,9 +33,9 @@ export const AdminDashboard = () => {
               variant="outline"
               colorScheme="blue"
               fontWeight="bold"
-              onClick={() => navigate("/admin/orders-list")}
+              onClick={() => navigate("/admin/products")}
             >
-              View Orders
+              View Products
             </Button>
           </Flex>
         </Flex>
