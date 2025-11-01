@@ -22,4 +22,8 @@ export declare class ProductController {
     getUserCart(body: {
         userId: string;
     }): Promise<any>;
+    updateCartQuantity(body: {
+        cartId: string;
+        quantity: string;
+    }): Promise<any>;
 }

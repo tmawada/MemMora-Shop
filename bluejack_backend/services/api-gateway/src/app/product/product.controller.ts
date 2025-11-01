@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Inject, Param, Post, Query, Req, UploadedFile, UseGuards, UseInterceptors } from "@nestjs/common";
+import { Body, Controller, Get, Inject, Param, Patch, Post, Query, Req, UploadedFile, UseGuards, UseInterceptors } from "@nestjs/common";
 import { ClientProxy } from "@nestjs/microservices";
 import { FileInterceptor } from "@nestjs/platform-express";
 import { first, firstValueFrom } from "rxjs";
@@ -65,6 +65,7 @@ export class ProductController{
         }
         catch(e){
             console.log("Err Get Products: ", e);
+            throw e;
         }
     }
 
@@ -76,6 +77,7 @@ export class ProductController{
         }
         catch(e){
             console.log("Err Get Products: ", e);
+            throw e;
         }
     }
 
@@ -103,6 +105,7 @@ export class ProductController{
         }
         catch(e){
             console.log("Err Get Products: ", e);
+            throw e;
         }
     }
 
@@ -114,6 +117,29 @@ export class ProductController{
         }   
         catch(e){
             console.log("Err Get Cart: ", e)
+            throw e;
+        }
+    }
+
+    @Patch('/user/cart-items')
+    async updateCartQuantity(@Body() body:{
+        cartId: string,
+        quantity: string 
+    }){
+
+        const data = {
+            cartId: body.cartId,
+            quantity: Number(body.quantity)
+        }
+
+        console.log("Cart: item", data)
+
+        try{
+            return await firstValueFrom(this.productClient.send("update-cart-quantity", data))
+        }
+        catch(e){
+            console.log("Err Get Cart: ", e)
+            throw e;
         }
     }
 

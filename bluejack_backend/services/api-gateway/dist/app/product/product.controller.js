@@ -53,6 +53,7 @@ let ProductController = class ProductController {
         }
         catch (e) {
             console.log("Err Get Products: ", e);
+            throw e;
         }
     }
     async getProductDetail(body) {
@@ -62,6 +63,7 @@ let ProductController = class ProductController {
         }
         catch (e) {
             console.log("Err Get Products: ", e);
+            throw e;
         }
     }
     async createCart(body) {
@@ -77,6 +79,7 @@ let ProductController = class ProductController {
         }
         catch (e) {
             console.log("Err Get Products: ", e);
+            throw e;
         }
     }
     async getUserCart(body) {
@@ -85,6 +88,21 @@ let ProductController = class ProductController {
         }
         catch (e) {
             console.log("Err Get Cart: ", e);
+            throw e;
+        }
+    }
+    async updateCartQuantity(body) {
+        const data = {
+            cartId: body.cartId,
+            quantity: Number(body.quantity)
+        };
+        console.log("Cart: item", data);
+        try {
+            return await (0, rxjs_1.firstValueFrom)(this.productClient.send("update-cart-quantity", data));
+        }
+        catch (e) {
+            console.log("Err Get Cart: ", e);
+            throw e;
         }
     }
 };
@@ -139,6 +157,13 @@ __decorate([
     __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", Promise)
 ], ProductController.prototype, "getUserCart", null);
+__decorate([
+    (0, common_1.Patch)('/user/cart-items'),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], ProductController.prototype, "updateCartQuantity", null);
 exports.ProductController = ProductController = __decorate([
     (0, common_1.Controller)('api/product'),
     __param(0, (0, common_1.Inject)("PRODUCT-SERVICE")),

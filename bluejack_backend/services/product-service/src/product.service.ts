@@ -144,6 +144,24 @@ export class ProductService {
         message: e
       })
     }
+  }
+
+  async updateCartQuantity(data: {cartId: string, quantity: number} ) {
+
+    return this.prisma.cart.update({
+      where:{
+        id: data.cartId
+      },
+      data: {
+        quantity: data.quantity
+      },
+      select: {
+        id: true,
+        userId: true,
+        productId: true,
+        quantity: true
+      }
+    })
 
   }
 

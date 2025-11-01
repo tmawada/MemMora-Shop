@@ -41,4 +41,9 @@ export class ProductController {
     return this.productService.getUserCart(userId);
   }
 
+  @MessagePattern("update-cart-quantity")
+  updateCartQuantity(data: {cartId: string, quantity: number}){
+    return this.productService.updateCartQuantity(data)
+  }
+
 }

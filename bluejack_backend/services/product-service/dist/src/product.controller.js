@@ -37,6 +37,9 @@ let ProductController = class ProductController {
     getUserCart(userId) {
         return this.productService.getUserCart(userId);
     }
+    updateCartQuantity(data) {
+        return this.productService.updateCartQuantity(data);
+    }
 };
 exports.ProductController = ProductController;
 __decorate([
@@ -75,6 +78,12 @@ __decorate([
     __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", void 0)
 ], ProductController.prototype, "getUserCart", null);
+__decorate([
+    (0, microservices_1.MessagePattern)("update-cart-quantity"),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", void 0)
+], ProductController.prototype, "updateCartQuantity", null);
 exports.ProductController = ProductController = __decorate([
     (0, common_1.Controller)(),
     __metadata("design:paramtypes", [product_service_1.ProductService])

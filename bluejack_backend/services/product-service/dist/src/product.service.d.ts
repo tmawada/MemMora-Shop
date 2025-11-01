@@ -51,5 +51,14 @@ export declare class ProductService {
         quantity: number;
     }>;
     getUserCart(userId: string): Promise<CartProduct[]>;
+    updateCartQuantity(data: {
+        cartId: string;
+        quantity: number;
+    }): Promise<{
+        id: string;
+        userId: string;
+        productId: string;
+        quantity: number;
+    }>;
 }
 export {};

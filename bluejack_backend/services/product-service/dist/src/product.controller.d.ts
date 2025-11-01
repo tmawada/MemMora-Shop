@@ -50,4 +50,13 @@ export declare class ProductController {
         price: number;
         quantity: number;
     }[]>;
+    updateCartQuantity(data: {
+        cartId: string;
+        quantity: number;
+    }): Promise<{
+        id: string;
+        userId: string;
+        productId: string;
+        quantity: number;
+    }>;
 }

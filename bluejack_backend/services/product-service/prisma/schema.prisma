@@ -11,7 +11,7 @@ model Product {
   id              String @id @default(uuid())
   name            String
   price           Int
-  description     String
+  description     String @db.Text
   imgUrl          String
   category        String
   specifications  Json
@@ -24,4 +24,6 @@ model Cart{
   userId    String   
   productId String  
   quantity  Int
+
+  @@unique([userId, productId])
 }
