@@ -60,6 +60,7 @@ let AuthService = class AuthService {
     }
     async login(loginDTO) {
         const user = await (0, rxjs_1.firstValueFrom)(this.usersClient.send("find-by-username", loginDTO.username));
+        console.log("User res di auth: ", user);
         if (!user) {
             throw new microservices_1.RpcException({
                 message: "Invalid credentials",
@@ -73,7 +74,7 @@ let AuthService = class AuthService {
                 message: "Invalid credentials"
             });
         }
-        const payload = { sub: user.id, username: user.username, role: user.role };
+        const payload = { sub: user.id, username: user.username, role: user.role, email: user.email };
         const token = this.jwtService.sign(payload);
         return {
             message: "Login successful",

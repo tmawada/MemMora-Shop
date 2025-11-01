@@ -32,9 +32,9 @@ let ProductController = class ProductController {
             name: body.name,
             price: Number(body.price),
             description: body.description,
-            imgUrl: file.path.replace(/\\/g, '/'),
+            imgUrl: file.path.replace(/\\/g, "/"),
             category: body.category,
-            specifications: typeof body.specifications === 'string'
+            specifications: typeof body.specifications === "string"
                 ? JSON.parse(body.specifications)
                 : body.specifications
         };
@@ -116,39 +116,43 @@ let ProductController = class ProductController {
     async checkoutCart(body) {
         return await (0, rxjs_1.firstValueFrom)(this.productClient.send("checkout-cart", body.userId));
     }
-    async getUserCheckouts(body) {
+    async getUserCheckouts(userId) {
         try {
-            return await (0, rxjs_1.firstValueFrom)(this.productClient.send("get-user-checkouts", body.userId));
+            return await (0, rxjs_1.firstValueFrom)(this.productClient.send("get-user-checkouts", userId));
         }
         catch (e) {
-            console.error('Error fetching user checkouts:', e);
+            console.error("Error fetching user checkouts:", e);
             throw e;
         }
     }
-    async getCheckoutDetail(body) {
+    async getCheckoutDetail(checkoutId) {
+        console.log("Received checkoutId:", checkoutId);
+        console.log("Type:", typeof checkoutId);
+        console.log("Query params:", checkoutId);
+        console.log("Checkout di gatewya: ", checkoutId);
         try {
-            return await (0, rxjs_1.firstValueFrom)(this.productClient.send("get-checkout-detail", body.checkoutId));
+            return await (0, rxjs_1.firstValueFrom)(this.productClient.send("get-checkout-detail", checkoutId));
         }
         catch (e) {
-            console.error('Error fetching checkout detail:', e);
+            console.error("Error fetching checkout detail:", e);
             throw e;
         }
     }
 };
 exports.ProductController = ProductController;
 __decorate([
-    (0, common_1.Get)('test'),
+    (0, common_1.Get)("test"),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", []),
     __metadata("design:returntype", Promise)
 ], ProductController.prototype, "getHello", null);
 __decorate([
     (0, common_1.Post)("item"),
-    (0, common_1.UseInterceptors)((0, platform_express_1.FileInterceptor)('image', {
+    (0, common_1.UseInterceptors)((0, platform_express_1.FileInterceptor)("image", {
         storage: (0, multer_1.diskStorage)({
-            destination: './uploads',
+            destination: "./uploads",
             filename: (req, file, cb) => {
-                const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1e9);
+                const uniqueSuffix = Date.now() + "-" + Math.round(Math.random() * 1e9);
                 cb(null, uniqueSuffix + (0, path_1.extname)(file.originalname));
             },
         }),
@@ -209,20 +213,20 @@ __decorate([
 ], ProductController.prototype, "checkoutCart", null);
 __decorate([
     (0, common_1.Get)("checkout"),
-    __param(0, (0, common_1.Body)()),
+    __param(0, (0, common_1.Query)("userId")),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object]),
+    __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", Promise)
 ], ProductController.prototype, "getUserCheckouts", null);
 __decorate([
-    (0, common_1.Get)("checkout/detail"),
-    __param(0, (0, common_1.Body)()),
+    (0, common_1.Get)("/checkout/details"),
+    __param(0, (0, common_1.Query)("checkoutId")),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object]),
+    __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", Promise)
 ], ProductController.prototype, "getCheckoutDetail", null);
 exports.ProductController = ProductController = __decorate([
-    (0, common_1.Controller)('api/product'),
+    (0, common_1.Controller)("api/product"),
     __param(0, (0, common_1.Inject)("PRODUCT-SERVICE")),
     __metadata("design:paramtypes", [microservices_1.ClientProxy])
 ], ProductController);

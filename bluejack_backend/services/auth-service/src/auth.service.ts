@@ -19,6 +19,8 @@ export class AuthService {
     const user = await firstValueFrom(this.usersClient.send("find-by-username", loginDTO.username
     ));
 
+    console.log("User res di auth: ", user)
+
     if (!user){
       throw new RpcException({
         message: "Invalid credentials",
@@ -35,7 +37,7 @@ export class AuthService {
       });
     }
 
-    const payload = {sub: user.id, username: user.username, role: user.role}
+    const payload = {sub: user.id, username: user.username, role: user.role, email: user.email}
 
     // const {password, ...userWihtoutPassword} = user;
     const token = this.jwtService.sign(payload)

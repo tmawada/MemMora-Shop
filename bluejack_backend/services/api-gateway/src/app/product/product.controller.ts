@@ -6,22 +6,22 @@ import { AuthGuard } from "src/guards/auth/auth.guard";
 import { diskStorage } from "multer";
 import { extname } from "path";
 
-@Controller('api/product')
+@Controller("api/product")
 export class ProductController{
 
     constructor(@Inject("PRODUCT-SERVICE") private readonly productClient:ClientProxy) {}
 
-    @Get('test')
+    @Get("test")
     async getHello() {
         return await firstValueFrom( this.productClient.send("product-hello", {message: "From Api gateway"}))
     }
 
     @Post("item")
-    @UseInterceptors(FileInterceptor('image', {
+    @UseInterceptors(FileInterceptor("image", {
         storage: diskStorage({
-        destination: './uploads',
+        destination: "./uploads",
         filename: (req, file, cb) => {
-            const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1e9);
+            const uniqueSuffix = Date.now() + "-" + Math.round(Math.random() * 1e9);
             cb(null, uniqueSuffix + extname(file.originalname));
         },
         }),
@@ -40,9 +40,9 @@ export class ProductController{
             name: body.name,
             price: Number(body.price),
             description: body.description,
-            imgUrl: file.path.replace(/\\/g, '/'),
+            imgUrl: file.path.replace(/\\/g, "/"),
             category: body.category,
-            specifications: typeof body.specifications === 'string'
+            specifications: typeof body.specifications === "string"
                 ? JSON.parse(body.specifications)
                 : body.specifications
         };
@@ -162,21 +162,30 @@ export class ProductController{
     }
 
     @Get("checkout")
-    async getUserCheckouts(@Body() body: {userId: string}) {
+    async getUserCheckouts(@Query("userId") userId: string ) {
         try {
-            return await firstValueFrom(this.productClient.send("get-user-checkouts", body.userId));
-        } catch (e) {
-            console.error('Error fetching user checkouts:', e);
+            return await firstValueFrom(this.productClient.send("get-user-checkouts", userId));
+        } 
+        catch (e) {
+            console.error("Error fetching user checkouts:", e);
             throw e;
         }
     }
 
-    @Get("checkout/detail")
-    async getCheckoutDetail(@Body() body: {checkoutId: string}) {
+    @Get("/checkout/details")
+    async getCheckoutDetail(@Query("checkoutId") checkoutId: string ) {
+
+        console.log("Received checkoutId:", checkoutId); // Add this
+        console.log("Type:", typeof checkoutId); // Add this
+        console.log("Query params:", checkoutId); // Add this
+
+        console.log("Checkout di gatewya: ", checkoutId)
+
         try {
-            return await firstValueFrom(this.productClient.send("get-checkout-detail", body.checkoutId));
-        } catch (e) {
-            console.error('Error fetching checkout detail:', e);
+            return await firstValueFrom(this.productClient.send("get-checkout-detail", checkoutId));
+        } 
+        catch (e) {
+            console.error("Error fetching checkout detail:", e);
             throw e;
         }
     }

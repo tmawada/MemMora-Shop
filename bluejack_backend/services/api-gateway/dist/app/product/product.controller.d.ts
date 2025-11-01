@@ -32,10 +32,6 @@ export declare class ProductController {
     checkoutCart(body: {
         userId: string;
     }): Promise<any>;
-    getUserCheckouts(body: {
-        userId: string;
-    }): Promise<any>;
-    getCheckoutDetail(body: {
-        checkoutId: string;
-    }): Promise<any>;
+    getUserCheckouts(userId: string): Promise<any>;
+    getCheckoutDetail(checkoutId: string): Promise<any>;
 }
