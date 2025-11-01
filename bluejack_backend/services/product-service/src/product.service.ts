@@ -189,4 +189,116 @@ export class ProductService {
     }
   }
 
+  async checkoutCart(userId: string) {
+    // 1. Get all cart items for the user
+    const cartItems = await this.prisma.cart.findMany({
+      where: { userId: userId }
+    });
+
+    if (cartItems.length === 0) {
+      throw new RpcException('Cart is empty');
+    }
+
+    // 2. Create a new checkout
+    const checkout = await this.prisma.checkout.create({
+      data: {
+        userId: userId,
+        status: 'pending',
+      }
+    });
+
+    // 3. Create checkout items
+    const checkoutItemsData = cartItems.map(item => ({
+      checkoutId: checkout.id,
+      productId: item.productId,
+      quantity: item.quantity
+    }));
+
+    await this.prisma.checkoutItem.createMany({
+      data: checkoutItemsData
+    });
+
+    // 4. Clear the user's cart
+    await this.prisma.cart.deleteMany({
+      where: { userId: userId }
+    });
+
+    return { checkoutId: checkout.id, status: 'success' };
+  }
+
+  async getUserCheckouts(userId: string) {
+    try {
+      return await this.prisma.checkout.findMany({
+        where: { userId },
+        select: {
+          id: true,
+          createdAt: true,
+          status: true
+        }
+      });
+    } catch (e) {
+      throw new RpcException({
+        statusCode: 500,
+        message: e
+      });
+    }
+  }
+
+  async getCheckoutDetail(checkoutId: string) {
+    try {
+      // Get checkout and its items
+      const checkout = await this.prisma.checkout.findUnique({
+        where: { id: checkoutId },
+        select: {
+          id: true,
+          userId: true,
+          createdAt: true,
+          status: true,
+          items: {
+            select: {
+              productId: true,
+              quantity: true
+            }
+          }
+        }
+      });
+
+      if (!checkout) {
+        throw new RpcException('Checkout not found');
+      }
+
+      // Fetch product details for each item
+      const detailedItems = await Promise.all(
+        checkout.items.map(async item => {
+          const product = await this.prisma.product.findUnique({
+            where: { id: item.productId },
+            select: {
+              id: true,
+              name: true,
+              imgUrl: true,
+              price: true
+            }
+          });
+          return {
+            productId: item.productId,
+            quantity: item.quantity,
+            name: product?.name,
+            imgUrl: product?.imgUrl,
+            price: product?.price
+          };
+        })
+      );
+
+      return {
+        ...checkout,
+        items: detailedItems
+      };
+    } catch (e) {
+      throw new RpcException({
+        statusCode: 500,
+        message: e
+      });
+    }
+  }
+
 }

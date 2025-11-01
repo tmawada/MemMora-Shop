@@ -27,3 +27,20 @@ model Cart{
 
   @@unique([userId, productId])
 }
+
+model Checkout {
+  id        String   @id @default(uuid())
+  userId    String
+  createdAt DateTime @default(now())
+  status    String   // e.g. "pending", "completed"
+  items     CheckoutItem[]
+}
+
+model CheckoutItem {
+  id          String   @id @default(uuid())
+  checkoutId  String
+  productId   String
+  quantity    Int
+
+  checkout    Checkout @relation(fields: [checkoutId], references: [id])
+}

@@ -113,6 +113,27 @@ let ProductController = class ProductController {
             throw e;
         }
     }
+    async checkoutCart(body) {
+        return await (0, rxjs_1.firstValueFrom)(this.productClient.send("checkout-cart", body.userId));
+    }
+    async getUserCheckouts(body) {
+        try {
+            return await (0, rxjs_1.firstValueFrom)(this.productClient.send("get-user-checkouts", body.userId));
+        }
+        catch (e) {
+            console.error('Error fetching user checkouts:', e);
+            throw e;
+        }
+    }
+    async getCheckoutDetail(body) {
+        try {
+            return await (0, rxjs_1.firstValueFrom)(this.productClient.send("get-checkout-detail", body.checkoutId));
+        }
+        catch (e) {
+            console.error('Error fetching checkout detail:', e);
+            throw e;
+        }
+    }
 };
 exports.ProductController = ProductController;
 __decorate([
@@ -179,6 +200,27 @@ __decorate([
     __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", Promise)
 ], ProductController.prototype, "removeProductFromCart", null);
+__decorate([
+    (0, common_1.Post)("checkout"),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], ProductController.prototype, "checkoutCart", null);
+__decorate([
+    (0, common_1.Get)("checkout"),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], ProductController.prototype, "getUserCheckouts", null);
+__decorate([
+    (0, common_1.Get)("checkout/detail"),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], ProductController.prototype, "getCheckoutDetail", null);
 exports.ProductController = ProductController = __decorate([
     (0, common_1.Controller)('api/product'),
     __param(0, (0, common_1.Inject)("PRODUCT-SERVICE")),

@@ -51,4 +51,19 @@ export class ProductController {
     return this.productService.removeProductFromCart(cartId)
   }
 
+  @MessagePattern("checkout-cart")
+  async checkoutCart(userId: string) {
+    return this.productService.checkoutCart(userId);
+  }
+
+  @MessagePattern("get-user-checkouts")
+  getUserCheckouts(userId: string){
+    return this.productService.getUserCheckouts(userId);
+  }
+  
+  @MessagePattern("get-checkout-detail")
+  getCheckoutDetail(userId: string){
+    return this.productService.getCheckoutDetail(userId);
+  }
+
 }

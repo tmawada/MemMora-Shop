@@ -43,6 +43,15 @@ let ProductController = class ProductController {
     removeProductFromCart(cartId) {
         return this.productService.removeProductFromCart(cartId);
     }
+    async checkoutCart(userId) {
+        return this.productService.checkoutCart(userId);
+    }
+    getUserCheckouts(userId) {
+        return this.productService.getUserCheckouts(userId);
+    }
+    getCheckoutDetail(userId) {
+        return this.productService.getCheckoutDetail(userId);
+    }
 };
 exports.ProductController = ProductController;
 __decorate([
@@ -93,6 +102,24 @@ __decorate([
     __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", void 0)
 ], ProductController.prototype, "removeProductFromCart", null);
+__decorate([
+    (0, microservices_1.MessagePattern)("checkout-cart"),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", Promise)
+], ProductController.prototype, "checkoutCart", null);
+__decorate([
+    (0, microservices_1.MessagePattern)("get-user-checkouts"),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], ProductController.prototype, "getUserCheckouts", null);
+__decorate([
+    (0, microservices_1.MessagePattern)("get-checkout-detail"),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], ProductController.prototype, "getCheckoutDetail", null);
 exports.ProductController = ProductController = __decorate([
     (0, common_1.Controller)(),
     __metadata("design:paramtypes", [product_service_1.ProductService])

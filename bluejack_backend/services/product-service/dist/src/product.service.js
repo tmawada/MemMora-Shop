@@ -165,6 +165,100 @@ let ProductService = class ProductService {
             });
         }
     }
+    async checkoutCart(userId) {
+        const cartItems = await this.prisma.cart.findMany({
+            where: { userId: userId }
+        });
+        if (cartItems.length === 0) {
+            throw new microservices_1.RpcException('Cart is empty');
+        }
+        const checkout = await this.prisma.checkout.create({
+            data: {
+                userId: userId,
+                status: 'pending',
+            }
+        });
+        const checkoutItemsData = cartItems.map(item => ({
+            checkoutId: checkout.id,
+            productId: item.productId,
+            quantity: item.quantity
+        }));
+        await this.prisma.checkoutItem.createMany({
+            data: checkoutItemsData
+        });
+        await this.prisma.cart.deleteMany({
+            where: { userId: userId }
+        });
+        return { checkoutId: checkout.id, status: 'success' };
+    }
+    async getUserCheckouts(userId) {
+        try {
+            return await this.prisma.checkout.findMany({
+                where: { userId },
+                select: {
+                    id: true,
+                    createdAt: true,
+                    status: true
+                }
+            });
+        }
+        catch (e) {
+            throw new microservices_1.RpcException({
+                statusCode: 500,
+                message: e
+            });
+        }
+    }
+    async getCheckoutDetail(checkoutId) {
+        try {
+            const checkout = await this.prisma.checkout.findUnique({
+                where: { id: checkoutId },
+                select: {
+                    id: true,
+                    userId: true,
+                    createdAt: true,
+                    status: true,
+                    items: {
+                        select: {
+                            productId: true,
+                            quantity: true
+                        }
+                    }
+                }
+            });
+            if (!checkout) {
+                throw new microservices_1.RpcException('Checkout not found');
+            }
+            const detailedItems = await Promise.all(checkout.items.map(async (item) => {
+                const product = await this.prisma.product.findUnique({
+                    where: { id: item.productId },
+                    select: {
+                        id: true,
+                        name: true,
+                        imgUrl: true,
+                        price: true
+                    }
+                });
+                return {
+                    productId: item.productId,
+                    quantity: item.quantity,
+                    name: product?.name,
+                    imgUrl: product?.imgUrl,
+                    price: product?.price
+                };
+            }));
+            return {
+                ...checkout,
+                items: detailedItems
+            };
+        }
+        catch (e) {
+            throw new microservices_1.RpcException({
+                statusCode: 500,
+                message: e
+            });
+        }
+    }
 };
 exports.ProductService = ProductService;
 exports.ProductService = ProductService = __decorate([

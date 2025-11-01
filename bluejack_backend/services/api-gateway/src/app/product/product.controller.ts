@@ -156,4 +156,28 @@ export class ProductController{
         }
     }
 
+    @Post("checkout")
+    async checkoutCart(@Body() body: { userId: string }) {
+        return await firstValueFrom(this.productClient.send("checkout-cart", body.userId));
+    }
+
+    @Get("checkout")
+    async getUserCheckouts(@Body() body: {userId: string}) {
+        try {
+            return await firstValueFrom(this.productClient.send("get-user-checkouts", body.userId));
+        } catch (e) {
+            console.error('Error fetching user checkouts:', e);
+            throw e;
+        }
+    }
+
+    @Get("checkout/detail")
+    async getCheckoutDetail(@Body() body: {checkoutId: string}) {
+        try {
+            return await firstValueFrom(this.productClient.send("get-checkout-detail", body.checkoutId));
+        } catch (e) {
+            console.error('Error fetching checkout detail:', e);
+            throw e;
+        }
+    }
 }

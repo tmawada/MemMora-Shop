@@ -63,4 +63,26 @@ export declare class ProductController {
         statusCode: number;
         message: string;
     }>;
+    checkoutCart(userId: string): Promise<{
+        checkoutId: string;
+        status: string;
+    }>;
+    getUserCheckouts(userId: string): Promise<{
+        id: string;
+        createdAt: Date;
+        status: string;
+    }[]>;
+    getCheckoutDetail(userId: string): Promise<{
+        items: {
+            productId: string;
+            quantity: number;
+            name: string | undefined;
+            imgUrl: string | undefined;
+            price: number | undefined;
+        }[];
+        id: string;
+        createdAt: Date;
+        userId: string;
+        status: string;
+    }>;
 }

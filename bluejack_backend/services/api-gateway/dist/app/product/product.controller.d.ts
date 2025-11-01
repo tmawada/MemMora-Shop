@@ -29,4 +29,13 @@ export declare class ProductController {
     removeProductFromCart(body: {
         cartId: string;
     }): Promise<any>;
+    checkoutCart(body: {
+        userId: string;
+    }): Promise<any>;
+    getUserCheckouts(body: {
+        userId: string;
+    }): Promise<any>;
+    getCheckoutDetail(body: {
+        checkoutId: string;
+    }): Promise<any>;
 }
