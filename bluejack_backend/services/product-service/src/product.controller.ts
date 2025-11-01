@@ -46,4 +46,9 @@ export class ProductController {
     return this.productService.updateCartQuantity(data)
   }
 
+  @MessagePattern("remove-cart-product")
+  removeProductFromCart(cartId: string){
+    return this.productService.removeProductFromCart(cartId)
+  }
+
 }

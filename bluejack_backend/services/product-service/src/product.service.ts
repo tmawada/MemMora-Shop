@@ -162,7 +162,31 @@ export class ProductService {
         quantity: true
       }
     })
+  }
 
+  async removeProductFromCart(cartId: string){
+    try{
+      await this.prisma.cart.delete({
+        where: {
+          id: cartId
+        },
+        select: {
+          id: true
+        }
+      })
+
+      return {
+        statusCode: 200,
+        message: "Product successful remove from cart"
+      }
+
+    } 
+    catch(e){
+      throw new RpcException({
+        statusCode: 500,
+        message: e
+      })
+    }
   }
 
 }

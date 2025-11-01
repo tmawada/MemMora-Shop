@@ -96,9 +96,17 @@ let ProductController = class ProductController {
             cartId: body.cartId,
             quantity: Number(body.quantity)
         };
-        console.log("Cart: item", data);
         try {
             return await (0, rxjs_1.firstValueFrom)(this.productClient.send("update-cart-quantity", data));
+        }
+        catch (e) {
+            console.log("Err Get Cart: ", e);
+            throw e;
+        }
+    }
+    async removeProductFromCart(body) {
+        try {
+            return await (0, rxjs_1.firstValueFrom)(this.productClient.send("remove-cart-product", body.cartId));
         }
         catch (e) {
             console.log("Err Get Cart: ", e);
@@ -158,12 +166,19 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], ProductController.prototype, "getUserCart", null);
 __decorate([
-    (0, common_1.Patch)('/user/cart-items'),
+    (0, common_1.Patch)("/user/cart-items"),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", Promise)
 ], ProductController.prototype, "updateCartQuantity", null);
+__decorate([
+    (0, common_1.Delete)("/user/cart-items"),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], ProductController.prototype, "removeProductFromCart", null);
 exports.ProductController = ProductController = __decorate([
     (0, common_1.Controller)('api/product'),
     __param(0, (0, common_1.Inject)("PRODUCT-SERVICE")),

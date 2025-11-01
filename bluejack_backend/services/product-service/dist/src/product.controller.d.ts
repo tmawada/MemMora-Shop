@@ -59,4 +59,8 @@ export declare class ProductController {
         productId: string;
         quantity: number;
     }>;
+    removeProductFromCart(cartId: string): Promise<{
+        statusCode: number;
+        message: string;
+    }>;
 }

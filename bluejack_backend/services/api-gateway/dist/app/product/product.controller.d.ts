@@ -26,4 +26,7 @@ export declare class ProductController {
         cartId: string;
         quantity: string;
     }): Promise<any>;
+    removeProductFromCart(body: {
+        cartId: string;
+    }): Promise<any>;
 }

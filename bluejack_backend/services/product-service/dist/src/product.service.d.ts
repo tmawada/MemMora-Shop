@@ -60,5 +60,9 @@ export declare class ProductService {
         productId: string;
         quantity: number;
     }>;
+    removeProductFromCart(cartId: string): Promise<{
+        statusCode: number;
+        message: string;
+    }>;
 }
 export {};
