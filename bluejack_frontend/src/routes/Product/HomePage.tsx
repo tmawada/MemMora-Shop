@@ -34,13 +34,14 @@ export const HomePage = () => {
                 w={"full"} 
                 bg={"blue.400"} 
                 color="white" 
-                py={12} 
+                py={{ base: 8, md: 12 }} 
+                px={{ base: 4, md: 0 }}
                 position={"relative"}
                 backgroundImage={`url(${bgImage})`}
                 backgroundSize={"cover"}
                 backgroundPosition="center"
                 backgroundRepeat="no-repeat"
-                minH={"35vh"}
+                minH={{ base: "40vh", md: "35vh" }}
             >
                 <Box
                     position="absolute"
@@ -63,27 +64,31 @@ export const HomePage = () => {
                     </VStack>
                 </Container> */}
                 <Container maxW="6xl" position="relative" zIndex={1}>
-                    <VStack align="start" gap={6} maxW="800px">
+                    <VStack align="start" gap={{ base: 4, md: 6 }} maxW="800px">
                         <Heading 
-                            size="4xl" 
+                            size={{ base: "2xl", md: "3xl", lg: "4xl" }}
                             textShadow="0 2px 4px rgba(0,0,0,0.3)"
                             lineHeight="1.2"
                         >
                             Build Your Dream PC with Premium Components
                         </Heading>
-                        <Text fontSize="2xl" opacity={0.95} lineHeight="1.6">
+                        <Text 
+                            fontSize={{ base: "md", md: "lg", lg: "2xl" }}
+                            opacity={0.95} 
+                            lineHeight="1.6"
+                        >
                             Discover top-tier hardware from trusted brands. Whether you're a gamer, 
                             content creator, or professional, we have everything you need to build 
                             or upgrade your perfect setup.
                         </Text>
-                        <VStack align="start" gap={2} mt={4}>
-                            <Text fontSize="lg" opacity={0.9}>
+                        <VStack align="start" gap={2} mt={{ base: 2, md: 4 }} display={{ base: "none", md: "flex" }}>
+                            <Text fontSize={{ base: "md", lg: "lg" }} opacity={0.9}>
                                 ✓ Latest CPUs, GPUs, and Components
                             </Text>
-                            <Text fontSize="lg" opacity={0.9}>
+                            <Text fontSize={{ base: "md", lg: "lg" }} opacity={0.9}>
                                 ✓ Competitive Prices & Fast Delivery
                             </Text>
-                            <Text fontSize="lg" opacity={0.9}>
+                            <Text fontSize={{ base: "md", lg: "lg" }} opacity={0.9}>
                                 ✓ Trusted by Tech Enthusiasts Worldwide
                             </Text>
                         </VStack>
@@ -91,13 +96,13 @@ export const HomePage = () => {
                 </Container>
             </Box>
 
-            <Box w="full" bg="gray.100" py={12} px={4}>
+            <Box w="full" bg="gray.100" py={{ base: 8, md: 12 }} px={4}>
                 <Container maxW="6xl">
-                <Heading size="xl" mb={8}>
+                <Heading size={{ base: "lg", md: "xl" }} mb={{ base: 6, md: 8 }}>
                     Shop by Category
                 </Heading>
 
-                <Grid templateColumns={{ base: "repeat(2, 1fr)", md: "repeat(4, 1fr)" }} gap={4}>
+                <Grid templateColumns={{ base: "repeat(2, 1fr)", md: "repeat(4, 1fr)" }} gap={{ base: 3, md: 4 }}>
                     {CATEGORIES.map((category) => (
                         <Flex 
                             bg={"white"}
@@ -111,11 +116,11 @@ export const HomePage = () => {
                         >
                             <Flex 
                                 w="full"
-                                p={5} 
+                                p={{ base: 4, md: 5 }}
                                 justifyContent={"center"}
                                 alignItems={"center"}
                             >
-                                <Text fontWeight="semibold">{category}</Text>
+                                <Text fontWeight="semibold" fontSize={{ base: "sm", md: "md" }}>{category}</Text>
                             </Flex>
                         </Flex>
                     ))}
@@ -125,15 +130,17 @@ export const HomePage = () => {
 
             <Flex
                 flexDir={"column"}      
-                px={10}
-                py={8}      
-                // w={"full"}
+                px={{ base: 4, md: 6, lg: 10 }}
+                py={{ base: 6, md: 8 }}
+                w={"full"}
+                maxW="7xl"
+                mx="auto"
             >
                 <Text 
                     w={"full"}
                     fontWeight={"semibold"}
-                    fontSize={"xl"}
-                    mb={5}
+                    fontSize={{ base: "lg", md: "xl" }}
+                    mb={{ base: 4, md: 5 }}
                 >
                     Featured Products
                 </Text>
@@ -143,7 +150,14 @@ export const HomePage = () => {
                 </Text>
                 :
                 <Grid
-                    templateColumns="repeat(3, 1fr)" gap="6"
+                    templateColumns={{ 
+                        base: "repeat(1, 1fr)",
+                        sm: "repeat(2, 1fr)",
+                        md: "repeat(2, 1fr)",
+                        lg: "repeat(3, 1fr)",
+                        xl: "repeat(4, 1fr)"
+                    }} 
+                    gap={{ base: 4, md: 6 }}
                 >
                     {products.map((product) => (
                         <ProductItem key={product.id} {...product} />

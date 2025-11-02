@@ -1,12 +1,9 @@
 import { useAuth } from "@/context/AuthContext";
 import { Flex, Box, Input, Button, Text, IconButton, Separator, Icon } from "@chakra-ui/react";
-import { useState } from "react";
 import { LuLayoutDashboard, LuLogOut, LuShoppingCart, LuUserRound } from "react-icons/lu";
 import { useNavigate } from "react-router";
 
 export const Navbar = () => {
-
-    const [currUser, setCurrUser] = useState("");
 
     const {username, role, logout} = useAuth();
 
@@ -79,16 +76,21 @@ export const Navbar = () => {
             <Flex gap={4} align="center">
             {username ? (
             <>
-                <Flex
-                    rounded={"full"}
-                    color={"blue.400"}
-                    _hover={{color:"blue.800", borderColor: "blue.400"}}
-                    cursor={"pointer"}
-                    onClick={navigateAdminDashboard}
-                    mr={3}
-                >
-                    <LuLayoutDashboard size={"1.5rem"}/>
-                </Flex>
+                {
+                    role === "admin" ? 
+                    <Flex
+                        rounded={"full"}
+                        color={"blue.400"}
+                        _hover={{color:"blue.800", borderColor: "blue.400"}}
+                        cursor={"pointer"}
+                        onClick={navigateAdminDashboard}
+                        mr={3}
+                    >
+                        <LuLayoutDashboard size={"1.5rem"}/>
+                    </Flex>
+                    :
+                    <></>
+                }
 
 
                 <Flex
@@ -120,11 +122,11 @@ export const Navbar = () => {
                     aria-label="logout"
                     onClick={logout} 
                     variant={"ghost"} 
-                    // color={"white"}
                     _hover={{color:"blue.400", bg:"white"}}
                 >
                     <LuLogOut/>
                 </IconButton>
+
             </>
             ) : (
             <>

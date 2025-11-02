@@ -20,12 +20,14 @@ import { useAuth } from "@/context/AuthContext"
 import { toaster } from "@/components/ui/toaster"
 import { useDialog } from "@/hooks/useDialog"
 import { CustomDialog } from "@/components/CustomDialog"
+import { checkoutUserProducts } from "@/service/checkoutService"
 
 export default function CartPage() {
   const [cartItems, setCartItems] = useState<CartItemProps[]>([])
   const [itemToRemove, setItemToRemove] = useState<string | null>(null)
 
   const removeDialog = useDialog();
+  const checkoutDialog = useDialog();
   
   const { userId } = useAuth()
 
@@ -99,32 +101,6 @@ export default function CartPage() {
     setItemToRemove(null)
   }
 
-  const handleRemove = async (id: string) => {
-
-    const cartItem = cartItems.find(item => item.productId === id)
-  
-    if (cartItem) {
-      try {
-        await removeProductFromCart(cartItem.cartId)
-
-        toaster.create({
-          title: "Product remove from cart",
-          type: "success"
-        })
-      } 
-      catch(e){
-        if (e.status === 500){
-          toaster.create({
-            title: "Failed remove product from cart",
-            type: "error"
-          })
-        }
-      }
-    }
-
-    setCartItems(items => items.filter(item => item.productId !== id))
-  }
-
   const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0)
   const tax = subtotal * 0.1
   const total = subtotal + tax
@@ -141,6 +117,44 @@ export default function CartPage() {
 
     fetchUserCart();
   },[userId])
+
+  const checkoutProducts = async () =>{
+    try{
+      await checkoutUserProducts(userId);
+      
+      toaster.create({
+        title: "Checkout successful!",
+        description: "Your order has been placed.",
+        type: "success"
+      })
+      
+      // Clear cart after successful checkout
+      setCartItems([])
+      checkoutDialog.close()
+    }
+    catch(e){
+      console.log(e)
+      toaster.create({
+        title: "Checkout failed",
+        description: "Please try again.",
+        type: "error"
+      })
+      checkoutDialog.close()
+    }
+  }
+
+  const handleCheckoutClick = () => {
+    checkoutDialog.open()
+  }
+
+  const confirmCheckout = () => {
+    checkoutProducts()
+  }
+
+  const cancelCheckout = () => {
+    checkoutDialog.close()
+  }
+
   return (
     <>
       <Box minH="100vh" bg="white">
@@ -188,7 +202,6 @@ export default function CartPage() {
                 ))}
               </VStack>
 
-              {/* Order Summary */}
               <Flex
                 flexDir={"column"}
                 h={"fit-content"}
@@ -240,6 +253,7 @@ export default function CartPage() {
                         bg="blue.400" 
                         size="md" 
                         fontWeight={"bold"}
+                        onClick={handleCheckoutClick}
                       >
                         Proceed to Checkout
                       </Button>
@@ -260,7 +274,8 @@ export default function CartPage() {
           )}
         </Container>
       </Box>
-
+      
+      {/* Modal buat conf del */}
       <CustomDialog
           isOpen={removeDialog.isOpen}
           onClose={cancelRemove}
@@ -284,6 +299,57 @@ export default function CartPage() {
               onClick={confirmRemove}
             >
               Remove
+            </Button>
+          </Flex>
+        </Flex>
+      </CustomDialog>
+
+      {/* Modal buat conf CO */}
+      <CustomDialog
+          isOpen={checkoutDialog.isOpen}
+          onClose={cancelCheckout}
+      >
+        <Flex flexDir="column" gap={4}>
+          <Heading size="lg">Confirm Checkout</Heading>
+          <Text color="gray.600">
+            Are you sure you want to proceed with checkout?
+          </Text>
+          <Box bg="gray.50" p={4} borderRadius="md" mt={2}>
+            <VStack align="stretch" gap={2}>
+              <Flex justify="space-between">
+                <Text fontWeight="medium">Items:</Text>
+                <Text>{cartItems.length} product{cartItems.length !== 1 ? 's' : ''}</Text>
+              </Flex>
+              <Flex justify="space-between">
+                <Text fontWeight="medium">Subtotal:</Text>
+                <Text>{formatIDR(subtotal)}</Text>
+              </Flex>
+              <Flex justify="space-between">
+                <Text fontWeight="medium">Tax (10%):</Text>
+                <Text>{formatIDR(tax)}</Text>
+              </Flex>
+              <Separator />
+              <Flex justify="space-between" fontWeight="bold" fontSize="lg">
+                <Text>Total:</Text>
+                <Text color="blue.400">{formatIDR(total)}</Text>
+              </Flex>
+            </VStack>
+          </Box>
+          <Flex gap={3} justify="flex-end" mt={4}>
+            <Button 
+              variant="outline" 
+              onClick={cancelCheckout}
+            >
+              Cancel
+            </Button>
+            <Button 
+              bg="blue.400" 
+              color="white"
+              _hover={{ bg: "blue.500" }}
+              onClick={confirmCheckout}
+              fontWeight="bold"
+            >
+              Confirm Checkout
             </Button>
           </Flex>
         </Flex>

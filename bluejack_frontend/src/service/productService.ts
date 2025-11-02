@@ -62,3 +62,22 @@ export const GetTotalRevenue = async () => {
         throw e
     }
 }
+
+export const UpdateProduct = async (id: string, formData: FormData) => {
+    const url = `http://localhost:3000/api/product/item/${id}`
+
+    try{
+        const res = await axios.patch(url, formData, {
+            headers: {
+                'Content-Type': 'multipart/form-data',
+            }
+        });
+
+        console.log("Update product response:", res)
+        return res;
+    }
+    catch(e){
+        console.error("Error updating product:", e)
+        throw e
+    }
+}

@@ -1,7 +1,7 @@
 import { Box, Container, Heading, Button, Flex, Text, Input, Textarea, VStack, HStack, IconButton, Badge, Grid, Separator } from "@chakra-ui/react"
 import { useNavigate, useParams } from "react-router"
 import { useEffect, useState } from "react"
-import { GetProductDetail } from "@/service/productService"
+import { GetProductDetail, UpdateProduct } from "@/service/productService"
 import type { ProductProps } from "@/interfaces/product/product"
 import { LuArrowLeft, LuPlus, LuTrash } from "react-icons/lu"
 import { toaster } from "@/components/ui/toaster"
@@ -161,7 +161,7 @@ export const AdminProductDetail = () => {
         formData.append("image", fileToUpload)
       }
 
-    //   await updateProduct(productId!, updatedProduct)
+      await UpdateProduct(productId!, formData)
 
       toaster.create({
         title: "Product updated successfully",
