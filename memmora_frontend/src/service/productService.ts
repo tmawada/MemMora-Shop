@@ -6,7 +6,11 @@ export const AddProduct = async (formData: FormData) => {
     const url = "/api/product/item"
 
     try{
-        const res = await axiosInstance.post(url, formData);
+        const res = await axiosInstance.post(url, formData, {
+            headers: {
+                'Content-Type': 'multipart/form-data',
+            }
+        });
 
         console.log("Res: ", res)
         return res;
@@ -73,6 +77,25 @@ export const UpdateProduct = async (id: string, formData: FormData) => {
         const res = await axiosInstance.patch(url, formData, {
             headers: {
                 'Content-Type': 'multipart/form-data',
+            }
+        });
+
+        console.log("Update product response:", res)
+        return res;
+    }
+    catch(e){
+        console.error("Error updating product:", e)
+        throw e
+    }
+}
+
+export const DeleteProduct = async (productId: string) => {
+    const url = `/api/product/item`
+
+    try{
+        const res = await axiosInstance.delete(url,{
+            data:{
+                productId: productId
             }
         });
 

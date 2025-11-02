@@ -10,18 +10,18 @@ import {
   VStack,
   Text,
   Input,
-  IconButton,
   Flex,
   Span,
 } from "@chakra-ui/react"
 import { useParams } from "react-router"
-import { LuArrowLeft, LuHeart } from "react-icons/lu"
+import { LuArrowLeft} from "react-icons/lu"
 import type { ProductResponse } from "@/interfaces/product/product"
 import { GetProductDetail } from "@/service/productService"
 import { formatIDR } from "@/utils/utils"
 import { useAuth } from "@/context/AuthContext"
 import { toaster } from "@/components/ui/toaster"
 import { CustomAccordion } from "@/components/CustomAccordion"
+import { createCart } from "@/service/cartService"
 
 export default function ProductDetailPage() {
   
@@ -31,9 +31,7 @@ export default function ProductDetailPage() {
 
     const [product, setProduct] = useState<ProductResponse>(); 
 
-    const handleAddToCart = () => {
-
-    }
+    const {userId} = useAuth();
 
     useEffect(()=> {
         const fetchProductDetail = async () =>{
@@ -42,9 +40,7 @@ export default function ProductDetailPage() {
         }
 
         fetchProductDetail();
-    }, [])
-
-    const {userId} = useAuth();
+    }, [params.id])
 
     const addToCart = async () => {
 
@@ -88,7 +84,6 @@ export default function ProductDetailPage() {
 
                 <Grid templateColumns={{ base: "1fr", md: "1fr 1fr" }} gap={8}>
 
-                    {/* Product Image */}
                     <Box 
                         bg="gray.100" 
                         rounded="lg" 
@@ -100,7 +95,6 @@ export default function ProductDetailPage() {
                         <Image src={`http://localhost:3000/${product?.imgUrl}`} alt={"asdad"} w="full" h="full" objectFit="cover" />
                     </Box>
 
-                    {/* Product Details */}
                     <VStack align="start">
                         <Box>
                             <Text fontSize={"sm"} mb={2}> {product?.category} </Text>
@@ -109,24 +103,20 @@ export default function ProductDetailPage() {
                                 {product?.name}
                             </Heading>
 
-                            {/* Rating */}
                             <HStack mb={6}>
                                 <Text fontSize="md"> <Span color={"yellow.500"}>★</Span> {"4.9"}</Text>
                                 <Text color="gray.600">({100} reviews)</Text>
                             </HStack>
 
-                            {/* Price */}
                             <Heading size="2xl" color="blue.400" mb={6}>
                                 {formatIDR(product?.price)}
                             </Heading>
 
-                            {/* Description */}
                             <Text color="gray.700" lineHeight="relaxed" mb={6}>
                                 {product?.description}
                             </Text>
                         </Box>
 
-                        {/* Quantity Selector */}
                         <HStack w="full">
                             <Text fontWeight="medium">Quantity:</Text>
                             <HStack 
@@ -154,7 +144,6 @@ export default function ProductDetailPage() {
                             </HStack>
                         </HStack>
 
-                        {/* Action Buttons */}
                         <HStack w="full" mt={5}>
 
                             <Button
@@ -168,7 +157,6 @@ export default function ProductDetailPage() {
                             </Button>
                         </HStack>
 
-                        {/* Specifications */}
                         <Flex 
                             flexDir={"column"} 
                             w="full" 

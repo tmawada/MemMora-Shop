@@ -1,6 +1,3 @@
-"use client"
-
-import type React from "react"
 import { useState } from "react"
 import {
   Box,
@@ -13,7 +10,6 @@ import {
   VStack,
   HStack,
   IconButton,
-  Image,
   Text,
   Badge,
   Flex,
@@ -24,6 +20,7 @@ import { LuPlus, LuTrash } from "react-icons/lu"
 import { CustomSelect } from "@/components/CustomSelect"
 import { CustomFileUpload } from "@/components/CustomFileUpload"
 import { AddProduct } from "@/service/productService"
+import { useNavigate } from "react-router"
 
 interface Spec {
   id: string
@@ -31,7 +28,9 @@ interface Spec {
   value: string
 }
 
-export const AddProductPage = ({onSuccess}:{onSuccess?: () => void}) => {
+export const AddProductPage = () => {
+
+  const nav = useNavigate();
 
   const list_category = [
     {value: "" , label: "Select a category"},
@@ -132,9 +131,9 @@ export const AddProductPage = ({onSuccess}:{onSuccess?: () => void}) => {
       formData.append("category", category)
       formData.append("specifications", JSON.stringify(specsObj))
 
-      console.log("Specs: ", JSON.stringify(specsObj))
+      // console.log("Specs: ", JSON.stringify(specsObj))
 
-      console.log("FormData: ", formData)
+      // console.log("FormData: ", formData)
 
       try{
         const res = await AddProduct(formData);
@@ -154,7 +153,10 @@ export const AddProductPage = ({onSuccess}:{onSuccess?: () => void}) => {
           });
 
           reset();
-          onSuccess?.()
+
+          setTimeout(() => {
+            nav("/admin/products")
+          }, 500)
       }
       catch(e){
         toaster.create({

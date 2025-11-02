@@ -1,7 +1,7 @@
 import { Box, Container, Heading, Button, Flex, Text, Input } from "@chakra-ui/react"
 import { useNavigate } from "react-router"
 import { useEffect, useState } from "react"
-import { GetAllProducts } from "@/service/productService"
+import { DeleteProduct, GetAllProducts } from "@/service/productService"
 import type { ProductProps } from "@/interfaces/product/product"
 import { LuArrowLeft, LuSearch } from "react-icons/lu"
 import { toaster } from "@/components/ui/toaster"
@@ -52,8 +52,24 @@ export const AdminProductsPage = () => {
   }
 
   const handleDelete = async (productId: string) => {
+    try{
+      await DeleteProduct(productId);
+
+      toaster.create({
+        title: "Delete product successful",
+        type: "success"
+      })
+
+    }
+    catch(e){
+      console.log(e)
+      toaster.create({
+        title: "Delete product failed",
+        type: "error"
+      })
+      throw e
+    }
     console.log("Delete product:", productId)
-    
   }
 
   return (
