@@ -1,47 +1,47 @@
 version: '3.8'
 
 services:
-  api-gateway:
-    build:
-      context: ./bluejack_backend/services/api-gateway
-      dockerfile: Dockerfile
-    ports:
-      - '3000:3000'
-    environment:
-      - NODE_ENV=production
-    depends_on:
-      - auth-service
-      - users-service
+  # api-gateway:
+  #   build:
+  #     context: ./bluejack_backend/services/api-gateway
+  #     dockerfile: Dockerfile
+  #   ports:
+  #     - '3000:3000'
+  #   environment:
+  #     - NODE_ENV=production
+  #   depends_on:
+  #     - auth-service
+  #     - users-service
 
-  auth-service:
-    build:
-      context: ./bluejack_backend/services/auth-service
-      dockerfile: Dockerfile
-    ports:
-      - '3001:3001'
-    environment:
-      - NODE_ENV=production
+  # auth-service:
+  #   build:
+  #     context: ./bluejack_backend/services/auth-service
+  #     dockerfile: Dockerfile
+  #   ports:
+  #     - '3001:3001'
+  #   environment:
+  #     - NODE_ENV=production
 
-  users-service:
-    build:
-      context: ./bluejack_backend/services/users-service
-      dockerfile: Dockerfile
-    ports:
-      - '3002:3002'
-    environment:
-      - NODE_ENV=production
-      - DATABASE_URL=mysql://mm242:mm242@users-db:3306/users_db
-    depends_on:
-      - users-db
+  # users-service:
+  #   build:
+  #     context: ./bluejack_backend/services/users-service
+  #     dockerfile: Dockerfile
+  #   ports:
+  #     - '3002:3002'
+  #   environment:
+  #     - NODE_ENV=production
+  #     - DATABASE_URL=mysql://mm242:mm242@users-db:3306/users_db
+  #   depends_on:
+  #     - users-db
 
-  product-service:
-    build:
-      context: ./bluejack_backend/services/product-service
-      dockerfile: Dockerfile
-    ports:
-      - '3003:3000'
-    environment:
-      - NODE_ENV=production
+  # product-service:
+  #   build:
+  #     context: ./bluejack_backend/services/product-service
+  #     dockerfile: Dockerfile
+  #   ports:
+  #     - '3003:3000'
+  #   environment:
+  #     - NODE_ENV=production
 
   users-db:
     image: mysql:8.0
@@ -55,6 +55,20 @@ services:
       - "3306:3306"
     volumes:
       - users-data:/var/lib/mysql
+      
+  product-db:
+    image: mysql:8.0
+    container_name: product-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: product_db
+      MYSQL_USER: mm242
+      MYSQL_PASSWORD: mm242
+    ports:
+      - "3307:3306"
+    volumes:
+      - product-data:/var/lib/mysql
 
 volumes:
   users-data:
+  product-data:
