@@ -133,4 +133,8 @@ export declare class ProductController {
         userId: string;
         status: string;
     }>;
+    deleteProduct(productId: string): Promise<{
+        statusCode: number;
+        message: string;
+    }>;
 }

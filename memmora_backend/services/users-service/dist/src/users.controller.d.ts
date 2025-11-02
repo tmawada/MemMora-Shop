@@ -1,5 +1,6 @@
 import { UsersService } from './users.service';
 import { RegisterDTO } from './dto/create-user-dto';
+import { UpdateUserDTO } from './dto/update-user.dto';
 export declare class UsersController {
     private readonly userService;
     constructor(userService: UsersService);
@@ -48,4 +49,14 @@ export declare class UsersController {
         username: string;
     } | null>;
     getTotalUser(): Promise<number>;
+    updateUser(data: {
+        userId: string;
+    } & UpdateUserDTO): Promise<{
+        id: string;
+        email: string;
+        username: string;
+        role: string;
+        name: string | null;
+        createdAt: Date;
+    }>;
 }

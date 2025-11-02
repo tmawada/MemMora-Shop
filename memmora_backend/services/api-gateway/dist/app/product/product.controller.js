@@ -28,6 +28,8 @@ let ProductController = class ProductController {
         return await (0, rxjs_1.firstValueFrom)(this.productClient.send("product-hello", { message: "From Api gateway" }));
     }
     async createProduct(file, body) {
+        console.log("Test", body);
+        console.log("Test", file.path);
         const itemDto = {
             name: body.name,
             price: Number(body.price),
@@ -38,7 +40,6 @@ let ProductController = class ProductController {
                 ? JSON.parse(body.specifications)
                 : body.specifications
         };
-        console.log("Data item di Gateway: ", itemDto);
         try {
             return await (0, rxjs_1.firstValueFrom)(this.productClient.send("create-product", itemDto));
         }
@@ -59,7 +60,6 @@ let ProductController = class ProductController {
                 ? JSON.parse(body.specifications)
                 : body.specifications
         };
-        console.log("Data item di Gateway: ", itemDto);
         try {
             return await (0, rxjs_1.firstValueFrom)(this.productClient.send("update-product", itemDto));
         }
@@ -81,7 +81,6 @@ let ProductController = class ProductController {
         return await (0, rxjs_1.firstValueFrom)(this.productClient.send("get-total-product", {}));
     }
     async getProductDetail(body) {
-        console.log("ID di Gateway: ", body.id);
         try {
             return await (0, rxjs_1.firstValueFrom)(this.productClient.send("product", body.id));
         }
@@ -91,13 +90,11 @@ let ProductController = class ProductController {
         }
     }
     async createCart(body) {
-        console.log("userId: ", body.userId);
         const cart = {
             userId: body.userId,
             productId: body.productId,
             quantity: Number(body.quantity),
         };
-        console.log("Cart: ", cart);
         try {
             return await (0, rxjs_1.firstValueFrom)(this.productClient.send("create-cart", cart));
         }
@@ -200,6 +197,15 @@ let ProductController = class ProductController {
         }
         catch (e) {
             console.error("Error fetching count pending order detail:", e);
+            throw e;
+        }
+    }
+    async deleteProduct(body) {
+        try {
+            return await (0, rxjs_1.firstValueFrom)(this.productClient.send("delete-product", body.productId));
+        }
+        catch (e) {
+            console.error("Error deleting product:", e);
             throw e;
         }
     }
@@ -345,6 +351,13 @@ __decorate([
     __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", Promise)
 ], ProductController.prototype, "updateOrderStatus", null);
+__decorate([
+    (0, common_1.Delete)("item"),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], ProductController.prototype, "deleteProduct", null);
 exports.ProductController = ProductController = __decorate([
     (0, common_1.Controller)("api/product"),
     __param(0, (0, common_1.Inject)("PRODUCT-SERVICE")),

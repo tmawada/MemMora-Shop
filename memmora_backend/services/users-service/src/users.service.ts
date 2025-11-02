@@ -2,6 +2,8 @@ import { Injectable } from '@nestjs/common';
 import { RegisterDTO } from './dto/create-user-dto';
 import { PrismaService } from './prisma/prisma.service';
 import { RpcException } from '@nestjs/microservices';
+import { UpdateUserDTO } from './dto/update-user.dto';
+import * as bcrypt from 'bcrypt';
 
 @Injectable()
 export class UsersService {
@@ -89,7 +91,9 @@ export class UsersService {
 
   async getTotalUser() {
     try{
-      return await this.prisma.user.count();
+      return await this.prisma.user.count({
+        where: { role: 'user' }
+      });
     }
     catch(e){
       console.error(e);
@@ -98,9 +102,88 @@ export class UsersService {
       
   }
 
-  // updateUser(id: string, userData: any): string {
-  //   return `User with ID: ${id} updated`;
-  // }
+  async updateUser(data: { userId: string } & UpdateUserDTO) {
+    try {
+      const { userId, name, username, email, password } = data;
+
+      const existingUser = await this.prisma.user.findUnique({
+        where: { id: userId }
+      });
+
+      if (!existingUser) {
+        throw new RpcException({
+          statusCode: 404,
+          message: 'User not found'
+        });
+      }
+
+      if (username && username !== existingUser.username) {
+        const usernameExists = await this.prisma.user.findFirst({
+          where: {
+            username: username.toLowerCase(),
+            NOT: { id: userId }
+          }
+        });
+
+        if (usernameExists) {
+          throw new RpcException({
+            statusCode: 409,
+            message: 'Username already exists'
+          });
+        }
+      }
+
+      if (email && email !== existingUser.email) {
+        const emailExists = await this.prisma.user.findFirst({
+          where: {
+            email: email,
+            NOT: { id: userId }
+          }
+        });
+
+        if (emailExists) {
+          throw new RpcException({
+            statusCode: 409,
+            message: 'Email already exists'
+          });
+        }
+      }
+
+      const updateData: any = {};
+      
+      if (name !== undefined) updateData.name = name;
+      if (username !== undefined) updateData.username = username;
+      if (email !== undefined) updateData.email = email;
+      
+      if (password !== undefined && password !== '') {
+        const hashedPassword = await bcrypt.hash(password, 10);
+        updateData.password = hashedPassword;
+      }
+
+      const updatedUser = await this.prisma.user.update({
+        where: { id: userId },
+        data: updateData,
+        select: {
+          id: true,
+          email: true,
+          username: true,
+          name: true,
+          role: true,
+          createdAt: true,
+        }
+      });
+
+      return updatedUser;
+    } catch (e) {
+      if (e instanceof RpcException) {
+        throw e;
+      }
+      throw new RpcException({
+        statusCode: 500,
+        message: e.message || 'Failed to update user'
+      });
+    }
+  }
 
   // deleteUser(id: string): string {
   //   return `User with ID: ${id} deleted`;

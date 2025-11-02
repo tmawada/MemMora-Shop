@@ -412,6 +412,25 @@ let ProductService = class ProductService {
             });
         }
     }
+    async deleteProduct(productId) {
+        try {
+            await this.prisma.product.delete({
+                where: {
+                    id: productId
+                }
+            });
+            return {
+                statusCode: 200,
+                message: "Product successfully deleted"
+            };
+        }
+        catch (e) {
+            throw new microservices_1.RpcException({
+                statusCode: 500,
+                message: e
+            });
+        }
+    }
 };
 exports.ProductService = ProductService;
 exports.ProductService = ProductService = __decorate([

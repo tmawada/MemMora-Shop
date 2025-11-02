@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Inject, Query, Req, UseGuards } from "@nestjs/common";
+import { Body, Controller, Get, Inject, Patch, Query, Req, UseGuards } from "@nestjs/common";
 import { ClientProxy } from "@nestjs/microservices";
 import { firstValueFrom } from "rxjs";
 import { AuthGuard } from "src/guards/auth/auth.guard";
@@ -50,6 +50,26 @@ export class UsersController{
         const user$ = this.usersClient.send("get-user", userId);
         
         return await firstValueFrom(user$);
+    }
+
+    @Patch("update")
+    async updateUser(
+        @Body() body: {
+            userId: string;
+            name?: string;
+            username?: string;
+            email?: string;
+            password?: string;
+        }
+    ) {
+        
+        try {
+            return await firstValueFrom(this.usersClient.send("update-user", body));
+        } 
+        catch (e) {
+            console.error("Error updating user:", e);
+            throw e;
+        }
     }
     
     

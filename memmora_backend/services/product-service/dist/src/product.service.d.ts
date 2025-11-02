@@ -134,5 +134,9 @@ export declare class ProductService {
         userId: string;
         status: string;
     }>;
+    deleteProduct(productId: string): Promise<{
+        statusCode: number;
+        message: string;
+    }>;
 }
 export {};

@@ -36,6 +36,9 @@ export class ProductController{
             specifications:Record<string, string>
         }
     ) {
+
+        console.log("Test", body)
+        console.log("Test", file.path)
         const itemDto = {
             name: body.name,
             price: Number(body.price),
@@ -47,7 +50,7 @@ export class ProductController{
                 : body.specifications
         };
 
-        console.log("Data item di Gateway: ", itemDto)
+        // console.log("Data item di Gateway: ", itemDto)
 
         try {
             return await firstValueFrom(this.productClient.send("create-product", itemDto));
@@ -91,7 +94,7 @@ export class ProductController{
                 : body.specifications
         };
 
-        console.log("Data item di Gateway: ", itemDto)
+        // console.log("Data item di Gateway: ", itemDto)
 
         try {
             return await firstValueFrom(this.productClient.send("update-product", itemDto));
@@ -120,7 +123,7 @@ export class ProductController{
 
     @Post("detail")
     async getProductDetail(@Body() body :{id: string}) {
-        console.log("ID di Gateway: ", body.id)
+        // console.log("ID di Gateway: ", body.id)
         try{
             return await firstValueFrom(this.productClient.send("product", body.id))
         }
@@ -139,7 +142,7 @@ export class ProductController{
         }
     ) {
 
-        console.log("userId: ",body.userId)
+        // console.log("userId: ",body.userId)
 
         const cart = {
             userId: body.userId,
@@ -147,7 +150,7 @@ export class ProductController{
             quantity: Number(body.quantity),
         };
 
-        console.log("Cart: ", cart)
+        // console.log("Cart: ", cart)
 
         try{
             return await firstValueFrom(this.productClient.send("create-cart", cart))
@@ -288,6 +291,17 @@ export class ProductController{
         } 
         catch (e) {
             console.error("Error fetching count pending order detail:", e);
+            throw e;
+        }
+    }
+
+    @Delete("item")
+    async deleteProduct(@Body() body: {productId: string}) {
+        try {
+            return await firstValueFrom(this.productClient.send("delete-product", body.productId));
+        } 
+        catch (e) {
+            console.error("Error deleting product:", e);
             throw e;
         }
     }

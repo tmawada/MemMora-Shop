@@ -463,4 +463,24 @@ export class ProductService {
     }
   }
 
+  async deleteProduct(productId: string) {
+    try {
+      await this.prisma.product.delete({
+        where: {
+          id: productId
+        }
+      });
+
+      return {
+        statusCode: 200,
+        message: "Product successfully deleted"
+      };
+    } catch (e) {
+      throw new RpcException({
+        statusCode: 500,
+        message: e
+      });
+    }
+  }
+
 }

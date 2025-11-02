@@ -7,4 +7,11 @@ export declare class UsersController {
     getUserById(userId: string): Promise<any>;
     getUserUsername(userId: string): Promise<any>;
     getUser(req: any): Promise<any>;
+    updateUser(body: {
+        userId: string;
+        name?: string;
+        username?: string;
+        email?: string;
+        password?: string;
+    }): Promise<any>;
 }

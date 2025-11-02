@@ -57,6 +57,15 @@ let UsersController = class UsersController {
         const user$ = this.usersClient.send("get-user", userId);
         return await (0, rxjs_1.firstValueFrom)(user$);
     }
+    async updateUser(body) {
+        try {
+            return await (0, rxjs_1.firstValueFrom)(this.usersClient.send("update-user", body));
+        }
+        catch (e) {
+            console.error("Error updating user:", e);
+            throw e;
+        }
+    }
 };
 exports.UsersController = UsersController;
 __decorate([
@@ -93,6 +102,13 @@ __decorate([
     __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", Promise)
 ], UsersController.prototype, "getUser", null);
+__decorate([
+    (0, common_1.Patch)("update"),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], UsersController.prototype, "updateUser", null);
 exports.UsersController = UsersController = __decorate([
     (0, common_1.Controller)("api/users"),
     __param(0, (0, common_1.Inject)("USERS-SERVICE")),

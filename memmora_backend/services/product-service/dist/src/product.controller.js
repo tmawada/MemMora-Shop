@@ -73,6 +73,9 @@ let ProductController = class ProductController {
     updateOrderStatus(data) {
         return this.productService.updateOrderStatus(data);
     }
+    deleteProduct(productId) {
+        return this.productService.deleteProduct(productId);
+    }
 };
 exports.ProductController = ProductController;
 __decorate([
@@ -183,6 +186,12 @@ __decorate([
     __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", void 0)
 ], ProductController.prototype, "updateOrderStatus", null);
+__decorate([
+    (0, microservices_1.MessagePattern)("delete-product"),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], ProductController.prototype, "deleteProduct", null);
 exports.ProductController = ProductController = __decorate([
     (0, common_1.Controller)(),
     __metadata("design:paramtypes", [product_service_1.ProductService])

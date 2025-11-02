@@ -2,6 +2,7 @@ import { Controller, Get } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { MessagePattern, Payload } from '@nestjs/microservices';
 import { RegisterDTO } from './dto/create-user-dto';
+import { UpdateUserDTO } from './dto/update-user.dto';
 
 @Controller()
 export class UsersController {
@@ -40,6 +41,11 @@ export class UsersController {
   @MessagePattern("get-count-user")
   async getTotalUser() {
     return await this.userService.getTotalUser();
+  }
+
+  @MessagePattern("update-user")
+  async updateUser(@Payload() data: { userId: string } & UpdateUserDTO) {
+    return await this.userService.updateUser(data);
   }
 
 }

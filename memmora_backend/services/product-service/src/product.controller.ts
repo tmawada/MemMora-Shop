@@ -102,4 +102,9 @@ export class ProductController {
     return this.productService.updateOrderStatus(data);
   }
 
+  @MessagePattern("delete-product")
+  deleteProduct(productId: string){
+    return this.productService.deleteProduct(productId);
+  }
+
 }

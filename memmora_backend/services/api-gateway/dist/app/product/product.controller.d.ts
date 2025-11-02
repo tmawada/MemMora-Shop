@@ -50,4 +50,7 @@ export declare class ProductController {
         orderId: string;
         status: string;
     }): Promise<any>;
+    deleteProduct(body: {
+        productId: string;
+    }): Promise<any>;
 }
