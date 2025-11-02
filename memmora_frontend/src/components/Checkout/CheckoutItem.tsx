@@ -97,7 +97,7 @@ export const CheckoutItem = ({ checkoutId }: CheckoutItemComponentProps) => {
 
                 <VStack align="start" gap={2} mb={4}>
                     {checkoutItems?.map((item, index) => (
-                    <CheckoutItemComponent {...item}/>
+                    <CheckoutItemComponent key={item.productId} {...item}/>
                     ))}
                 </VStack>
 

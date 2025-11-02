@@ -7,18 +7,28 @@ import {
   HStack,
   Text,
   Flex,
-  Separator,
+  Input,
 } from "@chakra-ui/react"
 import { useAuth } from "@/context/AuthContext"
 import { LuArrowLeft, LuUserRound } from "react-icons/lu"
 import { useEffect, useState } from "react"
 import { getUserCheckouts } from "@/service/checkoutService"
 import { CheckoutItem } from "@/components/Checkout/CheckoutItem"
+import { CustomDialog } from "@/components/CustomDialog"
+import { useDialog } from "@/hooks/useDialog"
+import { UpdateUser } from "@/service/userService"
+import { toaster } from "@/components/ui/toaster"
 
 export const UserPage = () => {
-  const {userId, username, email, logout} = useAuth();
+  const {userId, username, email, logout, updateUserInfo} = useAuth();
 
   const [userCheckout, setUserCheckout] = useState<{id: string}[]>([]);
+  
+  const editDialog = useDialog();
+  const [editName, setEditName] = useState("");
+  const [editUsername, setEditUsername] = useState("");
+  const [editEmail, setEditEmail] = useState("");
+  const [isUpdating, setIsUpdating] = useState(false);
 
   useEffect(() => {
     const fetchUserCheckout = async () => {
@@ -35,6 +45,55 @@ export const UserPage = () => {
 
     fetchUserCheckout();
   }, [userId]);
+
+  const handleOpenEditDialog = () => {
+    setEditName(username || "");
+    setEditUsername(username || "");
+    setEditEmail(email || "");
+    editDialog.open();
+  };
+
+  const handleUpdateProfile = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!editName.trim() || !editUsername.trim() || !editEmail.trim()) {
+      toaster.create({
+        title: "All fields are required",
+        type: "error"
+      });
+      return;
+    }
+
+    setIsUpdating(true);
+    try {
+      await UpdateUser(userId!, {
+        name: editName,
+        username: editUsername,
+        email: editEmail
+      });
+
+      updateUserInfo({
+        username: editUsername,
+        email: editEmail
+      });
+
+      toaster.create({
+        title: "Profile updated successfully",
+        type: "success"
+      });
+
+      editDialog.close();
+      
+    } catch (e) {
+      console.error("Failed to update profile:", e);
+      toaster.create({
+        title: "Failed to update profile",
+        type: "error"
+      });
+    } finally {
+      setIsUpdating(false);
+    }
+  };
 
   return (
     <Box minH="100vh" bg="gray.50">
@@ -59,7 +118,7 @@ export const UserPage = () => {
           flexDir={{ base: "column", lg: "row" }}
           w="full"
         >
-          {/* Profile Sidebar */}
+          
           <Flex
             flexDir="column"
             w={{ base: "full", lg: "350px" }}
@@ -102,6 +161,7 @@ export const UserPage = () => {
                   color="white"
                   fontWeight="bold"
                   _hover={{ bg: "blue.500" }}
+                  onClick={handleOpenEditDialog}
                 >
                   Edit Profile
                 </Button>
@@ -118,7 +178,6 @@ export const UserPage = () => {
             </VStack>
           </Flex>
 
-          {/* Order History */}
           <Flex flexDir="column" flex={1}>
             <Heading size="lg" mb={6}>
               Order History
@@ -169,6 +228,93 @@ export const UserPage = () => {
             }
           </Flex>
         </Flex>
+        
+        <CustomDialog
+          isOpen={editDialog.isOpen}
+          onClose={editDialog.close}
+          maxWidth="500px"
+        >
+          <form onSubmit={handleUpdateProfile}>
+            <VStack align="stretch" gap={4}>
+              <Heading size="lg" mb={2}>Edit Profile</Heading>
+              
+              <VStack align="stretch" gap={4}>
+                <Box>
+                  <Text fontSize="sm" fontWeight="semibold" mb={2}>
+                    Name
+                  </Text>
+                  <Input
+                    placeholder="Enter your name"
+                    value={editName}
+                    onChange={(e) => setEditName(e.target.value)}
+                    required
+                  />
+                </Box>
+
+                <Box>
+                  <Text fontSize="sm" fontWeight="semibold" mb={2}>
+                    Username
+                  </Text>
+                  <Input
+                    placeholder="Enter your username"
+                    value={editUsername}
+                    onChange={(e) => setEditUsername(e.target.value)}
+                    required
+                  />
+                </Box>
+
+                <Box>
+                  <Text fontSize="sm" fontWeight="semibold" mb={2}>
+                    Email
+                  </Text>
+                  <Input
+                    type="email"
+                    placeholder="Enter your email"
+                    value={editEmail}
+                    onChange={(e) => setEditEmail(e.target.value)}
+                    required
+                  />
+                </Box>
+
+                <Box>
+                  <Text fontSize="sm" fontWeight="semibold" mb={2}>
+                    Current Password
+                  </Text>
+                  <Input
+                    type="password"
+                    placeholder="Enter new password"
+                    value={editEmail}
+                    onChange={(e) => setEditEmail(e.target.value)}
+                    required
+                  />
+                </Box>
+
+              </VStack>
+
+              <HStack gap={2} mt={4}>
+                <Button
+                  flex={1}
+                  variant="outline"
+                  onClick={editDialog.close}
+                  type="button"
+                >
+                  Cancel
+                </Button>
+                <Button
+                  flex={1}
+                  bg="blue.400"
+                  color="white"
+                  fontWeight="bold"
+                  type="submit"
+                  loading={isUpdating}
+                  _hover={{ bg: "blue.500" }}
+                >
+                  Save Changes
+                </Button>
+              </HStack>
+            </VStack>
+          </form>
+        </CustomDialog>
       </Container>
     </Box>
   )

@@ -7,6 +7,7 @@ interface AuthContextType {
   role: string;
   email: string;
   setAuth: (userId: string, username: string, role: string, email: string) => void;
+  updateUserInfo: (updates: { username?: string; email?: string }) => void;
   logout: () => void;
 }
 
@@ -33,6 +34,15 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     setEmail(email)
   };
 
+  const updateUserInfo = (updates: { username?: string; email?: string }) => {
+    if (updates.username !== undefined) {
+      setUsername(updates.username);
+    }
+    if (updates.email !== undefined) {
+      setEmail(updates.email);
+    }
+  };
+
   const logout = () => {
     localStorage.removeItem("jwt");
     setUsername("");
@@ -43,7 +53,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ userId, username, role, email,setAuth, logout }}>
+    <AuthContext.Provider value={{ userId, username, role, email, setAuth, updateUserInfo, logout }}>
       {children}
     </AuthContext.Provider>
   );
