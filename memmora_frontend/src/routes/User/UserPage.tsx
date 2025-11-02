@@ -276,19 +276,6 @@ export const UserPage = () => {
                   />
                 </Box>
 
-                <Box>
-                  <Text fontSize="sm" fontWeight="semibold" mb={2}>
-                    Current Password
-                  </Text>
-                  <Input
-                    type="password"
-                    placeholder="Enter new password"
-                    value={editEmail}
-                    onChange={(e) => setEditEmail(e.target.value)}
-                    required
-                  />
-                </Box>
-
               </VStack>
 
               <HStack gap={2} mt={4}>
@@ -308,6 +295,7 @@ export const UserPage = () => {
                   type="submit"
                   loading={isUpdating}
                   _hover={{ bg: "blue.500" }}
+                  onClick={handleUpdateProfile}
                 >
                   Save Changes
                 </Button>
