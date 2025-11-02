@@ -1,6 +1,5 @@
 import type { LoginDTO, RegisterDTO } from "@/interfaces/auth/auth";
 import axiosInstance from "@/utils/axiosInstance";
-import axios from "axios"
 
 export const login = async (loginDTO: LoginDTO) => {
 
@@ -27,10 +26,10 @@ export const login = async (loginDTO: LoginDTO) => {
 
 export const register = async (registerDTO: RegisterDTO) => {
 
-    const url = "http://localhost:3000/api/auth/register";
+    const url = "/api/auth/register";
 
     try{
-        const res = await axios.post(url, registerDTO)
+        const res = await axiosInstance.post(url, registerDTO)
 
         return res.data
     }

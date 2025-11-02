@@ -1,19 +1,19 @@
-import axios from "axios"
+import axiosInstance from "@/utils/axiosInstance"
 
 export const createCart = async (body: {productId: string, userId: string, quantity: number}) => {
 
-    const url = "http://localhost:3000/api/product/cart";
+    const url = "/api/product/cart";
 
-    const res = await axios.post(url, body);
+    const res = await axiosInstance.post(url, body);
     return res;
 
 } 
 
 export const getUserCart = async (userId: string) => {
-    const url = "http://localhost:3000/api/product/user/cart-items"
+    const url = "/api/product/user/cart-items"
 
     try{
-        const res = await axios.post(url, { userId })
+        const res = await axiosInstance.post(url, { userId })
         console.log(res.data)
         return res.data;
     }
@@ -24,10 +24,10 @@ export const getUserCart = async (userId: string) => {
 
 export const updateCartQuantity = async (data: {cartId:string, quantity:number}) =>{
 
-    const url = "http://localhost:3000/api/product/user/cart-items";
+    const url = "/api/product/user/cart-items";
 
     try{
-        const res = await axios.patch(url, {
+        const res = await axiosInstance.patch(url, {
             cartId: data.cartId,
             quantity: data.quantity
         })
@@ -42,10 +42,10 @@ export const updateCartQuantity = async (data: {cartId:string, quantity:number})
 
 export const removeProductFromCart = async (cartId: string) => {
 
-    const url = "http://localhost:3000/api/product/user/cart-items";
+    const url = "/api/product/user/cart-items";
 
     try{
-        const res = await axios.delete(url, {
+        const res = await axiosInstance.delete(url, {
             data: {
                 cartId: cartId
             }

@@ -1,5 +1,4 @@
 import axiosInstance from "@/utils/axiosInstance";
-import axios from "axios";
 
 export const checkoutUserProducts = async (userId: string) => {
     const url = "/api/product/checkout"
@@ -17,10 +16,10 @@ export const checkoutUserProducts = async (userId: string) => {
 }
 
 export const getUserCheckouts = async (userId: string) => {
-    const url = "http://localhost:3000/api/product/checkout"
+    const url = "/api/product/checkout"
 
     try{
-        const res = await axios.get(url, { 
+        const res = await axiosInstance.get(url, { 
             params:{
                 userId: userId
             }
@@ -35,10 +34,10 @@ export const getUserCheckouts = async (userId: string) => {
 
 export const getCheckoutDetail = async (checkoutId: string) => {
 
-    const url = "http://localhost:3000/api/product/checkout/details"
+    const url = "/api/product/checkout/details"
 
     try{
-        const res = await axios.get(url, { 
+        const res = await axiosInstance.get(url, { 
             params:{
                 checkoutId: checkoutId
             }

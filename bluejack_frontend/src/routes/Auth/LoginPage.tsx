@@ -2,20 +2,23 @@ import { toaster } from "@/components/ui/toaster";
 import { useAuth } from "@/context/AuthContext";
 import type { LoginDTO } from "@/interfaces/auth/auth";
 import { login } from "@/service/authServices";
-import { Button, Flex, Heading, Input, Span, Text } from "@chakra-ui/react";
+import { Button, Flex, Heading, Span, Text, Box } from "@chakra-ui/react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
+import { FloatingLabelInput } from "@/components/FloatingLabelInput";
 
 export default function LoginPage () {
 
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
+    const [isLoading, setIsLoading] = useState(false);
     const nav = useNavigate();
 
     const { setAuth } = useAuth();
 
-    const handleLogin = async (e) => {
+    const handleLogin = async (e: React.FormEvent) => {
         e.preventDefault();
+        setIsLoading(true);
 
         const data: LoginDTO = {
             username: username,
@@ -47,6 +50,9 @@ export default function LoginPage () {
                 type: "error"
             })
         }
+        finally {
+            setIsLoading(false);
+        }
     };
 
     const navigateRegisterPage = () => {
@@ -54,99 +60,106 @@ export default function LoginPage () {
     }
 
     return(
-        
         <Flex
             w={"full"}
-            h={"100vh"}
+            minH={"100vh"}
             alignItems="center"
             justifyContent="center"
-            flexDir={"column"}
+            bg="gray.50"
+            px={{ base: 4, md: 0 }}
+            py={{ base: 8, md: 0 }}
         >
-
-            <form onSubmit={handleLogin} >
+            <form onSubmit={handleLogin} style={{ width: '100%', maxWidth: '450px' }}>
                 <Flex 
-                    w={"450px"}
-                    h={"fit-content"}
-                    border={"0.5px solid"}
-                    borderColor={"blackAlpha.400"}
-                    borderRadius={6}
+                    w={"full"}
+                    maxW={"450px"}
+                    bg="white"
+                    boxShadow="xl"
+                    borderRadius="xl"
                     flexDir={"column"}
                     justifyContent={"center"}
                     alignItems={"center"}
-                    px={10}
-                    py={10}
-                    gap={3}
+                    px={{ base: 6, md: 10 }}
+                    py={{ base: 8, md: 10 }}
+                    gap={6}
                 >
+                    
                     <Flex
                         justifyContent={"flex-start"}
                         alignItems={"flex-start"}
                         w={"full"}
                         flexDir={"column"}
-                        mb={"5"}
+                        gap={2}
                     >
-                        <Heading >Welcome to Bluejack Shop</Heading>
-                        <Text fontSize={"sm"} color={"gray.400"}>Sign in to your account to continue shopping</Text>
+                        <Heading 
+                            size={{ base: "lg", md: "xl" }}
+                            color="blue.400"
+                            fontWeight="bold"
+                        >
+                            Welcome Back!
+                        </Heading>
+                        <Text fontSize={{ base: "xs", md: "sm" }} color={"gray.500"}>
+                            Sign in to your MemMora account to continue shopping
+                        </Text>
                     </Flex>
 
                     <Flex
                         flexDir={"column"}
                         w={"full"}
+                        gap={5}
                     >
-                        <Text fontSize={"sm"}> Username </Text>
-                        <Input
-                            placeholder="Enter your username"
-                            w={"full"}
-                            border={"0.5px solid"}
-                            borderRadius={6}
-                            _focus={{borderColor:"blue.400", borderWidth:2}}
-                            onChange={(e) => {setUsername(e.target.value)}}
-                        >
-                        </Input>
-                    </Flex>
+                        <FloatingLabelInput
+                            label="Username"
+                            value={username}
+                            onValueChange={setUsername}
+                            required
+                        />
 
-                    <Flex
-                        flexDir={"column"}
-                        w={"full"}
-                    >
-                        <Text fontSize={"sm"}> Password</Text>
-                        <Input
-                            placeholder="Enter your password"
-                            type={"password"}
-                            w={"full"}
-                            border={"0.5px solid"}
-                            borderRadius={6}
-                            _focus={{borderColor:"blue.400", borderWidth:2}}
-                            onChange={(e) => {setPassword(e.target.value)}}
-                        >
-                        </Input>
+                        <FloatingLabelInput
+                            label="Password"
+                            type="password"
+                            value={password}
+                            onValueChange={setPassword}
+                            required
+                        />
                     </Flex>
 
                     <Button
-                        bg={"blue.600"}
+                        bg={"blue.400"}
                         w={"full"}
                         fontWeight={"bold"}
-                        _hover={{bg: "blue.200"}}
+                        color="white"
+                        size={{ base: "md", md: "lg" }}
+                        _hover={{bg: "blue.500"}}
+                        _active={{bg: "blue.600"}}
                         type="submit"
+                        loading={isLoading}
+                        mt={2}
                     >
-                        Login
+                        Sign In
                     </Button>
 
-                    <Text mt={5} fontSize={"sm"}>
-                        {"Don't have an account ? "}
-
+                    <Flex
+                        flexDir={{ base: "column", sm: "row" }}
+                        gap={{ base: 1, sm: 1 }}
+                        align="center"
+                        fontSize={{ base: "xs", md: "sm" }}
+                    >
+                        <Text color="gray.600">
+                            Don't have an account?
+                        </Text>
                         <Span 
                             color={"blue.400"} 
                             cursor={"pointer"}
-                            _hover={{color:"blue.300"}}
+                            fontWeight="semibold"
+                            _hover={{color:"blue.600", textDecoration: "underline"}}
                             onClick={navigateRegisterPage}
                         >
-                             Click here
+                            Create Account
                         </Span>
-                    </Text>
-
+                    </Flex>
                 </Flex>
             </form>
-
         </Flex>
     )
 }

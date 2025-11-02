@@ -1,13 +1,12 @@
 import axiosInstance from "@/utils/axiosInstance";
-import axios from "axios"
 
 
 export const AddProduct = async (formData: FormData) => {
 
-    const url = "http://localhost:3000/api/product/item"
+    const url = "/api/product/item"
 
     try{
-        const res = await axios.post(url, formData);
+        const res = await axiosInstance.post(url, formData);
 
         console.log("Res: ", res)
         return res;
@@ -18,19 +17,19 @@ export const AddProduct = async (formData: FormData) => {
 }
 
 export const GetAllProducts = async () => {
-    const url = "http://localhost:3000/api/product/item"
+    const url = "/api/product/item"
 
-    const res = await axios.get(url)
+    const res = await axiosInstance.get(url)
 
     return res;
 }
 
 export const GetProductDetail = async (id: string) => {
-    const url = "http://localhost:3000/api/product/detail"
+    const url = "/api/product/detail"
 
     console.log("Id di service:", id)
     try{
-        const res = await axios.post(url, { id })
+        const res = await axiosInstance.post(url, { id })
         console.log(res.data)
         return res.data;
     }
@@ -40,8 +39,10 @@ export const GetProductDetail = async (id: string) => {
 }
 
 export const GetTotalProduct = async () => {
+    const url = "/api/product/item/count"
+    
     try{
-        const res = await axiosInstance.get("/api/product/item/count", {});
+        const res = await axiosInstance.get(url);
         console.log(res.data)
         return res.data
     }
@@ -52,8 +53,10 @@ export const GetTotalProduct = async () => {
 }
 
 export const GetTotalRevenue = async () => {
+    const url = "/api/product/revenue"
+    
     try{
-        const res = await axiosInstance.get("/api/product/revenue", {});
+        const res = await axiosInstance.get(url);
         console.log(res.data.totalRevenue)
         return res.data.totalRevenue
     }
@@ -64,10 +67,10 @@ export const GetTotalRevenue = async () => {
 }
 
 export const UpdateProduct = async (id: string, formData: FormData) => {
-    const url = `http://localhost:3000/api/product/item/${id}`
+    const url = `/api/product/item/${id}`
 
     try{
-        const res = await axios.patch(url, formData, {
+        const res = await axiosInstance.patch(url, formData, {
             headers: {
                 'Content-Type': 'multipart/form-data',
             }

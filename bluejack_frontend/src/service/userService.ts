@@ -1,8 +1,10 @@
 import axiosInstance from "@/utils/axiosInstance";
 
 export const GetTotalUsers = async () => {
+    const url = "/api/users/count"
+    
     try{
-        const res = await axiosInstance.get("/api/users/count", {});
+        const res = await axiosInstance.get(url);
         console.log(res.data)
         return res.data
     }
@@ -13,8 +15,10 @@ export const GetTotalUsers = async () => {
 }
 
 export const GetUserById = async (userId: string) => {
+    const url = "/api/users/id"
+    
     try{
-        const res = await axiosInstance.get("/api/users/id", {
+        const res = await axiosInstance.get(url, {
             params:{
                 userId: userId
             }
@@ -29,8 +33,10 @@ export const GetUserById = async (userId: string) => {
 }
 
 export const GetUserUsername = async (userId: string) => {
+    const url = "/api/users/user/username"
+    
     try{
-        const res = await axiosInstance.get("/api/users/user/username", {
+        const res = await axiosInstance.get(url, {
             params:{
                 userId: userId
             }
