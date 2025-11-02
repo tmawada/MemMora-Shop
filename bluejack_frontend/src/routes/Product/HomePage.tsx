@@ -3,11 +3,13 @@ import type { ProductProps } from "@/interfaces/product/product"
 import { GetAllProducts } from "@/service/productService"
 import { Box, Container, Flex, Grid, Heading, Text, VStack } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
+import { useNavigate } from "react-router"
 import bgImage from "@/assets/bg.jpg"
 
 export const HomePage = () => {
 
     const [products, setProducts] = useState<ProductProps[]>([]);
+    const nav = useNavigate()
 
     const CATEGORIES = ["CPUs", "GPUs", "RAM", "SSDs", "Motherboards", "Power Supplies", "Cooling", "Cases"]
 
@@ -22,6 +24,23 @@ export const HomePage = () => {
 
         getProducts()
     },[])
+
+    const handleCategoryClick = (category: string) => {
+        
+        const categoryMap: Record<string, string> = {
+            "CPUs": "CPU",
+            "GPUs": "GPU",
+            "RAM": "RAM",
+            "SSDs": "SSD",
+            "Motherboards": "Motherboards",
+            "Power Supplies": "Power Supplies",
+            "Cooling": "Cooling",
+            "Cases": "Cases"
+        }
+        
+        const categoryValue = categoryMap[category] || category
+        nav(`/products?category=${encodeURIComponent(categoryValue)}`)
+    }
 
     return (
         <Flex 
@@ -113,6 +132,7 @@ export const HomePage = () => {
                             border={"1px solid"}
                             borderColor={"gray.200"}
                             borderRadius={6}
+                            onClick={() => handleCategoryClick(category)}
                         >
                             <Flex 
                                 w="full"

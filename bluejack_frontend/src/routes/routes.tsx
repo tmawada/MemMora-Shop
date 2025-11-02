@@ -13,6 +13,7 @@ import { OrderDetailPage } from "./Admin/OrderDetailPage";
 import { AllOrdersPage } from "./Admin/AllOrdersPage";
 import { AdminProductsPage } from "./Admin/AdminProductsPage";
 import { AdminProductDetail } from "./Admin/AdminProductDetail";
+import { ProductListPage } from "./Product/ProductListPage";
 
 export const routes = createBrowserRouter([
     {
@@ -48,6 +49,14 @@ export const routes = createBrowserRouter([
                 element: (
                     <AuthGuard>
                         <HomePage />
+                    </AuthGuard>
+                )
+            },
+            {
+                path: "products",
+                element: (
+                    <AuthGuard>
+                        <ProductListPage />
                     </AuthGuard>
                 )
             },

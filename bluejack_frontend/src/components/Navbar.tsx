@@ -1,11 +1,15 @@
 import { useAuth } from "@/context/AuthContext";
-import { Flex, Box, Input, Button, Text, IconButton, Separator, Icon } from "@chakra-ui/react";
+import { Flex, Box, Input, Button, Text, IconButton, Separator } from "@chakra-ui/react";
 import { LuLayoutDashboard, LuLogOut, LuShoppingCart, LuUserRound } from "react-icons/lu";
-import { useNavigate } from "react-router";
+import { useNavigate, useLocation, useSearchParams } from "react-router";
+import { useState, useEffect } from "react";
 
 export const Navbar = () => {
 
     const {username, role, logout} = useAuth();
+    const location = useLocation();
+    const [searchParams, setSearchParams] = useSearchParams();
+    const [searchQuery, setSearchQuery] = useState("");
 
     const nav = useNavigate();
 
@@ -23,6 +27,53 @@ export const Navbar = () => {
 
     const navigateAdminDashboard = () => {
         nav("/admin/dashboard")
+    }
+
+    useEffect(() => {
+        if (location.pathname === "/products") {
+            const searchFromUrl = searchParams.get("search") || ""
+            setSearchQuery(searchFromUrl)
+        } 
+        else {
+            setSearchQuery("")
+        }
+    }, [location.pathname, searchParams])
+
+    const handleSearch = (e: React.FormEvent) => {
+        e.preventDefault()
+        if (searchQuery.trim()) {
+            if (location.pathname === "/products") {
+                
+                const params = new URLSearchParams(searchParams)
+                params.set("search", searchQuery)
+                setSearchParams(params)
+            } 
+            else {
+                nav(`/products?search=${encodeURIComponent(searchQuery)}`)
+            }
+        }
+    }
+
+    const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const value = e.target.value
+        setSearchQuery(value)
+        
+        if (location.pathname === "/products") {
+            const params = new URLSearchParams(searchParams)
+            if (value.trim()) {
+                params.set("search", value)
+            } else {
+                params.delete("search")
+            }
+            setSearchParams(params)
+        }
+    }
+
+    const handleSearchKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+        if (e.key === 'Enter') {
+            e.preventDefault()
+            handleSearch(e as React.FormEvent)
+        }
     }
 
     return (
@@ -50,15 +101,18 @@ export const Navbar = () => {
                     cursor={"pointer"}
                     onClick={navigateHomePage}
                 >
-                    meMMora
+                    MemMora
                 </Text>
 
                 <Box mx={8} flex={1} maxW="500px">
                     <Input
-                    placeholder="Search products"
-                    bg="white"
-                    borderRadius="md"
-                    _placeholder={{ color: "gray.400" }}
+                        placeholder="Search products"
+                        bg="white"
+                        borderRadius="md"
+                        _placeholder={{ color: "gray.400" }}
+                        value={searchQuery}
+                        onChange={handleSearchChange}
+                        onKeyPress={handleSearchKeyPress}
                     />
                 </Box>
 
