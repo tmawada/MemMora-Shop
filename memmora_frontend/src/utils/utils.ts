@@ -19,3 +19,19 @@ export const toSentenceCase = (str: string) => {
 
     return firstChar + restOfString;
 }
+
+export const getStatusColor = (status: string) => {
+    if(!status) return;
+    switch (status.toLowerCase()) {
+        case "delivered":
+        return "green";
+        case "processing":
+        return "blue";
+        case "cancelled":
+        return "red";
+        case "pending":
+        return "orange";
+        default:
+        return "gray";
+    }
+};

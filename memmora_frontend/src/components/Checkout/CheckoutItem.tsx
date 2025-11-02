@@ -1,15 +1,18 @@
 import type { CheckoutItemProps, CheckoutProps } from "@/interfaces/product/product";
 import { getCheckoutDetail } from "@/service/checkoutService";
-import { formatDate, formatIDR, toSentenceCase } from "@/utils/utils"
-import { Badge, Box, Flex, Separator, Text, VStack } from "@chakra-ui/react"
+import { formatDate, formatIDR, getStatusColor, toSentenceCase } from "@/utils/utils"
+import { Box, Flex, Separator, Text, VStack } from "@chakra-ui/react"
 import { useEffect, useState } from "react";
 import { CheckoutItemComponent } from "./CheckoutItemComponent";
+import { useNavigate } from "react-router";
 
 interface CheckoutItemComponentProps {
   checkoutId: string;
 }
 
 export const CheckoutItem = ({ checkoutId }: CheckoutItemComponentProps) => {
+
+    const nav = useNavigate();
 
     const [checkoutDetails, setCheckoutDetails] = useState<CheckoutProps>()
     const [checkoutItems, setCheckoutItems] = useState<CheckoutItemProps[]>([])
@@ -30,34 +33,22 @@ export const CheckoutItem = ({ checkoutId }: CheckoutItemComponentProps) => {
                 }, 0);
                 
                 setTotalPrice(total);
-                // console.log("Total price:", total)
             }
         }
 
         fetchCheckoutItem();
     }, [checkoutId])
 
-    const getStatusColor = (status: string) => {
-        if(!status) return;
-        switch (status.toLowerCase()) {
-            case "delivered":
-            return "green";
-            case "processing":
-            return "blue";
-            case "cancelled":
-            return "red";
-            case "pending":
-            return "orange";
-            default:
-            return "gray";
-        }
-    };
+    const redirectToOrderDetail = () => {
+        nav(`/orders/${checkoutId}`)
+    }
 
     return(
         <VStack 
             gap={4} 
             align="stretch" 
             mb={2}
+            onClick={redirectToOrderDetail}
         >
             <Box
                 bg="white"
@@ -73,24 +64,33 @@ export const CheckoutItem = ({ checkoutId }: CheckoutItemComponentProps) => {
             >
                 <Flex justify="space-between" mb={4}>
                     <VStack align="start" gap={1}>
-                    <Text fontWeight="bold" fontSize="lg">
-                        {`Order #${checkoutDetails?.id}`}
-                    </Text>
-                    <Text fontSize="sm" color="gray.600">
-                        {formatDate(checkoutDetails?.createdAt)}
-                    </Text>
+
+                        <Text fontWeight="bold" fontSize="lg">
+                            {`Order #${checkoutDetails?.id}`}
+                        </Text>
+
+                        <Text fontSize="sm" color="gray.600">
+                            {formatDate(checkoutDetails?.createdAt)}
+                        </Text>
+                        
                     </VStack>
-                    <Badge 
-                        bg={getStatusColor(checkoutDetails?.status)}
-                        fontSize="sm"
-                        px={3}
-                        py={1}
-                        borderRadius="full"
+
+                    <Flex
                         fontWeight={"bold"}
-                        color={"white"}
+                        alignItems={"center"}
+                        justifyContent={"center"}
                     >
-                        {toSentenceCase(checkoutDetails?.status)}
-                    </Badge>
+                        <Text
+                            bg={getStatusColor(checkoutDetails?.status)}
+                            px={3}
+                            py={1}
+                            borderRadius="full"
+                            fontSize={"sm"}
+                            color={"white"}
+                        >
+                            {toSentenceCase(checkoutDetails?.status)}
+                        </Text>
+                    </Flex>
                 </Flex>
 
                 <Separator mb={4} />

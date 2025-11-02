@@ -101,11 +101,11 @@ export const routes = createBrowserRouter([
                 )
             },
             {
-                path: `admin/orders/:orderId`,
+                path: `/orders/:orderId`,
                 element: (
-                    <RoleGuard allowedRoles={"admin"}>
+                    <AuthGuard>
                         <OrderDetailPage/>
-                    </RoleGuard>
+                    </AuthGuard>
                 )
             },
             {

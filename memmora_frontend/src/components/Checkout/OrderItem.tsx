@@ -26,7 +26,7 @@ export const OrderItem = ({ order }: OrderItemProps) => {
   const nav = useNavigate()
 
   const redirectToOrderDetail = (orderId: string) => {
-    nav(`/admin/orders/${orderId}`)
+    nav(`/orders/${orderId}`)
   }
 
   return (
