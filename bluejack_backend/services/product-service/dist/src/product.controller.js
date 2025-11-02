@@ -25,6 +25,9 @@ let ProductController = class ProductController {
         console.log("Item DTO di Product Controller: ", itemDTO);
         return this.productService.createProduct(itemDTO);
     }
+    async updateProduct(itemDTO) {
+        return this.productService.updateProduct(itemDTO);
+    }
     getAllProducts() {
         return this.productService.getAllProducts();
     }
@@ -84,6 +87,12 @@ __decorate([
     __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", Promise)
 ], ProductController.prototype, "createProduct", null);
+__decorate([
+    (0, microservices_1.MessagePattern)("update-product"),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], ProductController.prototype, "updateProduct", null);
 __decorate([
     (0, microservices_1.MessagePattern)("get-products"),
     __metadata("design:type", Function),

@@ -43,6 +43,30 @@ let ProductService = class ProductService {
             }
         });
     }
+    async updateProduct(data) {
+        return await this.prisma.product.update({
+            where: {
+                id: data.id
+            },
+            data: {
+                name: data.name,
+                price: data.price,
+                category: data.category,
+                description: data.description,
+                imgUrl: data.imgUrl,
+                specifications: data.specifications,
+            },
+            select: {
+                id: true,
+                name: true,
+                category: true,
+                price: true,
+                description: true,
+                imgUrl: true,
+                specifications: true,
+            }
+        });
+    }
     async getAllProducts() {
         return await this.prisma.product.findMany({
             select: {

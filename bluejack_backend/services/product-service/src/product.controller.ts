@@ -21,6 +21,12 @@ export class ProductController {
     return this.productService.createProduct(itemDTO);
   }
 
+  @MessagePattern("update-product")
+  async updateProduct(itemDTO: ItemDTO & { id: string }) {
+
+    return this.productService.updateProduct(itemDTO);
+  }
+
   @MessagePattern("get-products")
   getAllProducts () {
     return this.productService.getAllProducts();

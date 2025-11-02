@@ -16,6 +16,17 @@ export declare class ProductController {
         category: string;
         specifications: import("@prisma/client/runtime/library").JsonValue;
     }>;
+    updateProduct(itemDTO: ItemDTO & {
+        id: string;
+    }): Promise<{
+        id: string;
+        name: string;
+        price: number;
+        description: string;
+        imgUrl: string;
+        category: string;
+        specifications: import("@prisma/client/runtime/library").JsonValue;
+    }>;
     getAllProducts(): Promise<{
         id: string;
         name: string;

@@ -58,6 +58,50 @@ export class ProductController{
         }
     }
 
+    @Patch("item/:id")
+    @UseInterceptors(FileInterceptor("image", {
+        storage: diskStorage({
+        destination: "./uploads",
+        filename: (req, file, cb) => {
+            const uniqueSuffix = Date.now() + "-" + Math.round(Math.random() * 1e9);
+            cb(null, uniqueSuffix + extname(file.originalname));
+        },
+        }),
+    }))
+    async updateProduct(
+        @Param("id") id: string,
+        @UploadedFile() file: any,
+        @Body() body: { 
+            name: string; 
+            price: number; 
+            description: string; 
+            category: string; 
+            specifications:Record<string, string>
+        }
+    ) {
+        const itemDto = {
+            id,
+            name: body.name,
+            price: Number(body.price),
+            description: body.description,
+            imgUrl: file?.path ? file.path.replace(/\\/g, "/") : undefined,
+            category: body.category,
+            specifications: typeof body.specifications === "string"
+                ? JSON.parse(body.specifications)
+                : body.specifications
+        };
+
+        console.log("Data item di Gateway: ", itemDto)
+
+        try {
+            return await firstValueFrom(this.productClient.send("update-product", itemDto));
+        } 
+        catch (err) {
+            console.error("Error sending to microservice:", err);
+            throw err;
+        }
+    }
+
     @Get("item")
     async getProducts() {
         try{

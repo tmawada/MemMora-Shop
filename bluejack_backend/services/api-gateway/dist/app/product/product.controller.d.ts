@@ -10,6 +10,13 @@ export declare class ProductController {
         category: string;
         specifications: Record<string, string>;
     }): Promise<any>;
+    updateProduct(id: string, file: any, body: {
+        name: string;
+        price: number;
+        description: string;
+        category: string;
+        specifications: Record<string, string>;
+    }): Promise<any>;
     getProducts(): Promise<any>;
     getTotalProduct(): Promise<any>;
     getProductDetail(body: {

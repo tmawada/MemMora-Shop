@@ -47,6 +47,27 @@ let ProductController = class ProductController {
             throw err;
         }
     }
+    async updateProduct(id, file, body) {
+        const itemDto = {
+            id,
+            name: body.name,
+            price: Number(body.price),
+            description: body.description,
+            imgUrl: file?.path ? file.path.replace(/\\/g, "/") : undefined,
+            category: body.category,
+            specifications: typeof body.specifications === "string"
+                ? JSON.parse(body.specifications)
+                : body.specifications
+        };
+        console.log("Data item di Gateway: ", itemDto);
+        try {
+            return await (0, rxjs_1.firstValueFrom)(this.productClient.send("update-product", itemDto));
+        }
+        catch (err) {
+            console.error("Error sending to microservice:", err);
+            throw err;
+        }
+    }
     async getProducts() {
         try {
             return await (0, rxjs_1.firstValueFrom)(this.productClient.send("get-products", {}));
@@ -207,6 +228,24 @@ __decorate([
     __metadata("design:paramtypes", [Object, Object]),
     __metadata("design:returntype", Promise)
 ], ProductController.prototype, "createProduct", null);
+__decorate([
+    (0, common_1.Patch)("item/:id"),
+    (0, common_1.UseInterceptors)((0, platform_express_1.FileInterceptor)("image", {
+        storage: (0, multer_1.diskStorage)({
+            destination: "./uploads",
+            filename: (req, file, cb) => {
+                const uniqueSuffix = Date.now() + "-" + Math.round(Math.random() * 1e9);
+                cb(null, uniqueSuffix + (0, path_1.extname)(file.originalname));
+            },
+        }),
+    })),
+    __param(0, (0, common_1.Param)("id")),
+    __param(1, (0, common_1.UploadedFile)()),
+    __param(2, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, Object, Object]),
+    __metadata("design:returntype", Promise)
+], ProductController.prototype, "updateProduct", null);
 __decorate([
     (0, common_1.Get)("item"),
     __metadata("design:type", Function),
