@@ -4,10 +4,10 @@ import axios from "axios"
 
 export const login = async (loginDTO: LoginDTO) => {
 
-    const url = "http://localhost:3000/api/auth/login";
+    const url = "/api/auth/login";
     
     try{
-        const res = await axiosInstance.post("/api/auth/login", loginDTO)
+        const res = await axiosInstance.post(url, loginDTO)
         console.log("Token: ", res.data.token)
         localStorage.setItem("jwt", res.data.token)
         const payload = JSON.parse(atob(res.data.token.split('.')[1]));

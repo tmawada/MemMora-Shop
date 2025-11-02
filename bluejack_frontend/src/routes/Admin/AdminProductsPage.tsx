@@ -48,7 +48,7 @@ export const AdminProductsPage = () => {
 
   const handleEdit = (productId: string) => {
     
-    nav(`/admin/products/edit/${productId}`)
+    nav(`/admin/products/${productId}`)
   }
 
   const handleDelete = async (productId: string) => {
@@ -87,7 +87,7 @@ export const AdminProductsPage = () => {
             color="white"
             fontWeight="bold"
             _hover={{ bg: "blue.500" }}
-            onClick={() => nav("/admin")}
+            onClick={() => nav("/admin/add-product")}
           >
             Add New Product
           </Button>

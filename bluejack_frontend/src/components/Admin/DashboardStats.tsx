@@ -3,20 +3,14 @@ import { AdminStatCard } from "./AdminStatCard"
 import { LuDollarSign, LuShoppingCart, LuPackage, LuUsers } from "react-icons/lu"
 import { formatIDR } from "@/utils/utils"
 import { useEffect, useState } from "react"
+import { useNavigate } from "react-router"
 import { GetTotalProduct, GetTotalRevenue } from "@/service/productService"
 import { GetCountPendingOrder } from "@/service/orderService"
 import { GetTotalUsers } from "@/service/userService"
 
-interface DashboardStatsProps {
-  totalRevenue: number
-  totalOrders: number
-  totalProducts: number
-  totalUsers: number
-  pendingOrders: number
-  lowStockProducts: number
-}
-
 export const DashboardStats = () => {
+
+  const nav = useNavigate();
   
   const [totalRevenue, setTotalRevenue] = useState();
   const [pendingOrders, setPendingOrders] = useState();
@@ -38,6 +32,10 @@ export const DashboardStats = () => {
 
     getAllStats()
   }, [])
+
+  const navigateProductPage = () => {
+    nav("/admin/products") 
+  }
 
   return (
     <Flex
@@ -71,7 +69,12 @@ export const DashboardStats = () => {
           bgColor="orange.50"
         />
       </Flex>
-      <Flex flex="1" minW={{ base: "full", md: "calc(50% - 12px)", lg: "0" }}>
+      <Flex 
+        flex="1" 
+        minW={{ base: "full", md: "calc(50% - 12px)", lg: "0" }}
+        onClick={navigateProductPage}
+        cursor={"pointer"}
+      >
         <AdminStatCard
           icon={<LuPackage size={24} />}
           title="Total Products"

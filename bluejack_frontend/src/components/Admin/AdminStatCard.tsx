@@ -10,7 +10,7 @@ interface AdminStatCardProps {
 
 export const AdminStatCard = ({ icon, title, value, color, bgColor }: AdminStatCardProps) => (
   <Flex
-    w="full" // ✅ Add this to make card take full width
+    w="full"
     flexDir="column"
     bg="white"
     p={6}

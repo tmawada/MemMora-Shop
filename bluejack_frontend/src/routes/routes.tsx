@@ -12,6 +12,7 @@ import { AdminDashboard } from "./Admin/AdminDashboard";
 import { OrderDetailPage } from "./Admin/OrderDetailPage";
 import { AllOrdersPage } from "./Admin/AllOrdersPage";
 import { AdminProductsPage } from "./Admin/AdminProductsPage";
+import { AdminProductDetail } from "./Admin/AdminProductDetail";
 
 export const routes = createBrowserRouter([
     {
@@ -111,6 +112,14 @@ export const routes = createBrowserRouter([
                 element: (
                     <RoleGuard allowedRoles={"admin"}>
                         <AdminProductsPage/>
+                    </RoleGuard>
+                )
+            },
+            {
+                path: `admin/products/:productId`,
+                element: (
+                    <RoleGuard allowedRoles={"admin"}>
+                        <AdminProductDetail/>
                     </RoleGuard>
                 )
             }

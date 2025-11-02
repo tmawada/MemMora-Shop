@@ -1,10 +1,8 @@
-import { Box, Container, Heading, Button, Flex, Text } from "@chakra-ui/react"
-import { useNavigate } from "react-router"
+import { Box, Container, Heading, Flex, Text } from "@chakra-ui/react"
 import { DashboardStats } from "@/components/Admin/DashboardStats"
 import { RecentOrders } from "@/components/Admin/RecentOrders"
 
 export const AdminDashboard = () => {
-  const navigate = useNavigate()
   
   return (
     <Box minH="100vh" bg="gray.50">
@@ -20,23 +18,15 @@ export const AdminDashboard = () => {
             </Text>
           </Flex>
           <Flex gap={3}>
-            <Button
+            {/* <Button
               bg="blue.400"
               color="white"
               fontWeight="bold"
               _hover={{ bg: "blue.500" }}
-              onClick={() => navigate("/admin")}
+              onClick={() => navigate("/admin/add-product")}
             >
               Add Product
-            </Button>
-            <Button
-              variant="outline"
-              colorScheme="blue"
-              fontWeight="bold"
-              onClick={() => navigate("/admin/products")}
-            >
-              View Products
-            </Button>
+            </Button> */}
           </Flex>
         </Flex>
 
