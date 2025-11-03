@@ -12,7 +12,7 @@ export const ProductListPage = () => {
     const [searchQuery, setSearchQuery] = useState(searchParams.get("search") || "")
     const [selectedCategory, setSelectedCategory] = useState(searchParams.get("category") || "")
 
-    const CATEGORIES = ["All", "CPU", "GPU", "RAM", "SSD", "Motherboards", "Power Supplies", "Cooling", "Cases"]
+    const CATEGORIES = ["All", "CPU", "GPU", "RAM", "Storage", "Motherboard", "PSU", "Cooling", "Case"]
 
     useEffect(() => {
         const getProducts = async () => {
@@ -96,6 +96,7 @@ export const ProductListPage = () => {
                                 <Button
                                     key={category}
                                     size={{ base: "sm", md: "md" }}
+                                    fontWeight={"bold"}
                                     variant={
                                         (category === "All" && !selectedCategory) || 
                                         selectedCategory === category
@@ -130,7 +131,10 @@ export const ProductListPage = () => {
                 </Flex>
 
                 <Flex justify="space-between" align="center" mb={6}>
-                    <Text color="gray.600" fontSize={{ base: "sm", md: "md" }}>
+                    <Text 
+                        color="gray.600" 
+                        fontSize={{ base: "sm", md: "md" }}
+                    >
                         {filteredProducts.length} product{filteredProducts.length !== 1 ? 's' : ''} found
                         {selectedCategory && ` in ${selectedCategory}`}
                         {searchQuery && ` for "${searchQuery}"`}
@@ -156,6 +160,8 @@ export const ProductListPage = () => {
                             onClick={clearFilters}
                             mt={4}
                             bg={"blue.400"}
+                            color={"white"}
+                            fontWeight={"bold"}
                         >
                             Clear Filters
                         </Button>
