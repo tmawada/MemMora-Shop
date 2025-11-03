@@ -1,4 +1,5 @@
 import { Box, Container, Flex, Text, VStack, Link } from "@chakra-ui/react";
+import { MemoraLogo } from "./MemoraLogo";
 
 export const Footer = () => {
     return (
@@ -21,9 +22,7 @@ export const Footer = () => {
                 >
                     
                     <VStack align="center" gap={3} flex={1}>
-                        <Text fontSize="xl" fontWeight="bold" color="blue.400" fontStyle={"italic"}>
-                            MemMora.ID
-                        </Text>
+                        <MemoraLogo/>
                         <Text fontSize="sm" color="gray.400" textAlign="center">
                             Your trusted destination for premium computer components and PC building essentials.
                         </Text>

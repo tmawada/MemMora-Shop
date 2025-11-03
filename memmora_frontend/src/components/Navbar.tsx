@@ -3,6 +3,7 @@ import { Flex, Box, Input, Button, Text, Separator, IconButton } from "@chakra-u
 import { LuLayoutDashboard, LuLogOut, LuShoppingCart, LuUserRound } from "react-icons/lu";
 import { useNavigate, useLocation, useSearchParams } from "react-router";
 import { useState, useEffect } from "react";
+import { MemoraLogo } from "./MemoraLogo";
 
 export const Navbar = () => {
 
@@ -101,17 +102,7 @@ export const Navbar = () => {
                 justifyContent={{ base: "space-between", md: "flex-start" }}
                 order={{ base: 1, md: 1 }}
             >
-                <Text 
-                    fontSize={{ base: "xl", md: "2xl" }}
-                    fontWeight="bold" 
-                    color="blue.400"
-                    fontStyle={"italic"}
-                    cursor={"pointer"}
-                    onClick={navigateHomePage}
-                    flexShrink={0}
-                >
-                    MemMora.ID
-                </Text>
+                <MemoraLogo onClickHandle={navigateHomePage}/>
 
                 <Box 
                     mx={{ base: 0, md: 8 }} 

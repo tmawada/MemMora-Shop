@@ -6,6 +6,7 @@ import { Button, Flex, Heading, Span, Text } from "@chakra-ui/react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { FloatingLabelInput } from "@/components/FloatingLabelInput";
+import { MemoraLogo } from "@/components/MemoraLogo";
 
 export default function LoginPage () {
 
@@ -68,51 +69,85 @@ export default function LoginPage () {
             bg="gray.50"
             px={{ base: 4, md: 0 }}
             py={{ base: 8, md: 0 }}
+            position="relative"
+            overflow="hidden"
         >
-            <form onSubmit={handleLogin} style={{ width: '100%', maxWidth: '450px' }}>
+            
+            <Flex
+                position="absolute"
+                inset={0}
+                opacity={0.4}
+                backgroundImage="linear-gradient(#e5e7eb 1px, transparent 1px), linear-gradient(90deg, #e5e7eb 1px, transparent 1px)"
+                backgroundSize="50px 50px"
+            />
+            
+            
+            <Flex
+                position="absolute"
+                w="400px"
+                h="400px"
+                bgGradient="to-br"
+                gradientFrom="blue.500"
+                gradientTo="cyan.500"
+                borderRadius="full"
+                filter="blur(120px)"
+                opacity={0.15}
+                top="-200px"
+                right="-200px"
+            />
+
+            <form onSubmit={handleLogin} style={{ width: '100%', maxWidth: '480px', position: 'relative', zIndex: 1 }}>
                 <Flex 
                     w={"full"}
-                    maxW={"450px"}
+                    maxW={"480px"}
                     bg="white"
-                    boxShadow="xl"
+                    border="1px solid"
+                    borderColor="gray.200"
+                    boxShadow="lg"
                     borderRadius="xl"
                     flexDir={"column"}
-                    justifyContent={"center"}
-                    alignItems={"center"}
-                    px={{ base: 6, md: 10 }}
-                    py={{ base: 8, md: 10 }}
-                    gap={6}
+                    px={{ base: 6, md: 12 }}
+                    py={{ base: 8, md: 12 }}
+                    gap={8}
                 >
                     
                     <Flex
-                        justifyContent={"flex-start"}
-                        alignItems={"flex-start"}
                         w={"full"}
                         flexDir={"column"}
-                        gap={2}
+                        borderBottom="2px solid"
+                        borderColor="gray.100"
+                        pb={6}
+                        justifyContent={"center"}
+                    >
+                        <MemoraLogo/>
+                    </Flex>
+                    <Flex
+                        w={"full"}
+                        flexDir={"column"}
+                        gap={3}
                     >
                         <Heading 
-                            size={{ base: "lg", md: "xl" }}
-                            color="blue.400"
-                            fontWeight="bold"
+                            size={{ base: "md", md: "lg" }}
+                            color="gray.800"
+                            fontWeight="semibold"
                         >
-                            Welcome Back!
+                            Welcome Back
                         </Heading>
-                        <Text fontSize={{ base: "xs", md: "sm" }} color={"gray.500"}>
-                            Sign in to your MemMora account to continue shopping
+                        <Text fontSize={{ base: "xs", md: "sm" }} color={"gray.600"}>
+                            Sign in to access your account and continue shopping
                         </Text>
                     </Flex>
 
                     <Flex
                         flexDir={"column"}
                         w={"full"}
-                        gap={5}
+                        gap={4}
                     >
                         <FloatingLabelInput
                             label="Username"
                             value={username}
                             onValueChange={setUsername}
-                            color={"black"}
+                            color={"gray.900"}
                             required
                         />
 
@@ -121,22 +156,26 @@ export default function LoginPage () {
                             type="password"
                             value={password}
                             onValueChange={setPassword}
-                            color={"black"}
+                            color={"gray.900"}
                             required
                         />
                     </Flex>
 
                     <Button
-                        bg={"blue.400"}
+                        bg="blue.600"
                         w={"full"}
-                        fontWeight={"bold"}
+                        fontWeight={"semibold"}
                         color="white"
                         size={{ base: "md", md: "lg" }}
-                        _hover={{bg: "blue.500"}}
-                        _active={{bg: "blue.600"}}
+                        _hover={{
+                            bg: "blue.700"
+                        }}
+                        _active={{
+                            bg: "blue.800"
+                        }}
                         type="submit"
                         loading={isLoading}
-                        mt={2}
+                        borderRadius="md"
                     >
                         Sign In
                     </Button>
@@ -145,16 +184,20 @@ export default function LoginPage () {
                         flexDir={{ base: "column", sm: "row" }}
                         gap={{ base: 1, sm: 1 }}
                         align="center"
+                        justify="center"
                         fontSize={{ base: "xs", md: "sm" }}
+                        pt={2}
+                        borderTop="1px solid"
+                        borderColor="gray.100"
                     >
                         <Text color="gray.600">
                             Don't have an account?
                         </Text>
                         <Span 
-                            color={"blue.400"} 
+                            color="blue.600"
                             cursor={"pointer"}
                             fontWeight="semibold"
-                            _hover={{color:"blue.600", textDecoration: "underline"}}
+                            _hover={{color: "blue.700", textDecoration: "underline"}}
                             onClick={navigateRegisterPage}
                         >
                             Create Account
