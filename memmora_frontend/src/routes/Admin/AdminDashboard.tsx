@@ -18,15 +18,6 @@ export const AdminDashboard = () => {
             </Text>
           </Flex>
           <Flex gap={3}>
-            {/* <Button
-              bg="blue.400"
-              color="white"
-              fontWeight="bold"
-              _hover={{ bg: "blue.500" }}
-              onClick={() => navigate("/admin/add-product")}
-            >
-              Add Product
-            </Button> */}
           </Flex>
         </Flex>
 

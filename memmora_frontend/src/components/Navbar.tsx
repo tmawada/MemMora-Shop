@@ -1,5 +1,5 @@
 import { useAuth } from "@/context/AuthContext";
-import { Flex, Box, Input, Button, Text, IconButton, Separator } from "@chakra-ui/react";
+import { Flex, Box, Input, Button, Text, Separator, IconButton } from "@chakra-ui/react";
 import { LuLayoutDashboard, LuLogOut, LuShoppingCart, LuUserRound } from "react-icons/lu";
 import { useNavigate, useLocation, useSearchParams } from "react-router";
 import { useState, useEffect } from "react";
@@ -93,7 +93,7 @@ export const Navbar = () => {
             borderColor={"blue.100"}
             flexWrap={{ base: "wrap", md: "nowrap" }}
         >
-            {/* Left section: Logo + Search + Cart */}
+        
             <Flex
                 flex={{ base: "0 0 100%", md: 1 }}
                 alignItems="center"
@@ -144,7 +144,7 @@ export const Navbar = () => {
 
             </Flex>
 
-            {/* Right section: User info + Actions */}
+
             <Flex 
                 gap={{ base: 2, md: 4 }} 
                 align="center"

@@ -7,11 +7,12 @@ export const checkoutUserProducts = async (userId: string) => {
         const res = await axiosInstance.post(url, {
             userId: userId
         })
-        console.log(res.data)
+        // console.log(res.data)
         return res.data;
     }
     catch(e){
-        return new Error(e);
+        console.error(e)
+        return new Error(String(e));
     }
 }
 
@@ -24,11 +25,12 @@ export const getUserCheckouts = async (userId: string) => {
                 userId: userId
             }
          })
-        console.log(res.data)
+        // console.log(res.data)
         return res.data;
     }
     catch(e){
-        return new Error(e);
+        console.error(e)
+        return new Error(String(e));
     }
 }
 
@@ -47,7 +49,8 @@ export const getCheckoutDetail = async (checkoutId: string) => {
         return res.data;
     }
     catch(e){
-        return new Error(e);
+        console.error(e)
+        return new Error(String(e));
     }
 
 }

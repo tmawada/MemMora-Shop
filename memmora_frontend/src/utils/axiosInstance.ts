@@ -7,7 +7,6 @@ const axiosInstance = axios.create({
   },
 })
 
-// Optional: Add request interceptor for auth token
 axiosInstance.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem("jwt")

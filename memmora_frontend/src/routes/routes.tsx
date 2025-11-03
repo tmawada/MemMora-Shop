@@ -87,7 +87,7 @@ export const routes = createBrowserRouter([
             {
                 path: "admin/add-product",
                 element: (
-                    <RoleGuard allowedRoles={"admin"}>
+                    <RoleGuard allowedRoles={["admin"]}>
                         <AddProductPage/>
                     </RoleGuard>
                 )
@@ -95,7 +95,7 @@ export const routes = createBrowserRouter([
             {
                 path: "admin/dashboard",
                 element: (
-                    <RoleGuard allowedRoles={"admin"}>
+                    <RoleGuard allowedRoles={["admin"]}>
                         <AdminDashboard/>
                     </RoleGuard>
                 )
@@ -111,7 +111,7 @@ export const routes = createBrowserRouter([
             {
                 path: `admin/orders-list/`,
                 element: (
-                    <RoleGuard allowedRoles={"admin"}>
+                    <RoleGuard allowedRoles={["admin"]}>
                         <AllOrdersPage/>
                     </RoleGuard>
                 )
@@ -119,7 +119,7 @@ export const routes = createBrowserRouter([
             {
                 path: `admin/products/`,
                 element: (
-                    <RoleGuard allowedRoles={"admin"}>
+                    <RoleGuard allowedRoles={["admin"]}>
                         <AdminProductsPage/>
                     </RoleGuard>
                 )
@@ -127,7 +127,7 @@ export const routes = createBrowserRouter([
             {
                 path: `admin/products/:productId`,
                 element: (
-                    <RoleGuard allowedRoles={"admin"}>
+                    <RoleGuard allowedRoles={["admin"]}>
                         <AdminProductDetail/>
                     </RoleGuard>
                 )

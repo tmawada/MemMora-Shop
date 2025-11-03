@@ -42,7 +42,7 @@ export const OrderDetailPage = () => {
         const items = res.items || []
         setOrderItems(items)
 
-        const total = items.reduce((sum, item) => {
+        const total = items.reduce((sum: number, item: any) => {
           return sum + (item.price * item.quantity)
         }, 0)
 

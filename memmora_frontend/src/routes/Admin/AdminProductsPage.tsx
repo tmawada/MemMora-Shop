@@ -18,9 +18,9 @@ export const AdminProductsPage = () => {
     const fetchProducts = async () => {
       try {
         const res = await GetAllProducts()
-        setProducts(res.data)
-        setFilteredProducts(res.data)
-        console.log(res.data)
+        setProducts(res)
+        setFilteredProducts(res)
+        // console.log(res.data)
       } catch (e) {
         console.error("Failed to fetch products:", e)
         toaster.create({
@@ -69,7 +69,7 @@ export const AdminProductsPage = () => {
       })
       throw e
     }
-    console.log("Delete product:", productId)
+    // console.log("Delete product:", productId)
   }
 
   return (

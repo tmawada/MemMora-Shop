@@ -18,7 +18,6 @@ interface CustomFileUploadProps {
 export const CustomFileUpload = ({
   onFileChange,
   maxFiles = 10,
-  maxFileSize = 5 * 1024 * 1024,
   acceptedFileTypes = [".png", ".jpg", ".jpeg"],
   label = "Drag and drop files here",
   description = ".png, .jpg up to 5MB",
@@ -33,10 +32,9 @@ export const CustomFileUpload = ({
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const loadedResetKey = useRef<string | number | undefined>(undefined);
 
-  // Inject initial files into FileUpload component
   useEffect(() => {
     if (initialFiles.length > 0 && loadedResetKey.current !== resetKey) {
-           // Use setTimeout to ensure FileUpload component is mounted and ready
+
      setTimeout(() => {
        const dataTransfer = new DataTransfer();
        initialFiles.forEach(file => {
@@ -45,19 +43,17 @@ export const CustomFileUpload = ({
 
        const hiddenInput = fileInputRef.current || document.querySelector<HTMLInputElement>('input[type="file"]');
        if (hiddenInput) {
-         console.log("Setting files on hidden input:", initialFiles);
+
          hiddenInput.files = dataTransfer.files;
          
-         // Trigger multiple events to ensure FileUpload catches it
          const changeEvent = new Event('change', { bubbles: true });
          hiddenInput.dispatchEvent(changeEvent);
          
-         // Also trigger input event
          const inputEvent = new Event('input', { bubbles: true });
          hiddenInput.dispatchEvent(inputEvent);
          
          loadedResetKey.current = resetKey;
-         console.log("Files set successfully, count:", hiddenInput.files?.length);
+        //  console.log("Files set successfully, count:", hiddenInput.files?.length);
        } else {
          console.error("Hidden input not found");
        }

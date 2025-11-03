@@ -12,33 +12,40 @@ export const AddProduct = async (formData: FormData) => {
             }
         });
 
-        console.log("Res: ", res)
+        // console.log("Res: ", res)
         return res;
     }
     catch(e){
-        return new Error(e)
+        console.error(e)
+        return new Error(String(e))
     }
 }
 
 export const GetAllProducts = async () => {
     const url = "/api/product/item"
 
-    const res = await axiosInstance.get(url)
+    try{
+        const res = await axiosInstance.get(url)
 
-    return res;
+        return res.data;
+    }
+    catch(e){
+        console.error(e)
+        return new Error(String(e));
+    }
 }
 
 export const GetProductDetail = async (id: string) => {
     const url = "/api/product/detail"
 
-    console.log("Id di service:", id)
     try{
         const res = await axiosInstance.post(url, { id })
-        console.log(res.data)
+        // console.log(res.data)
         return res.data;
     }
     catch(e){
-        return new Error(e);
+        console.error(e)
+        return new Error(String(e));
     }
 }
 
@@ -47,7 +54,7 @@ export const GetTotalProduct = async () => {
     
     try{
         const res = await axiosInstance.get(url);
-        console.log(res.data)
+        // console.log(res.data)
         return res.data
     }
     catch(e){
@@ -61,7 +68,7 @@ export const GetTotalRevenue = async () => {
     
     try{
         const res = await axiosInstance.get(url);
-        console.log(res.data.totalRevenue)
+        // console.log(res.data.totalRevenue)
         return res.data.totalRevenue
     }
     catch(e){
@@ -80,7 +87,7 @@ export const UpdateProduct = async (id: string, formData: FormData) => {
             }
         });
 
-        console.log("Update product response:", res)
+        // console.log("Update product res:", res)
         return res;
     }
     catch(e){
@@ -99,7 +106,7 @@ export const DeleteProduct = async (productId: string) => {
             }
         });
 
-        console.log("Update product response:", res)
+        // console.log("Update product response:", res)
         return res;
     }
     catch(e){

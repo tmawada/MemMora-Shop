@@ -2,10 +2,16 @@ import axiosInstance from "@/utils/axiosInstance"
 
 export const createCart = async (body: {productId: string, userId: string, quantity: number}) => {
 
-    const url = "/api/product/cart";
+    try{
+        const url = "/api/product/cart";
 
-    const res = await axiosInstance.post(url, body);
-    return res;
+        const res = await axiosInstance.post(url, body);
+        return res;
+    }
+    catch(e){
+        console.error(e)
+        return new Error(String(e));
+    }
 
 } 
 
@@ -14,11 +20,12 @@ export const getUserCart = async (userId: string) => {
 
     try{
         const res = await axiosInstance.post(url, { userId })
-        console.log(res.data)
+        // console.log(res.data)
         return res.data;
     }
     catch(e){
-        return new Error(e);
+        console.error(e)
+        return new Error(String(e));
     }
 }
 
@@ -35,7 +42,8 @@ export const updateCartQuantity = async (data: {cartId:string, quantity:number})
         return res;
     }   
     catch(e){
-        return new Error(e);
+        console.error(e)
+        return new Error(String(e));
     }
 }
 
@@ -54,7 +62,8 @@ export const removeProductFromCart = async (cartId: string) => {
         return res;
     }   
     catch(e){
-        return new Error(e);
+        console.error(e)
+        return new Error(String(e));
     }
 }
 

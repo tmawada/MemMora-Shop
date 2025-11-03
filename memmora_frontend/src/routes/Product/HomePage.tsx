@@ -5,7 +5,6 @@ import { Box, Container, Flex, Grid, Heading, Text, VStack } from "@chakra-ui/re
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router"
 import bgImage from "@/assets/bg.jpg"
-import { Footer } from "@/components/Footer"
 
 export const HomePage = () => {
 
@@ -18,9 +17,9 @@ export const HomePage = () => {
 
         const getProducts= async () => {
             const res = await GetAllProducts()
-            console.log(res.data)
+            // console.log(res)
 
-            setProducts(res.data);
+            setProducts(res);
         }
 
         getProducts()
@@ -108,6 +107,7 @@ export const HomePage = () => {
                     </Container>
                 </Box>
 
+                {/* Content 2 */}
                 <Box w="full" bg="gray.100" py={{ base: 8, md: 12 }} px={4}>
                     <Container maxW="6xl">
                     <Heading size={{ base: "lg", md: "xl" }} mb={{ base: 6, md: 8 }}>
@@ -139,12 +139,13 @@ export const HomePage = () => {
                         ))}
                     </Grid>
                 </Container>
+
             </Box>
-            
-            {/* Content 2 */}
+
+            {/* Content 3 */}
             <Flex
                 flexDir={"column"}      
-                px={{ base: 4, md: 6, lg: 10 }}
+                px={{ base: 12, md: 16 }}
                 py={{ base: 6, md: 8 }}
                 w={"full"}
                 maxW="7xl"
@@ -169,11 +170,10 @@ export const HomePage = () => {
                         sm: "repeat(2, 1fr)",
                         md: "repeat(2, 1fr)",
                         lg: "repeat(3, 1fr)",
-                        xl: "repeat(4, 1fr)"
                     }} 
                     gap={{ base: 4, md: 6 }}
                 >
-                    {products.map((product) => (
+                    {products.slice(0,3).map((product) => (
                         <ProductItem key={product.id} {...product} />
                     ))}
                 </Grid>

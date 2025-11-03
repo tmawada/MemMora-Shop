@@ -25,7 +25,6 @@ export const GetAllOrder = async (): Promise<OrderWithUsername[]> => {
             })
         );
         
-        console.log("Orders with usernames:", ordersWithUsernames);
         return ordersWithUsernames;
     }
     catch(e){
@@ -37,7 +36,7 @@ export const GetAllOrder = async (): Promise<OrderWithUsername[]> => {
 export const GetPendingOrder = async () => {
     try{
         const res = await axiosInstance.get("/api/product/pending-order", {});
-        console.log(res.data)
+        // console.log(res.data)
         return res.data
     }
     catch(e){
@@ -49,7 +48,7 @@ export const GetPendingOrder = async () => {
 export const GetCountPendingOrder = async () => {
     try{
         const res = await axiosInstance.get("/api/product/pending-order/count", {});
-        console.log(res.data)
+
         return res.data
     }
     catch(e){
@@ -64,7 +63,7 @@ export const UpdateOrderStatus = async (orderId: string, status: string) => {
             orderId:orderId,
             status: status
         });
-        console.log(res.data)
+        // console.log(res.data)
         return res.data
     }
     catch(e){

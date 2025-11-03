@@ -11,7 +11,7 @@ export interface ProductProps{
     category: string;
     price: number;
     description: string;
-    image: File;
+    imgUrl: File;
     specifications: Record<string, string> 
 }
 

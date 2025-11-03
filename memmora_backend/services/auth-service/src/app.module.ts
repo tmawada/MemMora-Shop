@@ -11,7 +11,7 @@ import { JwtModule } from '@nestjs/jwt';
         name: "USERS-SERVICE",
         transport: Transport.TCP,
         options:{
-          host: "localhost",
+          host: "users-service",
           port: 3002,
         }
       },

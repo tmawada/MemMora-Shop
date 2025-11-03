@@ -1,20 +1,5 @@
 import { useState } from "react"
-import {
-  Box,
-  Button,
-  Container,
-  Grid,
-  Heading,
-  Input,
-  Textarea,
-  VStack,
-  HStack,
-  IconButton,
-  Text,
-  Badge,
-  Flex,
-  Separator,
-} from "@chakra-ui/react"
+import { Box, Button, Container, Grid, Heading, Input, Textarea, VStack, HStack, IconButton, Text, Badge, Flex, Separator } from "@chakra-ui/react"
 import { toaster } from "@/components/ui/toaster"
 import { LuPlus, LuTrash } from "react-icons/lu"
 import { CustomSelect } from "@/components/CustomSelect"
@@ -48,7 +33,7 @@ export const AddProductPage = () => {
   const [description, setDescription] = useState("");
   const [price, setPrice] = useState(0);
   const [category, setCategory] = useState("")
-  const [image, setImage] = useState<File>(null);
+  const [image, setImage] = useState<File | null>(null);
   const [uploadResetKey, setUploadResetKey] = useState<number>(0);
   const [specs, setSpecs] = useState<Spec[]>([{ id: "1", key: "", value: "" }])
   
@@ -113,12 +98,12 @@ export const AddProductPage = () => {
       return true
   }
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.FormEvent) => {
       e.preventDefault()
 
       if (!validateForm()) return;
 
-      const specsObj = specs.reduce((acc, curr) => {
+      const specsObj = specs.reduce<Record<string, string>>((acc, curr) => {
           acc[curr.key] = curr.value;
           return acc;
       }, {});
@@ -127,7 +112,9 @@ export const AddProductPage = () => {
       formData.append("name", name)
       formData.append("description", description)
       formData.append("price", String(price))
-      formData.append("image", image)
+      if (image) {
+          formData.append("image", image)
+      }
       formData.append("category", category)
       formData.append("specifications", JSON.stringify(specsObj))
 

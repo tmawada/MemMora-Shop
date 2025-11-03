@@ -1,18 +1,5 @@
 import { useEffect, useState } from "react"
-import {
-  Box,
-  Container,
-  Heading,
-  Grid,
-  Image,
-  Button,
-  HStack,
-  VStack,
-  Text,
-  Input,
-  Flex,
-  Span,
-} from "@chakra-ui/react"
+import { Box, Container, Heading, Grid, Image, Button, HStack, VStack, Text, Input, Flex, Span } from "@chakra-ui/react"
 import { useParams } from "react-router"
 import { LuArrowLeft} from "react-icons/lu"
 import type { ProductResponse } from "@/interfaces/product/product"
@@ -35,18 +22,21 @@ export default function ProductDetailPage() {
 
     useEffect(()=> {
         const fetchProductDetail = async () =>{
-            const res = await GetProductDetail(params.id)
-            setProduct(res);
+            if (params.id) {
+                const res = await GetProductDetail(params.id)
+                setProduct(res);
+            }
         }
 
         fetchProductDetail();
     }, [params.id])
 
     const addToCart = async () => {
+        if (!product?.id) return;
 
         const body = {
             userId: userId,
-            productId: product?.id,
+            productId: product.id,
             quantity: quantity
         }
 
@@ -62,7 +52,8 @@ export default function ProductDetailPage() {
             return res;
         }
         catch(e){
-            return new Error(e)
+            console.error(e)
+            return new Error(String(e))
         }
 
     }
@@ -109,7 +100,7 @@ export default function ProductDetailPage() {
                             </HStack>
 
                             <Heading size="2xl" color="blue.400" mb={6}>
-                                {formatIDR(product?.price)}
+                                {formatIDR(product?.price || 0)}
                             </Heading>
 
                             <Text color="gray.700" lineHeight="relaxed" mb={6}>

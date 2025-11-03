@@ -65,7 +65,8 @@ export const AdminProductDetail = () => {
           try {
             const response = await fetch(imageUrl)
             const blob = await response.blob()
-            const fileName = data.imgUrl.split('/').pop() || 'product-image.jpg'
+            const imgUrl = String(data.imgUrl)
+            const fileName = imgUrl.split('/').pop() || 'product-image.jpg'
             const file = new File([blob], fileName, { type: blob.type })
             setInitialFiles([file])
             setFileResetKey(Date.now())

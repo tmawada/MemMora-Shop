@@ -12,10 +12,10 @@ export const DashboardStats = () => {
 
   const nav = useNavigate();
   
-  const [totalRevenue, setTotalRevenue] = useState();
-  const [pendingOrders, setPendingOrders] = useState();
-  const [totalUsers, setTotalUsers] = useState();
-  const [totalProducts, setTotalProducts] = useState();
+  const [totalRevenue, setTotalRevenue] = useState<number>(0);
+  const [pendingOrders, setPendingOrders] = useState<number>(0);
+  const [totalUsers, setTotalUsers] = useState<number>(0);
+  const [totalProducts, setTotalProducts] = useState<number>(0);
 
   useEffect(()=>{
     const getAllStats = async () => {
@@ -46,7 +46,7 @@ export const DashboardStats = () => {
         <AdminStatCard
           icon={<LuDollarSign size={24} />}
           title="Total Revenue"
-          value={formatIDR(totalRevenue)}
+          value={formatIDR(totalRevenue || 0)}
           color="green.500"
           bgColor="green.50"
         />
@@ -55,7 +55,7 @@ export const DashboardStats = () => {
         <AdminStatCard
           icon={<LuShoppingCart size={24} />}
           title="Pending Orders"
-          value={pendingOrders}
+          value={pendingOrders || 0}
           color="yellow.600"
           bgColor="yellow.50"
         />
@@ -64,7 +64,7 @@ export const DashboardStats = () => {
         <AdminStatCard
           icon={<LuUsers size={24} />}
           title="Total Users"
-          value={totalUsers}
+          value={totalUsers || 0}
           color="orange.500"
           bgColor="orange.50"
         />
@@ -78,7 +78,7 @@ export const DashboardStats = () => {
         <AdminStatCard
           icon={<LuPackage size={24} />}
           title="Total Products"
-          value={totalProducts}
+          value={totalProducts || 0}
           color="purple.500"
           bgColor="purple.50"
         />

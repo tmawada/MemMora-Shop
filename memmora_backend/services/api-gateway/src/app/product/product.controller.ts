@@ -5,17 +5,23 @@ import { first, firstValueFrom } from "rxjs";
 import { AuthGuard } from "src/guards/auth/auth.guard";
 import { diskStorage } from "multer";
 import { extname } from "path";
+import { RolesGuard } from "src/guards/roles/roles.guard";
+import { Public } from "src/decorators/public.decorator";
+import { Roles } from "src/decorators/roles.decorator";
 
 @Controller("api/product")
+@UseGuards(AuthGuard, RolesGuard)
 export class ProductController{
 
     constructor(@Inject("PRODUCT-SERVICE") private readonly productClient:ClientProxy) {}
 
+    @Public()
     @Get("test")
     async getHello() {
         return await firstValueFrom( this.productClient.send("product-hello", {message: "From Api gateway"}))
     }
 
+    @Roles("admin")
     @Post("item")
     @UseInterceptors(FileInterceptor("image", {
         storage: diskStorage({
@@ -37,8 +43,9 @@ export class ProductController{
         }
     ) {
 
-        console.log("Test", body)
-        console.log("Test", file.path)
+        // console.log("Test", body)
+        // console.log("Test", file.path)
+
         const itemDto = {
             name: body.name,
             price: Number(body.price),
@@ -61,6 +68,7 @@ export class ProductController{
         }
     }
 
+    @Roles("admin")
     @Patch("item/:id")
     @UseInterceptors(FileInterceptor("image", {
         storage: diskStorage({
@@ -105,6 +113,7 @@ export class ProductController{
         }
     }
 
+    @Public()
     @Get("item")
     async getProducts() {
         try{
@@ -116,11 +125,13 @@ export class ProductController{
         }
     }
 
+    @Public()
     @Get("item/count")
     async getTotalProduct() {
         return await firstValueFrom(this.productClient.send("get-total-product", {}))
     }
 
+    @Public()
     @Post("detail")
     async getProductDetail(@Body() body :{id: string}) {
         // console.log("ID di Gateway: ", body.id)
@@ -133,6 +144,7 @@ export class ProductController{
         }
     }
 
+    @Public()
     @Post("cart")
     async createCart(
         @Body() body: {
@@ -161,6 +173,7 @@ export class ProductController{
         }
     }
 
+    @Public()
     @Post("/user/cart-items")
     async getUserCart(@Body() body:{userId: string}) {
 
@@ -173,6 +186,7 @@ export class ProductController{
         }
     }
 
+    @Public()
     @Patch("/user/cart-items")
     async updateCartQuantity(@Body() body:{
         cartId: string,
@@ -195,6 +209,7 @@ export class ProductController{
         }
     }
 
+    @Public()
     @Delete("/user/cart-items")
     async removeProductFromCart(
         @Body() body:{cartId: string}
@@ -208,11 +223,13 @@ export class ProductController{
         }
     }
 
+    @Public()
     @Post("checkout")
     async checkoutCart(@Body() body: { userId: string }) {
         return await firstValueFrom(this.productClient.send("checkout-cart", body.userId));
     }
 
+    @Public()
     @Get("checkout")
     async getUserCheckouts(@Query("userId") userId: string ) {
         try {
@@ -224,6 +241,7 @@ export class ProductController{
         }
     }
 
+    @Public()
     @Get("/checkout/details")
     async getCheckoutDetail(@Query("checkoutId") checkoutId: string ) {
 
@@ -236,6 +254,7 @@ export class ProductController{
         }
     }
 
+    @Roles("admin")
     @Get("/revenue")
     async getTotalRevenue() {
 
@@ -248,6 +267,7 @@ export class ProductController{
         }
     }
 
+    @Public()
     @Get("/all-order")
     async getAllOrders() {
         try {
@@ -259,6 +279,7 @@ export class ProductController{
         }
     }
 
+    @Public()
     @Get("/pending-order")
     async getAllPendingOrders() {
 
@@ -271,6 +292,7 @@ export class ProductController{
         }
     }
 
+    @Public()
     @Get("/pending-order/count")
     async countPendingOrders() {
 
@@ -283,6 +305,7 @@ export class ProductController{
         }
     }
 
+    @Roles("admin")
     @Patch("/order")
     async updateOrderStatus(@Body() body: {orderId: string, status: string}) {
 
@@ -295,6 +318,7 @@ export class ProductController{
         }
     }
 
+    @Roles("admin")
     @Delete("item")
     async deleteProduct(@Body() body: {productId: string}) {
         try {

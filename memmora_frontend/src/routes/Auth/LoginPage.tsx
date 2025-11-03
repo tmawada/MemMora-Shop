@@ -2,7 +2,7 @@ import { toaster } from "@/components/ui/toaster";
 import { useAuth } from "@/context/AuthContext";
 import type { LoginDTO } from "@/interfaces/auth/auth";
 import { login } from "@/service/authServices";
-import { Button, Flex, Heading, Span, Text, Box } from "@chakra-ui/react";
+import { Button, Flex, Heading, Span, Text } from "@chakra-ui/react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { FloatingLabelInput } from "@/components/FloatingLabelInput";
@@ -112,6 +112,7 @@ export default function LoginPage () {
                             label="Username"
                             value={username}
                             onValueChange={setUsername}
+                            color={"black"}
                             required
                         />
 
@@ -120,6 +121,7 @@ export default function LoginPage () {
                             type="password"
                             value={password}
                             onValueChange={setPassword}
+                            color={"black"}
                             required
                         />
                     </Flex>

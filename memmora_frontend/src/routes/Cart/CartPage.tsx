@@ -1,16 +1,5 @@
 import { useEffect, useState } from "react"
-import {
-  Box,
-  Container,
-  Heading,
-  Grid,
-  Button,
-  HStack,
-  VStack,
-  Text,
-  Flex,
-  Separator,
-} from "@chakra-ui/react"
+import { Box, Container, Heading, Grid, Button, HStack, VStack, Text, Flex, Separator } from "@chakra-ui/react"
 import { LuArrowLeft } from "react-icons/lu"
 import { CartItem } from "@/components/Cart/CartItem"
 import type { CartItemProps } from "@/interfaces/product/product"
@@ -35,18 +24,15 @@ export default function CartPage() {
 
     const cartItem = cartItems.find(item => item.productId === id)
   
-    let res;
-
     if (cartItem) {
       try {
-        res = await updateCartQuantity({
+        await updateCartQuantity({
           cartId: cartItem.cartId, 
           quantity: newQuantity
         })
-        console.log(res.data.quantity)
 
       } 
-      catch(e){
+      catch(e: any){
         if (e.status === 500){
           toaster.create({
             title: "Failed update product quantity",
@@ -84,7 +70,7 @@ export default function CartPage() {
           type: "success"
         })
       } 
-      catch(e){
+      catch(_e){
         toaster.create({
           title: "Failed to remove product from cart",
           type: "error"
@@ -112,7 +98,7 @@ export default function CartPage() {
 
       const res = await getUserCart(userId);
       setCartItems(res)
-      console.log(res);
+      // console.log(res);
     }
 
     fetchUserCart();
@@ -283,7 +269,7 @@ export default function CartPage() {
         <Flex flexDir="column" gap={4}>
           <Heading size="lg">Remove Item</Heading>
           <Text color="gray.600">
-            Are you sure you want to remove <Text as="span" fontWeight="bold">{itemToRemove?.name}</Text> from your cart?
+            Are you sure you want to remove this item from your cart?
           </Text>
           <Flex gap={3} justify="flex-end" mt={4}>
             <Button 

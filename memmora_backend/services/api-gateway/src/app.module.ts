@@ -13,7 +13,7 @@ import { ProductController } from './app/product/product.controller';
         name: "AUTH-SERVICE",
         transport: Transport.TCP,
         options:{
-          host: "localhost",
+          host: "auth-service",
           port: 3001,
         }
       },
@@ -21,7 +21,7 @@ import { ProductController } from './app/product/product.controller';
         name: "USERS-SERVICE",
         transport: Transport.TCP,
         options:{
-          host: "localhost",
+          host: "users-service",
           port: 3002,
         }
       },
@@ -29,7 +29,7 @@ import { ProductController } from './app/product/product.controller';
         name: "PRODUCT-SERVICE",
         transport: Transport.TCP,
         options:{
-          host: "localhost",
+          host: "product-service",
           port: 3003,
         }
       },

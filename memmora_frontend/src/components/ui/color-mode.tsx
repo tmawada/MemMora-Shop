@@ -16,6 +16,7 @@ export function ColorModeProvider(props: ColorModeProviderProps) {
       enableSystem={false}
       attribute="class"
       disableTransitionOnChange
+      storageKey="chakra-ui-color-mode"
       {...props}
     />
   )
@@ -35,17 +36,12 @@ function useColorMode(): UseColorModeReturn {
   const toggleColorMode = () => {
     setTheme(resolvedTheme === "dark" ? "light" : "dark")
   }
-  console.log({ resolvedTheme, forcedTheme })
+  
   return {
     colorMode: colorMode as ColorMode,
     setColorMode: setTheme,
     toggleColorMode,
   }
-}
-
-function useColorModeValue<T>(light: T, dark: T) {
-  const { colorMode } = useColorMode()
-  return colorMode === "dark" ? dark : light
 }
 
 export function ColorModeIcon() {

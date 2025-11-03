@@ -1,6 +1,6 @@
 import { toaster } from "@/components/ui/toaster";
-import type { LoginDTO, RegisterDTO } from "@/interfaces/auth/auth";
-import { login, register } from "@/service/authServices";
+import type { RegisterDTO } from "@/interfaces/auth/auth";
+import { register } from "@/service/authServices";
 import { Button, Flex, Heading, Span, Text } from "@chakra-ui/react";
 import { useState } from "react";
 import { useNavigate } from "react-router";

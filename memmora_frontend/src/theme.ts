@@ -1,6 +1,8 @@
-import { extendTheme } from "@chakra-ui/react"
+// Note: extendTheme is not available in @chakra-ui/react v3
+// This file is kept for reference but not currently used
+// Theme configuration is now done in src/components/ui/provider.tsx
 
-export const theme = extendTheme({
+export const theme = {
   colors: {
     primary: {
       50: "#e3f2fd",
@@ -62,4 +64,4 @@ export const theme = extendTheme({
       },
     },
   },
-})
+}

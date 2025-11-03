@@ -10,7 +10,7 @@ export const AddProductForm = ({onSuccess}:{onSuccess?: () => void}) =>{
     const [name, setName] = useState("");
     const [description, setDescription] = useState("");
     const [price, setPrice] = useState(0);
-    const [image, setImage] = useState<File>(null);
+    const [image, setImage] = useState<File | null>(null);
     const [errMessage, setErrMessage] = useState("");
     const [uploadResetKey, setUploadResetKey] = useState<number>(0);
 
@@ -43,7 +43,7 @@ export const AddProductForm = ({onSuccess}:{onSuccess?: () => void}) =>{
         return true
     }
 
-    const submitProduct = async (e) => {
+    const submitProduct = async (e: React.FormEvent) => {
         e.preventDefault()
 
         if (!validateForm()) return;
@@ -52,7 +52,9 @@ export const AddProductForm = ({onSuccess}:{onSuccess?: () => void}) =>{
         formData.append("name", name)
         formData.append("description", description)
         formData.append("price", String(price))
-        formData.append("image", image)
+        if (image) {
+            formData.append("image", image)
+        }
 
         try{
             await AddProduct(formData);

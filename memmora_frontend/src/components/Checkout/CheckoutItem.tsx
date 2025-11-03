@@ -28,7 +28,7 @@ export const CheckoutItem = ({ checkoutId }: CheckoutItemComponentProps) => {
                 const items = res.items || [];
                 setCheckoutItems(items)
 
-                const total = items.reduce((sum, item) => {
+                const total = items.reduce((sum: number, item: CheckoutItemProps) => {
                     return sum + (item.price * item.quantity);
                 }, 0);
                 
@@ -81,14 +81,14 @@ export const CheckoutItem = ({ checkoutId }: CheckoutItemComponentProps) => {
                         justifyContent={"center"}
                     >
                         <Text
-                            bg={getStatusColor(checkoutDetails?.status)}
+                            bg={getStatusColor(checkoutDetails?.status ?? "")}
                             px={3}
                             py={1}
                             borderRadius="full"
                             fontSize={"sm"}
                             color={"white"}
                         >
-                            {toSentenceCase(checkoutDetails?.status)}
+                            {toSentenceCase(checkoutDetails?.status ?? "")}
                         </Text>
                     </Flex>
                 </Flex>
@@ -96,7 +96,7 @@ export const CheckoutItem = ({ checkoutId }: CheckoutItemComponentProps) => {
                 <Separator mb={4} />
 
                 <VStack align="start" gap={2} mb={4}>
-                    {checkoutItems?.map((item, index) => (
+                    {checkoutItems?.map((item) => (
                     <CheckoutItemComponent key={item.productId} {...item}/>
                     ))}
                 </VStack>

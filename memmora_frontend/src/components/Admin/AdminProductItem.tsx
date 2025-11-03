@@ -66,7 +66,7 @@ export const AdminProductItem = ({ product, onEdit, onDelete }: ProductItemProps
             aria-label="Edit product"
             size="sm"
             variant="outline"
-            colorScheme="blue"
+            color="blue.400"
             onClick={() => onEdit(product.id)}
           >
             <LuPencil size={16} />
@@ -75,7 +75,7 @@ export const AdminProductItem = ({ product, onEdit, onDelete }: ProductItemProps
             aria-label="Delete product"
             size="sm"
             variant="outline"
-            colorScheme="red"
+            color="red"
             onClick={() => onDelete(product.id)}
           >
             <LuTrash2 size={16} />

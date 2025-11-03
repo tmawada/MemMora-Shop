@@ -7,13 +7,14 @@ export const login = async (loginDTO: LoginDTO) => {
     
     try{
         const res = await axiosInstance.post(url, loginDTO)
-        console.log("Token: ", res.data.token)
+        // console.log("Token: ", res.data.token)
+        
         localStorage.setItem("jwt", res.data.token)
         const payload = JSON.parse(atob(res.data.token.split('.')[1]));
 
         return payload
     }
-    catch(err){
+    catch(err: any){
         if (err.status === 401){
             throw new Error("Username or password wrong.");
         }
@@ -33,7 +34,7 @@ export const register = async (registerDTO: RegisterDTO) => {
 
         return res.data
     }
-    catch(err){
+    catch(err: any){
 
         console.log(err.response.data.message)
 

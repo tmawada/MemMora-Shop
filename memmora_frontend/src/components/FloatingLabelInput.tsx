@@ -1,13 +1,7 @@
 "use client"
 
 import type { InputProps } from "@chakra-ui/react"
-import {
-  Box,
-  Field,
-  Input,
-  defineStyle,
-  useControllableState,
-} from "@chakra-ui/react"
+import { Box, Field, Input, defineStyle, useControllableState } from "@chakra-ui/react"
 import { useState } from "react"
 
 interface FloatingLabelInputProps extends InputProps {

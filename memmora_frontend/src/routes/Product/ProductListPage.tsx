@@ -17,7 +17,7 @@ export const ProductListPage = () => {
     useEffect(() => {
         const getProducts = async () => {
             const res = await GetAllProducts()
-            setProducts(res.data)
+            setProducts(res)
         }
         getProducts()
     }, [])
@@ -60,19 +60,6 @@ export const ProductListPage = () => {
             params.set("category", newCategory)
         } else {
             params.delete("category")
-        }
-        setSearchParams(params)
-    }
-
-    const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const value = e.target.value
-        setSearchQuery(value)
-        
-        const params = new URLSearchParams(searchParams)
-        if (value.trim()) {
-            params.set("search", value)
-        } else {
-            params.delete("search")
         }
         setSearchParams(params)
     }
@@ -168,6 +155,7 @@ export const ProductListPage = () => {
                             variant="outline"
                             onClick={clearFilters}
                             mt={4}
+                            bg={"blue.400"}
                         >
                             Clear Filters
                         </Button>
@@ -179,7 +167,6 @@ export const ProductListPage = () => {
                             sm: "repeat(2, 1fr)",
                             md: "repeat(2, 1fr)",
                             lg: "repeat(3, 1fr)",
-                            xl: "repeat(4, 1fr)"
                         }}
                         gap={{ base: 4, md: 6 }}
                     >

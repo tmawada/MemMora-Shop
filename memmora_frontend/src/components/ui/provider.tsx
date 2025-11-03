@@ -2,9 +2,12 @@
 
 import { ChakraProvider, createSystem, defaultConfig, defineConfig } from "@chakra-ui/react"
 import {
-  ColorModeProvider,
-  type ColorModeProviderProps,
+  ColorModeProvider
 } from "./color-mode"
+
+import type { ThemeProviderProps } from "next-themes"
+
+type ColorModeProviderProps = ThemeProviderProps
 
 const customConfig = defineConfig({
   theme: {

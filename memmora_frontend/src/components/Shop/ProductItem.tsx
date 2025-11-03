@@ -1,6 +1,6 @@
 import type { ProductProps } from "@/interfaces/product/product";
-import { Box, Button, Flex, HStack, IconButton, Image, Text, Badge } from "@chakra-ui/react";
-import { LuHeart, LuShoppingCart } from "react-icons/lu";
+import { Box, Flex, HStack, IconButton, Image, Text } from "@chakra-ui/react";
+import { LuShoppingCart } from "react-icons/lu";
 import { FaStar } from "react-icons/fa";
 import { formatIDR } from "@/utils/utils";
 import { useNavigate } from "react-router";
@@ -11,7 +11,6 @@ import { toaster } from "../ui/toaster";
 export const ProductItem = ({
   id,
   name,
-  description,
   imgUrl,
   price,
   category,
@@ -37,7 +36,7 @@ export const ProductItem = ({
 
         try{
             const res = await createCart(body)
-            console.log("Res create cart: ", res)
+            // console.log("Res create cart: ", res)
 
             toaster.create({
                 title: "Product added to cart",
@@ -47,7 +46,8 @@ export const ProductItem = ({
             return res;
         }
         catch(e){
-            return new Error(e)
+            console.error(e)
+            return new Error(String(e))
         }
 
     }

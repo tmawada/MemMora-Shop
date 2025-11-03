@@ -5,7 +5,8 @@ export const GetTotalUsers = async () => {
     
     try{
         const res = await axiosInstance.get(url);
-        console.log(res.data)
+
+        // console.log(res.data)
         return res.data
     }
     catch(e){
@@ -23,7 +24,8 @@ export const GetUserById = async (userId: string) => {
                 userId: userId
             }
         });
-        console.log(res.data)
+
+        // console.log(res.data)
         return res.data
     }
     catch(e){
@@ -41,7 +43,7 @@ export const GetUserUsername = async (userId: string) => {
                 userId: userId
             }
         });
-        console.log(res.data)
+        // console.log(res.data)
         return res.data
     }
     catch(e){
@@ -58,7 +60,7 @@ export const UpdateUser = async (userId: string, data: {name?: string, username?
             userId,
             ...data
         });
-        console.log(res.data)
+        // console.log(res.data)
         return res.data
     }
     catch(e){
